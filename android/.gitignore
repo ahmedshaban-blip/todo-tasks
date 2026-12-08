@@ -1,0 +1,17 @@
+# The Gradle wrapper (gradlew, gradlew.bat, gradle-wrapper.jar) is committed
+# on purpose: the build has to work on a machine with no Gradle installed,
+# which is exactly what a CI runner is. The Flutter template ignores these,
+# which leaves the workflow to rely on the tool regenerating them.
+/.gradle
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Never commit the signing keystore or its passwords. The GitHub Actions
+# workflow writes both from repository secrets; see README.md.
+key.properties
+**/*.keystore
+**/*.jks
+/build/
+/.kotlin/
