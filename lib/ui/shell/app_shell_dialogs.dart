@@ -15,18 +15,41 @@ class _ShellDialogs {
 
   AppLocalizations get _l10n => _context.l10n;
 
+  /// How long a notification stays, with its undo still tappable.
+  static const Duration toastDuration = Duration(seconds: 4);
+
+  Timer? _toastTimer;
+
+  /// One notification at a time, gone by itself after [toastDuration].
+  ///
+  /// The timer is ours on purpose: ScaffoldMessenger only starts its own when
+  /// it happens to rebuild after the entrance animation, and a rebuild of the
+  /// page below it never reaches it, so its snackbar can sit there forever.
   void toast(String message, {VoidCallback? onUndo}) {
-    final messenger = ScaffoldMessenger.of(_context);
+    final messenger = ScaffoldMessenger.maybeOf(_context);
+    if (messenger == null) return;
+    _toastTimer?.cancel();
+    // Replace the last message instead of queueing behind it.
     messenger.clearSnackBars();
     messenger.showSnackBar(
       SnackBar(
         content: BidiText(message, maxLines: 3, softWrap: true),
-        duration: const Duration(seconds: 5),
+        duration: toastDuration,
         action: onUndo == null
             ? null
             : SnackBarAction(label: _l10n.undo, onPressed: onUndo),
       ),
     );
+    _toastTimer = Timer(toastDuration, () {
+      if (messenger.mounted) {
+        messenger.hideCurrentSnackBar(reason: SnackBarClosedReason.timeout);
+      }
+    });
+  }
+
+  void dispose() {
+    _toastTimer?.cancel();
+    _toastTimer = null;
   }
 
   Future<TaskDraft?> openEditor({Task? task, DateTime? scheduledDay}) {
