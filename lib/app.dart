@@ -1,5 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import 'core/clock.dart';
@@ -40,10 +38,11 @@ class TodoTasksApp extends StatelessWidget {
           themeMode: settings.themeMode,
           locale: locale,
           supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          // The plural form brings the Material, Cupertino and widgets
+          // delegates together, so Arabic is covered by all of them.
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
             AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           home: AppScope(
             repository: repository,
