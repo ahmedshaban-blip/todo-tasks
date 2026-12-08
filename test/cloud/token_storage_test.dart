@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_tasks/cloud/cloud_config.dart';
 import 'package:todo_tasks/cloud/models.dart';
+import 'package:todo_tasks/data/settings_store.dart';
 import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/state/app_settings.dart';
 
 import 'fakes.dart';
 
@@ -24,10 +26,30 @@ void main() {
       expect(uri.toString(), 'https://todo-tasks-api.ahmed.workers.dev');
     });
 
-    test('a placeholder address is not usable', () {
-      expect(CloudConfig.isPlaceholder(CloudConfig.placeholder), isTrue);
-      expect(CloudConfig.tryParse(CloudConfig.placeholder), isNull);
-      expect(CloudConfig.tryParse('   '), isNull);
+    test('the address the app ships with is a real one', () {
+      expect(CloudConfig.isPlaceholder(CloudConfig.defaultWorkerUrl), isFalse);
+      expect(
+        CloudConfig.tryParse(CloudConfig.defaultWorkerUrl).toString(),
+        'https://todo-tasks-api.ahmedshabanhassanahmed1234.workers.dev',
+      );
+    });
+
+    test('empty settings fall back to the address the app ships with', () async {
+      final dir = await Directory.systemTemp.createTemp('todo_settings_test');
+      addTearDown(() => dir.delete(recursive: true));
+
+      final fresh = await AppSettings.load(SettingsStore(dataDir: dir.path));
+      expect(fresh.workerUrl, CloudConfig.defaultWorkerUrl);
+      expect(fresh.hasWorkerUrl, isTrue);
+
+      // A value left over from the days of the placeholder is not an address
+      // either: it resolves to the shipped one instead of blocking sign-in.
+      await SettingsStore(dataDir: dir.path).save(<String, Object?>{
+        'workerUrl': CloudConfig.placeholder,
+      });
+      final stale = await AppSettings.load(SettingsStore(dataDir: dir.path));
+      expect(stale.workerUrl, CloudConfig.defaultWorkerUrl);
+      expect(stale.hasWorkerUrl, isTrue);
     });
 
     test('a local Worker keeps its port', () {
