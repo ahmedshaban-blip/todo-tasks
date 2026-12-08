@@ -15,6 +15,11 @@ const Size phone = Size(360, 780);
 void main() {
   late AppSettings settings;
 
+  /// The framework's own words about the last error, including the widget that
+  /// caused it. takeException() only carries the one-line summary, so the
+  /// details are kept here to put them in the failure message.
+  String? lastErrorDetails;
+
   setUp(() {
     // Nothing is read or written unless a setting is saved, so a path is all
     // this needs.
@@ -31,6 +36,13 @@ void main() {
     tester.view.physicalSize = phone;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+
+    final previous = FlutterError.onError;
+    FlutterError.onError = (details) {
+      lastErrorDetails = details.toString();
+      previous?.call(details);
+    };
+    addTearDown(() => FlutterError.onError = previous);
 
     await tester.pumpWidget(MaterialApp(
       theme: AppTheme.build(
@@ -88,7 +100,10 @@ void main() {
   }) async {
     // An overflow is reported to the test as an exception, so a clean run here
     // is the proof that no row was wider than the dialog.
-    expect(tester.takeException(), isNull);
+    final error = tester.takeException();
+    if (error != null) {
+      fail('$error\n\n${lastErrorDetails ?? "(no details captured)"}');
+    }
 
     for (final label in labels) {
       final finder = find.text(label).first;
