@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:test';
+import { hashPassword, iterationsOf, verifyPassword } from '../src/password';
 import { signAccessToken } from '../src/tokens';
 import { api, newUser, request } from './helpers';
 
@@ -43,6 +44,28 @@ describe('register', () => {
     const second = await api('/api/auth/register', request('POST', { email: 'TWICE@example.com', password: PASSWORD }));
     expect(second.status).toBe(409);
     expect(second.body.error).toBe('email_taken');
+  });
+
+  it('upgrades a stored hash that carries fewer iterations', async () => {
+    const user = await newUser('rehash');
+    const weaker = await hashPassword(user.password, 500);
+    await env.DB.prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+      .bind(weaker, user.userId)
+      .run();
+
+    const before = await env.DB.prepare('SELECT password_hash FROM users WHERE id = ?')
+      .bind(user.userId)
+      .first<{ password_hash: string }>();
+    expect(iterationsOf(before!.password_hash)).toBe(500);
+
+    const result = await api('/api/auth/login', request('POST', { email: user.email, password: user.password }));
+    expect(result.status).toBe(200);
+
+    const after = await env.DB.prepare('SELECT password_hash FROM users WHERE id = ?')
+      .bind(user.userId)
+      .first<{ password_hash: string }>();
+    expect(iterationsOf(after!.password_hash)).toBe(2000);
+    expect(await verifyPassword(user.password, after!.password_hash)).toBe(true);
   });
 
   it('refuses a short password and a malformed email', async () => {
