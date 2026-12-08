@@ -118,10 +118,12 @@ class _TaskRowState extends State<TaskRow> {
       onExit: (_) => setState(() => _hovering = false),
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
+        // One click opens the task: a long title and its notes are then shown
+        // in full instead of being read off a narrow row.
         onTap: () {
           widget.onSelect();
+          widget.onOpen();
         },
-        onDoubleTap: widget.onOpen,
         behavior: HitTestBehavior.opaque,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 120),
