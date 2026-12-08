@@ -43,6 +43,9 @@ class _TaskRowState extends State<TaskRow> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // A narrow window is a phone, so the row is driven by a finger: targets
+    // grow and the actions stop depending on hover to be discoverable.
+    final touch = MediaQuery.sizeOf(context).width < 720;
     final l10n = context.l10n;
     final arabic = context.isArabicInterface;
     final task = widget.task;
@@ -151,6 +154,7 @@ class _TaskRowState extends State<TaskRow> {
               StatusCircle(
                 task: task,
                 isOverdue: late > 0,
+                hitSize: touch ? 44 : null,
                 onTap: () {
                   widget.onSelect();
                   widget.onToggleDone();
@@ -199,7 +203,7 @@ class _TaskRowState extends State<TaskRow> {
                 ),
               ),
               const SizedBox(width: 6),
-              _RowMenu(task: task, onAction: widget.onAction),
+              _RowMenu(task: task, onAction: widget.onAction, touch: touch),
             ],
           ),
         ),
@@ -249,10 +253,15 @@ class _DragFeedback extends StatelessWidget {
 }
 
 class _RowMenu extends StatelessWidget {
-  const _RowMenu({required this.task, required this.onAction});
+  const _RowMenu({
+    required this.task,
+    required this.onAction,
+    this.touch = false,
+  });
 
   final Task task;
   final void Function(TaskAction action) onAction;
+  final bool touch;
 
   @override
   Widget build(BuildContext context) {
@@ -288,9 +297,13 @@ class _RowMenu extends StatelessWidget {
       message: l10n.moreActions,
       child: PopupMenuButton<TaskAction>(
         tooltip: '',
-        icon: Icon(Icons.more_horiz, color: colors.textSecondary, size: 18),
-        padding: EdgeInsets.zero,
-        splashRadius: 18,
+        icon: Icon(
+          Icons.more_horiz,
+          color: colors.textSecondary,
+          size: touch ? 22 : 18,
+        ),
+        padding: touch ? const EdgeInsets.all(11) : EdgeInsets.zero,
+        splashRadius: touch ? 22 : 18,
         onSelected: onAction,
         itemBuilder: (context) => <PopupMenuEntry<TaskAction>>[
           item(TaskAction.edit, Icons.edit_outlined, l10n.edit),
