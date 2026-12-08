@@ -455,4 +455,59 @@ void main() {
       greaterThanOrEqualTo(4.5),
     );
   });
+
+  /// Taps the round control of the named row and lets the notification appear.
+  Future<void> markDone(WidgetTester tester, String title) async {
+    final row = find.widgetWithText(TaskRow, title);
+    await tester.tap(
+      find.descendant(of: row, matching: find.byType(StatusCircle)),
+    );
+    // Settling lets the write behind the state change finish, which is what
+    // raises the notification.
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the notification leaves on its own after four seconds',
+      (tester) async {
+    await pumpApp(tester);
+    await markDone(tester, 'Review the deck');
+
+    // Undo is offered while it is up...
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text('Undo'), findsOneWidget);
+
+    // ...and it is still up three seconds in...
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Undo'), findsOneWidget);
+
+    // ...but not after four.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
+    expect(find.text('Undo'), findsNothing);
+  });
+
+  testWidgets('undo in the notification puts the change back', (tester) async {
+    await pumpApp(tester);
+    await markDone(tester, 'Review the deck');
+    expect(harness.repo.byId('today')!.status, TaskStatus.done);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+
+    expect(harness.repo.byId('today')!.status, TaskStatus.notStarted);
+    expect(find.widgetWithText(TaskRow, 'Review the deck'), findsOneWidget);
+  });
+
+  testWidgets('a second change replaces the notification', (tester) async {
+    await pumpApp(tester);
+
+    await markDone(tester, 'Review the deck');
+    await markDone(tester, 'Send the invoice');
+
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text('Undo'), findsOneWidget);
+    expect(harness.repo.byId('today')!.status, TaskStatus.done);
+    expect(harness.repo.byId('late')!.status, TaskStatus.done);
+  });
 }
