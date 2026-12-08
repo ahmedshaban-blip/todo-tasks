@@ -3,12 +3,17 @@ import { SELF } from 'cloudflare:test';
 export interface ApiResponse<T = any> {
   status: number;
   body: T;
+  headers: Headers;
 }
 
 export async function api<T = any>(path: string, init: RequestInit = {}): Promise<ApiResponse<T>> {
   const response = await SELF.fetch(`https://api.test${path}`, init);
   const text = await response.text();
-  return { status: response.status, body: text ? (JSON.parse(text) as T) : (null as T) };
+  return {
+    status: response.status,
+    body: text ? (JSON.parse(text) as T) : (null as T),
+    headers: response.headers,
+  };
 }
 
 export function request(method: string, body?: unknown, token?: string): RequestInit {
