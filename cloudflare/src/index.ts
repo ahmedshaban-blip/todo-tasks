@@ -105,7 +105,7 @@ export default {
       if (error instanceof ApiError) {
         const body: Record<string, unknown> = { error: error.code, message: error.message };
         if (error.details !== undefined) body['details'] = error.details;
-        return json(body, error.status, cors);
+        return json(body, error.status, { ...cors, ...error.headers });
       }
       console.error('unhandled error', error);
       return json(
