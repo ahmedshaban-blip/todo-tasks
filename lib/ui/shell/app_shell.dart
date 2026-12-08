@@ -79,6 +79,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    _dialogs.dispose();
     _pageFocus.dispose();
     _searchFocus.dispose();
     _quickAddFocus.dispose();
