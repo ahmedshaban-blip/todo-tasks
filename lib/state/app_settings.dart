@@ -44,9 +44,16 @@ class AppSettings extends ChangeNotifier {
   int get autoArchiveDays => _autoArchiveDays;
 
   /// The Worker the app syncs with. Not a secret: the tokens are.
-  String get workerUrl => _workerUrl;
+  ///
+  /// Empty or placeholder settings mean "the one the app ships with", so a
+  /// fresh install, a cleared field and a value left over from an older build
+  /// all end up at the same address instead of leaving the user on a setup
+  /// step before they can sign in.
+  String get workerUrl => CloudConfig.isPlaceholder(_workerUrl)
+      ? CloudConfig.defaultWorkerUrl
+      : _workerUrl;
 
-  bool get hasWorkerUrl => !CloudConfig.isPlaceholder(_workerUrl);
+  bool get hasWorkerUrl => CloudConfig.tryParse(workerUrl) != null;
 
   static Future<AppSettings> load(SettingsStore store) async {
     final values = await store.load();
