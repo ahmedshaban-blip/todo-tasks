@@ -1,7 +1,17 @@
 import { base64Decode, base64Encode, randomBytes, timingSafeEqual } from './crypto';
 
 export const PASSWORD_ALGORITHM = 'pbkdf2-sha256';
-export const DEFAULT_ITERATIONS = 100_000;
+
+/**
+ * 25,000 iterations of PBKDF2-SHA256, chosen to fit the Cloudflare free plan:
+ * a request there gets 10 ms of CPU, and 100,000 iterations measured about
+ * 15 ms. Lower than current password-hashing guidance, which is why failed
+ * sign-ins are throttled in src/login_throttle.ts. The count is stored inside
+ * every hash, so raising it later leaves existing users working and upgrades
+ * them one sign-in at a time.
+ */
+export const DEFAULT_ITERATIONS = 25_000;
+
 const SALT_BYTES = 16;
 const KEY_BYTES = 32;
 const MAX_ITERATIONS = 2_000_000;
@@ -49,6 +59,14 @@ export async function verifyPassword(password: string, stored: string): Promise<
   }
   const actual = await derive(password, salt, iterations);
   return timingSafeEqual(actual, expected);
+}
+
+/** How much work a stored hash carries. 0 when it is not one of ours. */
+export function iterationsOf(stored: string): number {
+  const parts = stored.split('$');
+  if (parts.length !== 4 || parts[0] !== PASSWORD_ALGORITHM) return 0;
+  const iterations = Number.parseInt(parts[1] ?? '', 10);
+  return Number.isFinite(iterations) ? iterations : 0;
 }
 
 /**
