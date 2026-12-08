@@ -140,6 +140,7 @@ class _SettingsDialogState extends State<_SettingsDialog> {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
     final settings = widget.settings;
+    final latest = _backups.isEmpty ? null : _backups.first;
 
     Widget choice(String label, bool selected, VoidCallback onTap) {
       return ChoiceChip(
@@ -330,40 +331,106 @@ class _SettingsDialogState extends State<_SettingsDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Row(
+                // The newest backup, in one line: when it was taken and how
+                // many tasks it holds. Everything else in the section hangs off
+                // this line, so it is the first thing read. "Back up now" sits
+                // on the same line instead of taking a button of its own: on a
+                // phone the row has no width to spare, and the wrap below means
+                // it drops to its own line rather than running off the edge.
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 10,
+                  runSpacing: 2,
                   children: <Widget>[
-                    OutlinedButton.icon(
+                    Text(
+                      latest == null
+                          ? l10n.emptyArchived
+                          : '${DateNames.fullDate(latest.createdAt, arabic: context.isArabicInterface)}'
+                              ' · ${_time(latest.createdAt)} · '
+                              '${l10n.tasksCount(latest.taskCount)}',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: latest == null
+                            ? colors.textMuted
+                            : colors.textSecondary,
+                      ),
+                    ),
+                    TextButton.icon(
                       onPressed: () {
                         widget.onBackupNow();
                         unawaited(_refresh());
                       },
-                      icon: const Icon(Icons.save_outlined, size: 16),
+                      icon: const Icon(Icons.save_outlined, size: 14),
                       label: Text(l10n.backupNow),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      onPressed: widget.onExport,
-                      icon: const Icon(Icons.ios_share_outlined, size: 16),
-                      label: Text(l10n.exportJson),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      onPressed: widget.onImport,
-                      icon: const Icon(Icons.file_download_outlined, size: 16),
-                      label: Text(l10n.importJson),
+                      style: TextButton.styleFrom(
+                        foregroundColor: colors.accent,
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(0, 32),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
-                if (_backups.isEmpty)
-                  Text(
-                    l10n.emptyArchived,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.textMuted),
+                const SizedBox(height: 6),
+                // One primary action: put the newest backup back. Restoring is
+                // the only thing here that changes what the app holds, so it is
+                // the filled button; the two file actions under it are
+                // secondary and leave the app's own data alone.
+                FilledButton.icon(
+                  onPressed: latest == null
+                      ? null
+                      : () async {
+                          await widget.onRestore(latest.path);
+                          await _refresh();
+                        },
+                  icon: const Icon(Icons.settings_backup_restore, size: 16),
+                  label: Text(l10n.restoreBackup),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: colors.primary,
+                    foregroundColor: colors.onPrimary,
+                    minimumSize: const Size.fromHeight(40),
                   ),
-                for (final backup in _backups.take(4))
+                ),
+                const SizedBox(height: 8),
+                // Stacked and full width on a phone, side by side once there is
+                // room for two labels, so neither the labels nor the row can be
+                // squeezed off the edge.
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final exportButton = OutlinedButton.icon(
+                      onPressed: widget.onExport,
+                      icon: const Icon(Icons.ios_share_outlined, size: 16),
+                      label: Text(l10n.exportJson),
+                    );
+                    final importButton = OutlinedButton.icon(
+                      onPressed: widget.onImport,
+                      icon: const Icon(Icons.file_download_outlined, size: 16),
+                      label: Text(l10n.importJson),
+                    );
+                    if (constraints.maxWidth < 480) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          exportButton,
+                          const SizedBox(height: 8),
+                          importButton,
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: <Widget>[
+                        Expanded(child: exportButton),
+                        const SizedBox(width: 8),
+                        Expanded(child: importButton),
+                      ],
+                    );
+                  },
+                ),
+                // Older backups keep a restore link of their own, so an earlier
+                // state is still reachable without a new primary action.
+                for (final backup in _backups.skip(1).take(3))
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(bottom: 4),
+                    padding: const EdgeInsetsDirectional.only(top: 4),
                     child: Row(
                       children: <Widget>[
                         Icon(Icons.history, size: 14, color: colors.textMuted),
@@ -491,14 +558,17 @@ class _AccountPanel extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 10),
-            Row(
+            // Wrapped, not a fixed row: two labels with icons do not fit side
+            // by side on a narrow phone in either direction.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: <Widget>[
                 OutlinedButton.icon(
                   onPressed: status.isBusy ? null : onSyncNow,
                   icon: const Icon(Icons.sync, size: 16),
                   label: Text(l10n.syncNow),
                 ),
-                const SizedBox(width: 8),
                 OutlinedButton.icon(
                   onPressed: onSignOut,
                   icon: const Icon(Icons.logout_rounded, size: 16),
