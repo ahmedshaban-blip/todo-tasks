@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter_test/flutter_test.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
 import 'package:todo_tasks/core/clock.dart';
@@ -129,4 +131,17 @@ Task makeTask({
     archivedAt: archivedAt,
     sortIndex: sortIndex,
   );
+}
+
+/// WCAG 2.1 contrast ratio, so colour decisions are measured, not eyeballed.
+double contrastRatio(Color a, Color b) {
+  double channel(double value) =>
+      value <= 0.03928 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4).toDouble();
+  double luminance(Color color) =>
+      0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+  final first = luminance(a);
+  final second = luminance(b);
+  final lighter = first > second ? first : second;
+  final darker = first > second ? second : first;
+  return (lighter + 0.05) / (darker + 0.05);
 }
