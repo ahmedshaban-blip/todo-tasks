@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../cloud/cloud_services.dart';
 import '../../l10n/l10n.dart';
 import '../../theme/app_colors.dart';
+import '../widgets/bidi_text.dart';
 import '../widgets/pills.dart';
+import '../widgets/sync_status_chip.dart';
 
 class SidebarAddButton extends StatefulWidget {
   const SidebarAddButton({super.key, required this.onPressed});
@@ -176,7 +179,9 @@ class SidebarIconAction extends StatelessWidget {
 
   final IconData icon;
   final String tooltip;
-  final VoidCallback onPressed;
+
+  /// Null disables the button, which is how a sync in flight says it is busy.
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -254,6 +259,103 @@ class LanguageButton extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The account row at the foot of the sidebar: who is signed in, how the last
+/// sync went, and the two actions that belong there.
+class SidebarAccount extends StatelessWidget {
+  const SidebarAccount({
+    super.key,
+    required this.cloud,
+    required this.onSignIn,
+    required this.onSignOut,
+    required this.onSyncNow,
+  });
+
+  final CloudServices cloud;
+  final VoidCallback onSignIn;
+  final VoidCallback onSignOut;
+  final VoidCallback onSyncNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final l10n = context.l10n;
+    final textTheme = Theme.of(context).textTheme;
+
+    return ListenableBuilder(
+      listenable: Listenable.merge(<Listenable>[cloud.session, cloud.sync]),
+      builder: (context, _) {
+        final user = cloud.session.user;
+        if (user == null) {
+          return Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 8),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: onSignIn,
+                icon: const Icon(Icons.cloud_outlined, size: 16),
+                label: Text(
+                  l10n.signIn,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          );
+        }
+        final status = cloud.sync.status;
+        return Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 10, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 2, end: 4),
+                child: Row(
+                  children: <Widget>[
+                    Icon(
+                      Icons.account_circle_outlined,
+                      size: 14,
+                      color: colors.textMuted,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: BidiText(
+                        user.email,
+                        maxLines: 1,
+                        style: textTheme.labelSmall
+                            ?.copyWith(color: colors.textSecondary),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                children: <Widget>[
+                  Flexible(
+                    child: SyncStatusChip(status: status, onTap: onSyncNow),
+                  ),
+                  const SizedBox(width: 4),
+                  SidebarIconAction(
+                    icon: Icons.sync,
+                    tooltip: l10n.syncNow,
+                    onPressed: status.isBusy ? null : onSyncNow,
+                  ),
+                  SidebarIconAction(
+                    icon: Icons.logout_rounded,
+                    tooltip: l10n.signOut,
+                    onPressed: onSignOut,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
