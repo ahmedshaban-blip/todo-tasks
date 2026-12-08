@@ -1,0 +1,23 @@
+{
+  "name": "todo-tasks-cloudflare",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare Worker + D1 backend for Todo Tasks: email/password accounts, per-user tasks, and pull-based sync.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "d1:ensure": "node scripts/ensure-d1.mjs",
+    "migrate:local": "wrangler d1 migrations apply todo-tasks-db --local",
+    "migrate:remote": "wrangler d1 migrations apply todo-tasks-db --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.4",
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.0",
+    "wrangler": "4.171.1"
+  }
+}
