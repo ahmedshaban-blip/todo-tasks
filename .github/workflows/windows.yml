@@ -6,6 +6,9 @@ name: Windows release
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'cloudflare/**'
+      - '.github/workflows/cloudflare.yml'
   workflow_dispatch:
 
 jobs:
