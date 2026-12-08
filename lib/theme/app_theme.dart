@@ -49,8 +49,12 @@ class AppTheme {
       dividerColor: colors.border,
       disabledColor: colors.textMuted,
       splashFactory: NoSplash.splashFactory,
-      highlightColor: Colors.transparent,
-      hoverColor: colors.hover,
+      // Overlays are translucent washes from the palette, never an opaque
+      // surface colour: an opaque one painted over a filled button washes the
+      // label out.
+      highlightColor: colors.pressedOverlay,
+      hoverColor: colors.hoverOverlay,
+      focusColor: colors.hoverOverlay,
       extensions: <ThemeExtension<dynamic>>[colors],
       visualDensity: VisualDensity.standard,
       iconTheme: IconThemeData(color: colors.textSecondary, size: 20),
