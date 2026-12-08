@@ -1,5 +1,5 @@
 name: todo_tasks
-description: "Todo Tasks - an offline desktop task manager for Windows, in Arabic and English."
+description: "Todo Tasks - an offline-first task manager for Windows and Android, in Arabic and English."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -14,14 +14,28 @@ dependencies:
   material_ui: ^1.1.0
   intl: ^0.20.2
   path: ^1.9.0
+  # The app's own writable folder on Android and iOS, where the environment
+  # variables a desktop has do not exist. See lib/data/app_paths.dart.
+  path_provider: ^2.1.6
   # Native Save/Open dialogs for JSON export and import. Official Flutter
-  # plugin, Windows support included; the only plugin in the app.
+  # plugin, Windows and Android support included.
   file_selector: ^1.1.0
+  # The platform's own secret store, for the cloud sign-in tokens. They must
+  # not live in the JSON data file, which is copied, exported and backed up.
+  # Android: Android Keystore, RSA-OAEP wrapped AES-GCM.
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # Lets the tests stand in for the platform's folder lookup and prove that
+  # Android goes through path_provider rather than a guessed path.
+  path_provider_platform_interface: ^2.1.3
+  plugin_platform_interface: ^2.1.8
+  # The seam the token tests stand on: the plugin's own platform interface, so
+  # the test proves the app goes through it instead of mocking a channel name.
+  flutter_secure_storage_platform_interface: ^2.1.1
 
 flutter:
   uses-material-design: true
