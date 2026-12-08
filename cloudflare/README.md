@@ -17,7 +17,9 @@ cloudflare/
   src/tokens.ts             signed access tokens (HS256)
   src/tasks.ts              task CRUD, the pull endpoint, batch sync
   src/validation.ts         what the server will accept
+  src/login_throttle.ts     brute-force protection for sign-in
   migrations/0001_init.sql  users, sessions, tasks, per-user sync counter
+  migrations/0002_login_attempts.sql  failed sign-in counters and short blocks
   test/                     the tests (they run in the real Workers runtime)
   scripts/ensure-d1.mjs     finds or creates the D1 database
   scripts/ensure-auth-secret.mjs  makes sure the Worker has a signing secret
@@ -33,7 +35,7 @@ Every task call needs a header: `Authorization: Bearer <accessToken>`
 | --- | --- | --- |
 | GET | `/health` | says whether the Worker is up |
 | POST | `/api/auth/register` | `{email, password}` -> `201` with tokens |
-| POST | `/api/auth/login` | `{email, password}` -> tokens |
+| POST | `/api/auth/login` | `{email, password}` -> tokens; `429` while an address is throttled |
 | POST | `/api/auth/refresh` | `{refreshToken}` -> a new pair; the old one is spent |
 | POST | `/api/auth/logout` | `{refreshToken}` -> ends that session |
 | GET | `/api/auth/me` | the signed-in user |
@@ -87,6 +89,9 @@ Errors are always JSON:
 ```json
 { "error": "invalid_credentials", "message": "That email or password is not right." }
 ```
+
+A throttled sign-in answers `429` with `too_many_attempts`, a `details.retryAfterSeconds`
+and a `Retry-After` header.
 
 A conflict on `PUT` or on sync adds the server's copy under `details.task` (or
 `task` in a sync result item), so the client can show what won without a second
@@ -182,15 +187,20 @@ and `CLOUDFLARE_ACCOUNT_ID` are in the environment.
 
 ## Tests
 
-`npm test` runs 29 tests inside the real Workers runtime (workerd) against a real
-local D1 database built from `migrations/0001_init.sql`:
+`npm test` runs 35 tests inside the real Workers runtime (workerd) against a real
+local D1 database built from the migration files:
 
 - **Accounts:** register returns usable tokens; a second account on the same
   email is refused, including with different capitalisation; short passwords and
   malformed emails are refused; the password is never stored or echoed back and
   the stored value is a PBKDF2 string.
 - **Sign-in:** the right password works; a wrong password and an unknown email
-  fail identically, so the API does not reveal which accounts exist.
+  fail identically, so the API does not reveal which accounts exist; a stored
+  hash with fewer iterations than the current setting is upgraded at sign-in.
+- **Brute force:** five failures block the address, the block refuses even the
+  right password and then lifts; a good sign-in clears the count; one blocked
+  address does not touch another account; an address that never registered is
+  blocked the same way; a failure pauses and a good sign-in does not.
 - **Tokens:** a missing token, an expired token, a token signed with another
   secret, a tampered token, and a refresh token used as an access token are all
   refused. Refresh rotates the pair and the old refresh token stops working.
@@ -205,15 +215,32 @@ local D1 database built from `migrations/0001_init.sql`:
 
 ## Security notes
 
-- Passwords are hashed with **PBKDF2-SHA256, 100,000 iterations, 16-byte random
+- Passwords are hashed with **PBKDF2-SHA256, 25,000 iterations, 16-byte random
   salt per user**, stored as `pbkdf2-sha256$iterations$salt$hash`. The iteration
   count travels with the hash, so it can be raised later without locking anyone
-  out. The password itself is never stored, logged, or returned.
-- **A hash costs about 15 ms of CPU** (measured in workerd here). The Workers
-  free plan allows 10 ms of CPU per request, so sign-in and registration need the
-  **Workers Paid plan ($5/month)**. If you must stay on the free plan, lower
-  `PBKDF2_ITERATIONS` in `wrangler.toml` to about 25,000 (roughly 4 ms), which is
-  weaker; upgrading is the better answer.
+  out: a sign-in that finds an older, cheaper hash re-hashes the password at the
+  current count on the spot. The password itself is never stored, logged, or
+  returned.
+- **Why 25,000, and what it costs you.** The Workers free plan allows 10 ms of
+  CPU per request. At 100,000 iterations a hash measured about 15 ms here, which
+  would have failed every sign-in with error 1102; at 25,000 it measures about
+  4 ms, so register and login fit with room to spare. That is below current
+  password-hashing guidance (OWASP suggests 600,000 for PBKDF2-SHA256), so the
+  hash alone would not protect weak passwords if the database ever leaked. Two
+  things carry that weight instead: the sign-in throttle below, which makes
+  guessing against the live API impractical, and the password you choose. **Use a
+  long one**, a passphrase of four or five words or 14+ characters. If you ever
+  move to the paid plan, raise `PBKDF2_ITERATIONS` in `wrangler.toml` and every
+  account upgrades itself at its next sign-in.
+- **Sign-in is throttled**, at almost no CPU cost (`src/login_throttle.ts`): five
+  failures for an address, or thirty from one IP, inside 15 minutes, and that
+  address is refused for 15 minutes with `429 too_many_attempts`. Each failure
+  also waits 300 ms of wall-clock time, which a Worker does not pay for in CPU.
+  The count restarts after 15 idle minutes, a good sign-in clears it, and a block
+  is only ever a timestamp a few minutes ahead, so nobody can be locked out for
+  good. The tradeoff to know: while an address is blocked its real owner waits
+  too, so someone who knows the email can keep that account's sign-in blocked in
+  15-minute slices. Task data is untouched and the block lifts by itself.
 - Access tokens are HS256-signed with `AUTH_SECRET`, last 15 minutes, and carry
   only the user id. Refresh tokens are 256 random bits, stored as SHA-256 hashes,
   last 30 days, and are rotated on every refresh.
@@ -221,9 +248,8 @@ local D1 database built from `migrations/0001_init.sql`:
   on `user_id = ?`, and the primary key is `(user_id, id)`, so a guessed or
   borrowed id finds nothing. The user id comes from the verified token, never
   from the request body.
-- Not included, and worth adding before this faces the open internet: login rate
-  limiting, email verification, password reset, and a check that a refresh token
-  was not replayed after rotation (today a replay is simply refused).
+- Not included: email verification, password reset, and a check that a refresh
+  token was not replayed after rotation (today a replay is simply refused).
 - `CORS_ORIGINS` is `*` because the Windows app is not a browser and uses a
   bearer token, not a cookie. Tighten it if a web build ever calls the API.
 
