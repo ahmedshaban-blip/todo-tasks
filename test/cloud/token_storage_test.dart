@@ -24,9 +24,9 @@ void main() {
       expect(uri.toString(), 'https://todo-tasks-api.ahmed.workers.dev');
     });
 
-    test('the shipped placeholder is not a usable address', () {
-      expect(CloudConfig.isPlaceholder(CloudConfig.defaultWorkerUrl), isTrue);
-      expect(CloudConfig.tryParse(CloudConfig.defaultWorkerUrl), isNull);
+    test('a placeholder address is not usable', () {
+      expect(CloudConfig.isPlaceholder(CloudConfig.placeholder), isTrue);
+      expect(CloudConfig.tryParse(CloudConfig.placeholder), isNull);
       expect(CloudConfig.tryParse('   '), isNull);
     });
 
