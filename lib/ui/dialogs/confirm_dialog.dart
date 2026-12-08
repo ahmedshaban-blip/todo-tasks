@@ -46,14 +46,18 @@ Future<bool> showConfirmDialog(
                 ),
               ],
               const SizedBox(height: 22),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
+              // A wrap, not a row: a long confirm label (Arabic ones are
+              // longer than their English twins) moves to its own line instead
+              // of running off the edge of the dialog.
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 8,
                 children: <Widget>[
                   TextButton(
                     onPressed: () => Navigator.of(dialogContext).pop(false),
                     child: Text(cancelLabel ?? l10n.cancel),
                   ),
-                  const SizedBox(width: 8),
                   FilledButton(
                     style: destructive
                         ? FilledButton.styleFrom(
