@@ -264,7 +264,7 @@ class _ShellActions {
   Future<void> toggleSelectedDone() async {
     final task = _selectedTask();
     if (task == null) return;
-    await toggleDone(task);
+    toggleDone(task);
   }
 
   Future<void> deleteSelected() async {
@@ -285,13 +285,22 @@ class _ShellActions {
     _dialogs.toast(_l10n.taskAdded, onUndo: () => unawaited(_repo.undo()));
   }
 
-  Future<void> toggleDone(Task task) async {
+  void toggleDone(Task task) {
     final wasFinished = task.isFinished;
-    await _repo.toggleDone(task.id);
-    _dialogs.toast(
+    _change(
+      () => _repo.toggleDone(task.id),
       wasFinished ? _l10n.statusNotStarted : _l10n.statusDone,
-      onUndo: () => unawaited(_repo.undo()),
     );
+  }
+
+  /// Runs a change and shows its notification at once.
+  ///
+  /// The repository changes its list and tells the page before it writes to
+  /// disk, so the notification does not wait for the drive: on a slow or busy
+  /// disk that would delay the undo affordance that goes with it.
+  void _change(Future<void> Function() change, String message) {
+    unawaited(change());
+    _dialogs.toast(message, onUndo: () => unawaited(_repo.undo()));
   }
 
   Future<void> handleAction(Task task, TaskAction action) async {
@@ -299,44 +308,34 @@ class _ShellActions {
       case TaskAction.edit:
         await openEditor(task);
       case TaskAction.startProgress:
-        await _setStatus(task, TaskStatus.inProgress, _l10n.statusInProgress);
+        _setStatus(task, TaskStatus.inProgress, _l10n.statusInProgress);
       case TaskAction.markDone:
-        await _setStatus(task, TaskStatus.done, _l10n.statusDone);
+        _setStatus(task, TaskStatus.done, _l10n.statusDone);
       case TaskAction.markCancelled:
-        await _setStatus(task, TaskStatus.cancelled, _l10n.statusCancelled);
+        _setStatus(task, TaskStatus.cancelled, _l10n.statusCancelled);
       case TaskAction.markNotStarted:
-        await _setStatus(task, TaskStatus.notStarted, _l10n.statusNotStarted);
+        _setStatus(task, TaskStatus.notStarted, _l10n.statusNotStarted);
       case TaskAction.moveToToday:
-        await _moveTo(task, _repo.today, _l10n.movedToToday);
+        _moveTo(task, _repo.today, _l10n.movedToToday);
       case TaskAction.moveToTomorrow:
-        await _moveTo(task, DateX.addDays(_repo.today, 1), _l10n.movedToTomorrow);
+        _moveTo(task, DateX.addDays(_repo.today, 1), _l10n.movedToTomorrow);
       case TaskAction.pickDate:
         await _pickDate(task);
       case TaskAction.archive:
-        await _repo.archive(task.id);
-        _dialogs.toast(_l10n.taskArchived,
-            onUndo: () => unawaited(_repo.undo()));
+        _change(() => _repo.archive(task.id), _l10n.taskArchived);
       case TaskAction.unarchive:
-        await _repo.unarchive(task.id);
-        _dialogs.toast(_l10n.taskRestored,
-            onUndo: () => unawaited(_repo.undo()));
+        _change(() => _repo.unarchive(task.id), _l10n.taskRestored);
       case TaskAction.delete:
         await _delete(task);
     }
   }
 
-  Future<void> _setStatus(
-    Task task,
-    TaskStatus status,
-    String message,
-  ) async {
-    await _repo.setStatus(task.id, status);
-    _dialogs.toast(message, onUndo: () => unawaited(_repo.undo()));
+  void _setStatus(Task task, TaskStatus status, String message) {
+    _change(() => _repo.setStatus(task.id, status), message);
   }
 
-  Future<void> _moveTo(Task task, DateTime day, String message) async {
-    await _repo.moveToDay(task.id, day);
-    _dialogs.toast(message, onUndo: () => unawaited(_repo.undo()));
+  void _moveTo(Task task, DateTime day, String message) {
+    _change(() => _repo.moveToDay(task.id, day), message);
   }
 
   Future<void> _pickDate(Task task) async {
@@ -348,7 +347,7 @@ class _ShellActions {
       helpText: _l10n.scheduledDay,
     );
     if (picked == null) return;
-    await _moveTo(task, picked, _l10n.saved);
+    _moveTo(task, picked, _l10n.saved);
   }
 
   Future<void> _delete(Task task) async {
