@@ -523,4 +523,210 @@ class AppLocalizationsEn extends AppLocalizations {
   String exportFailed(String error) {
     return 'Export failed: $error';
   }
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signInTitle => 'Sign in to sync your tasks';
+
+  @override
+  String get signInSubtitle =>
+      'Your tasks stay on this computer and also go to your account, so another computer can pick them up.';
+
+  @override
+  String get registerTitle => 'Create an account';
+
+  @override
+  String get registerSubtitle =>
+      'One account keeps your tasks together on every computer you sign in on.';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'At least 8 characters';
+
+  @override
+  String get passwordTooShort => 'A password needs at least 8 characters.';
+
+  @override
+  String get emailLooksWrong => 'That email address does not look right.';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get registerAction => 'Create account';
+
+  @override
+  String get switchToRegister => 'No account yet? Create one';
+
+  @override
+  String get switchToSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get continueOffline => 'Use without an account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String signOutBody(String email) {
+    return 'This removes the tasks stored on this computer for $email, and the saved sign-in. Your tasks stay in your account and come back when you sign in again.';
+  }
+
+  @override
+  String get signOutConfirm => 'Sign out and remove the local copy';
+
+  @override
+  String get signedOut =>
+      'Signed out. The tasks on this computer were removed.';
+
+  @override
+  String signInSucceeded(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get authWrongCredentials => 'That email or password is not right.';
+
+  @override
+  String get authEmailTaken =>
+      'An account with that email already exists. Sign in instead.';
+
+  @override
+  String get authWeakPassword =>
+      'The server wants a password of at least 8 characters.';
+
+  @override
+  String get authInvalidEmail =>
+      'The server did not accept that email address.';
+
+  @override
+  String get authSessionEnded =>
+      'Your session ended. Sign in again to keep syncing.';
+
+  @override
+  String get authOffline =>
+      'No connection. Your tasks are safe on this computer; try again when you are online.';
+
+  @override
+  String authServerError(String status) {
+    return 'The server had a problem ($status). Try again in a moment.';
+  }
+
+  @override
+  String get authServerMisconfigured =>
+      'The server is not set up yet. Check the Worker address and its AUTH_SECRET.';
+
+  @override
+  String get authNotConfigured => 'Set the Worker address first, in Settings.';
+
+  @override
+  String authUnknownError(String detail) {
+    return 'Something went wrong: $detail';
+  }
+
+  @override
+  String get cloudSection => 'Cloud sync';
+
+  @override
+  String get workerUrlLabel => 'Worker address';
+
+  @override
+  String get workerUrlHint =>
+      'https://todo-tasks-api.your-subdomain.workers.dev';
+
+  @override
+  String get workerUrlHelp =>
+      'The address Cloudflare prints after the first deploy. Leave it empty to keep the app local only.';
+
+  @override
+  String get workerUrlInvalid => 'That address is not a web address.';
+
+  @override
+  String get workerUrlSaved => 'Worker address saved';
+
+  @override
+  String get saveWorkerUrl => 'Save';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncSignedOut => 'Not signed in';
+
+  @override
+  String get syncSynced => 'Synced';
+
+  @override
+  String get syncSyncing => 'Syncing';
+
+  @override
+  String get syncOffline => 'Offline';
+
+  @override
+  String get syncError => 'Sync failed';
+
+  @override
+  String get syncNever => 'Not synced yet';
+
+  @override
+  String syncLastAt(String date, String time) {
+    return 'Last synced $date at $time';
+  }
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting',
+      one: '1 change waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncConflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks changed in two places; the newer copy was kept',
+      one: '1 task changed in two places; the newer copy was kept',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncRejected(String reason) {
+    return 'The server refused some tasks: $reason';
+  }
+
+  @override
+  String get syncStorageUnavailable =>
+      'This computer has no secure storage, so the sign-in will not be remembered after you close the app.';
+
+  @override
+  String syncFailedBecause(String reason) {
+    return 'Sync failed: $reason';
+  }
 }
