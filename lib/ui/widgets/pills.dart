@@ -40,10 +40,16 @@ class Pill extends StatelessWidget {
             Icon(icon, size: dense ? 11 : 12.5, color: foreground),
             const SizedBox(width: 4),
           ],
-          Text(
-            label,
-            style: (dense ? textTheme.labelSmall : textTheme.labelMedium)
-                ?.copyWith(color: foreground),
+          // A pill has to give way on a phone: it sits in a wrap beside the
+          // status ring and the row menu, which leaves little room.
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: (dense ? textTheme.labelSmall : textTheme.labelMedium)
+                  ?.copyWith(color: foreground),
+            ),
           ),
         ],
       ),
