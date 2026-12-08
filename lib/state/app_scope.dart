@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../cloud/cloud_services.dart';
 import '../core/clock.dart';
 import '../data/task_repository.dart';
 import '../ui/file_dialogs.dart';
@@ -14,6 +15,7 @@ class AppScope extends InheritedWidget {
     required this.settings,
     required this.files,
     required this.clock,
+    this.cloud,
     required super.child,
   });
 
@@ -21,6 +23,9 @@ class AppScope extends InheritedWidget {
   final AppSettings settings;
   final FileDialogs files;
   final Clock clock;
+
+  /// Null when this build runs without a cloud at all.
+  final CloudServices? cloud;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -33,5 +38,6 @@ class AppScope extends InheritedWidget {
       repository != oldWidget.repository ||
       settings != oldWidget.settings ||
       files != oldWidget.files ||
-      clock != oldWidget.clock;
+      clock != oldWidget.clock ||
+      cloud != oldWidget.cloud;
 }
