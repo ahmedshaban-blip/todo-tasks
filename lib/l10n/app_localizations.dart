@@ -1,0 +1,1037 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Todo Tasks'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline task manager'**
+  String get appTagline;
+
+  /// No description provided for @sidebarViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get sidebarViews;
+
+  /// No description provided for @navToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// No description provided for @navUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get navUpcoming;
+
+  /// No description provided for @navCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get navCompleted;
+
+  /// No description provided for @navOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get navOverdue;
+
+  /// No description provided for @navArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get navArchived;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get searchHint;
+
+  /// No description provided for @searchResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for “{query}”'**
+  String searchResultsFor(String query);
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches that search.'**
+  String get searchNoResults;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get addTask;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a task, then press Enter'**
+  String get quickAddHint;
+
+  /// No description provided for @quickAddHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Try “call the bank tomorrow #money !2”'**
+  String get quickAddHelp;
+
+  /// No description provided for @newTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get newTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskTitle;
+
+  /// No description provided for @taskNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get taskNotes;
+
+  /// No description provided for @scheduledDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled day'**
+  String get scheduledDay;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// No description provided for @priority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get priority;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// No description provided for @checklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get checklist;
+
+  /// No description provided for @addChecklistItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a step'**
+  String get addChecklistItem;
+
+  /// No description provided for @addTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get addTag;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything worth remembering'**
+  String get notesHint;
+
+  /// No description provided for @titleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs doing?'**
+  String get titleHint;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from archive'**
+  String get unarchive;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @markDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get markDone;
+
+  /// No description provided for @markInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark in progress'**
+  String get markInProgress;
+
+  /// No description provided for @markCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark cancelled'**
+  String get markCancelled;
+
+  /// No description provided for @markNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark not started'**
+  String get markNotStarted;
+
+  /// No description provided for @reopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get reopen;
+
+  /// No description provided for @moveToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to today'**
+  String get moveToToday;
+
+  /// No description provided for @moveToTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to tomorrow'**
+  String get moveToTomorrow;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get moreActions;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear date'**
+  String get clearDate;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @noDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get noDate;
+
+  /// No description provided for @scheduledFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled {date}'**
+  String scheduledFor(String date);
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @completedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String completedOn(String date);
+
+  /// No description provided for @archivedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived {date}'**
+  String archivedOn(String date);
+
+  /// No description provided for @overdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since {date}'**
+  String overdueSince(String date);
+
+  /// No description provided for @tasksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No tasks} one{1 task} other{{count} tasks}}'**
+  String tasksCount(int count);
+
+  /// No description provided for @daysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day late} other{{count} days late}}'**
+  String daysLate(int count);
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} steps'**
+  String checklistProgress(int done, int total);
+
+  /// No description provided for @archivedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 task archived} other{{count} tasks archived}}'**
+  String archivedCount(int count);
+
+  /// No description provided for @emptyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today. Enjoy the quiet.'**
+  String get emptyToday;
+
+  /// No description provided for @emptyUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing scheduled ahead.'**
+  String get emptyUpcoming;
+
+  /// No description provided for @emptyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed yet.'**
+  String get emptyCompleted;
+
+  /// No description provided for @emptyOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is late. Good.'**
+  String get emptyOverdue;
+
+  /// No description provided for @emptyArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'The archive is empty.'**
+  String get emptyArchived;
+
+  /// No description provided for @emptySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No task matches what you typed.'**
+  String get emptySearch;
+
+  /// No description provided for @emptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get emptyFiltered;
+
+  /// No description provided for @moveAllOverdueToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Move all overdue to today'**
+  String get moveAllOverdueToToday;
+
+  /// No description provided for @archiveAllCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive all completed'**
+  String get archiveAllCompleted;
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this task?'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” will be removed. You can undo with Ctrl+Z.'**
+  String confirmDeleteBody(String title);
+
+  /// No description provided for @confirmArchiveAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {count} completed tasks?'**
+  String confirmArchiveAllTitle(int count);
+
+  /// No description provided for @confirmArchiveAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They move to Archived and leave the Completed list.'**
+  String get confirmArchiveAllBody;
+
+  /// No description provided for @taskAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Task added'**
+  String get taskAdded;
+
+  /// No description provided for @taskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get taskDeleted;
+
+  /// No description provided for @taskArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Task archived'**
+  String get taskArchived;
+
+  /// No description provided for @taskRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Task restored'**
+  String get taskRestored;
+
+  /// No description provided for @undoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get undoDone;
+
+  /// No description provided for @movedToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to today'**
+  String get movedToToday;
+
+  /// No description provided for @movedToTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to tomorrow'**
+  String get movedToTomorrow;
+
+  /// No description provided for @tasksMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks moved'**
+  String get tasksMoved;
+
+  /// No description provided for @nothingToUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to undo'**
+  String get nothingToUndo;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @autoArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-archive completed tasks'**
+  String get autoArchive;
+
+  /// No description provided for @autoArchiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move completed tasks to the archive after {days} days'**
+  String autoArchiveHint(int days);
+
+  /// No description provided for @backups.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get backups;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// No description provided for @backupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created'**
+  String get backupCreated;
+
+  /// No description provided for @lastBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String lastBackup(String date);
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get restoreDone;
+
+  /// No description provided for @exportJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to JSON'**
+  String get exportJson;
+
+  /// No description provided for @importJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from JSON'**
+  String get importJson;
+
+  /// No description provided for @exportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String exportDone(String path);
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} tasks'**
+  String importDone(int count);
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed: {error}'**
+  String importFailed(String error);
+
+  /// No description provided for @importReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace everything?'**
+  String get importReplaceTitle;
+
+  /// No description provided for @importReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The file has {count} tasks. Replace the current list, or merge them in?'**
+  String importReplaceBody(int count);
+
+  /// No description provided for @importReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get importReplace;
+
+  /// No description provided for @importMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get importMerge;
+
+  /// No description provided for @dataFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Data folder: {path}'**
+  String dataFolder(String path);
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String version(String version);
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @commandPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Command palette'**
+  String get commandPalette;
+
+  /// No description provided for @commandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a command…'**
+  String get commandHint;
+
+  /// No description provided for @cmdNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get cmdNewTask;
+
+  /// No description provided for @cmdGoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get cmdGoToday;
+
+  /// No description provided for @cmdGoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Upcoming'**
+  String get cmdGoUpcoming;
+
+  /// No description provided for @cmdGoCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Completed'**
+  String get cmdGoCompleted;
+
+  /// No description provided for @cmdGoOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Overdue'**
+  String get cmdGoOverdue;
+
+  /// No description provided for @cmdGoArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Archived'**
+  String get cmdGoArchived;
+
+  /// No description provided for @cmdToggleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle light and dark'**
+  String get cmdToggleTheme;
+
+  /// No description provided for @cmdSwitchLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch language'**
+  String get cmdSwitchLanguage;
+
+  /// No description provided for @cmdExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export tasks to JSON'**
+  String get cmdExport;
+
+  /// No description provided for @cmdImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import tasks from JSON'**
+  String get cmdImport;
+
+  /// No description provided for @cmdBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get cmdBackupNow;
+
+  /// No description provided for @cmdSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get cmdSettings;
+
+  /// No description provided for @cmdShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get cmdShortcuts;
+
+  /// No description provided for @cmdArchiveAllCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive all completed'**
+  String get cmdArchiveAllCompleted;
+
+  /// No description provided for @cmdMoveOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Move all overdue to today'**
+  String get cmdMoveOverdue;
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get shortcutNewTask;
+
+  /// No description provided for @shortcutSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus search'**
+  String get shortcutSearch;
+
+  /// No description provided for @shortcutPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Command palette'**
+  String get shortcutPalette;
+
+  /// No description provided for @shortcutUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last change'**
+  String get shortcutUndo;
+
+  /// No description provided for @shortcutViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch view (1–5)'**
+  String get shortcutViews;
+
+  /// No description provided for @shortcutToggleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle done on the selected task'**
+  String get shortcutToggleDone;
+
+  /// No description provided for @shortcutEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the selected task'**
+  String get shortcutEdit;
+
+  /// No description provided for @shortcutDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected task'**
+  String get shortcutDelete;
+
+  /// No description provided for @shortcutMoveSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the selection'**
+  String get shortcutMoveSelection;
+
+  /// No description provided for @shortcutClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close a dialog or clear search'**
+  String get shortcutClose;
+
+  /// No description provided for @shortcutSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get shortcutSettings;
+
+  /// No description provided for @shortcutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this list'**
+  String get shortcutHelp;
+
+  /// No description provided for @statusNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get statusNotStarted;
+
+  /// No description provided for @statusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statusInProgress;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get statusDone;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @priorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get priorityNone;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @tooltipToggleDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle done (Space)'**
+  String get tooltipToggleDone;
+
+  /// No description provided for @tooltipEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit (Enter)'**
+  String get tooltipEdit;
+
+  /// No description provided for @tooltipDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete (Del)'**
+  String get tooltipDelete;
+
+  /// No description provided for @titleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A task needs a title'**
+  String get titleRequired;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String exportFailed(String error);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

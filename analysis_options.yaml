@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - windows/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # A private field cannot be an initializing formal on a named parameter in
+    # Dart, so this rule cannot be satisfied by constructors that take their
+    # dependencies as private named fields.
+    prefer_initializing_formals: false
+    prefer_single_quotes: true
+    always_declare_return_types: true
+    unawaited_futures: true
+    avoid_print: true

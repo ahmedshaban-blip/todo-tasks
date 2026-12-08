@@ -1,0 +1,132 @@
+import 'dart:io';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:todo_tasks/app.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/data/settings_store.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/data/task_repository.dart';
+import 'package:todo_tasks/data/task_store.dart';
+import 'package:todo_tasks/state/app_settings.dart';
+import 'package:todo_tasks/ui/file_dialogs.dart';
+
+/// Records what the app would have asked the operating system to do.
+class FakeFileDialogs implements FileDialogs {
+  FakeFileDialogs({this.savePath, this.openPath});
+
+  String? savePath;
+  String? openPath;
+  int saveCalls = 0;
+  int openCalls = 0;
+
+  @override
+  Future<String?> pickSavePath({required String suggestedName}) async {
+    saveCalls++;
+    return savePath;
+  }
+
+  @override
+  Future<String?> pickOpenPath() async {
+    openCalls++;
+    return openPath;
+  }
+}
+
+/// One throwaway app instance: its own data folder, a pinned clock, and a
+/// repository that has already loaded whatever tasks the test seeded.
+class TestHarness {
+  TestHarness({
+    required this.dir,
+    required this.clock,
+    required this.store,
+    required this.repo,
+    required this.settings,
+    required this.files,
+  });
+
+  final Directory dir;
+  final FixedClock clock;
+  final TaskStore store;
+  final TaskRepository repo;
+  final AppSettings settings;
+  final FakeFileDialogs files;
+
+  Widget get app => TodoTasksApp(
+        repository: repo,
+        settings: settings,
+        files: files,
+        clock: clock,
+      );
+
+  Future<void> dispose() async {
+    if (await dir.exists()) {
+      await dir.delete(recursive: true);
+    }
+  }
+}
+
+DateTime defaultNow() => DateTime(2026, 12, 8, 9, 30);
+
+Future<TestHarness> createHarness({
+  DateTime? now,
+  List<Task> tasks = const <Task>[],
+  Locale? locale,
+  ThemeMode themeMode = ThemeMode.light,
+}) async {
+  final dir = await Directory.systemTemp.createTemp('todo_tasks_test');
+  final clock = FixedClock(now ?? defaultNow());
+  final store = TaskStore(dataDir: dir, clock: clock);
+  if (tasks.isNotEmpty) {
+    await store.save(tasks);
+  }
+  final repo = TaskRepository(store: store, clock: clock, random: Random(7));
+  await repo.load();
+  final settings = AppSettings(
+    store: SettingsStore(dataDir: dir.path),
+    locale: locale,
+    themeMode: themeMode,
+  );
+  return TestHarness(
+    dir: dir,
+    clock: clock,
+    store: store,
+    repo: repo,
+    settings: settings,
+    files: FakeFileDialogs(),
+  );
+}
+
+/// A task with sensible defaults, so tests only state what they care about.
+Task makeTask({
+  String id = 't1',
+  String title = 'Task',
+  String notes = '',
+  DateTime? scheduled,
+  DateTime? due,
+  TaskStatus status = TaskStatus.notStarted,
+  TaskPriority priority = TaskPriority.none,
+  List<String> tags = const <String>[],
+  List<ChecklistItem> checklist = const <ChecklistItem>[],
+  DateTime? completedAt,
+  DateTime? archivedAt,
+  int sortIndex = 0,
+}) {
+  final created = DateTime(2026, 12, 1, 8);
+  return Task(
+    id: id,
+    title: title,
+    notes: notes,
+    scheduledDate: scheduled,
+    dueDate: due,
+    status: status,
+    priority: priority,
+    tags: tags,
+    checklist: checklist,
+    createdAt: created,
+    updatedAt: created,
+    completedAt: completedAt,
+    archivedAt: archivedAt,
+    sortIndex: sortIndex,
+  );
+}

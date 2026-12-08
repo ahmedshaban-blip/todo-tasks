@@ -1,0 +1,85 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/app_colors.dart';
+import 'bidi_text.dart';
+
+/// A day heading in Upcoming, Completed and Archived. It doubles as the drop
+/// target for dragging a task onto another day.
+class DayHeader extends StatefulWidget {
+  const DayHeader({
+    super.key,
+    required this.label,
+    required this.count,
+    this.onAcceptDrop,
+    this.showDropHint = false,
+  });
+
+  final String label;
+  final int count;
+  final void Function(String taskId)? onAcceptDrop;
+  final bool showDropHint;
+
+  @override
+  State<DayHeader> createState() => _DayHeaderState();
+}
+
+class _DayHeaderState extends State<DayHeader> {
+  bool _hovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final textTheme = Theme.of(context).textTheme;
+
+    final content = AnimatedContainer(
+      duration: const Duration(milliseconds: 120),
+      margin: const EdgeInsetsDirectional.only(top: 14, bottom: 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
+      decoration: BoxDecoration(
+        color: _hovering ? colors.infoSubtle : Colors.transparent,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: _hovering ? colors.info : Colors.transparent,
+        ),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: BidiText(
+              widget.label,
+              style: textTheme.labelLarge?.copyWith(
+                color: _hovering ? colors.info : colors.textSecondary,
+                letterSpacing: 0.3,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '${widget.count}',
+            style: textTheme.labelMedium?.copyWith(color: colors.textMuted),
+          ),
+          if (widget.showDropHint && _hovering) ...<Widget>[
+            const SizedBox(width: 8),
+            Icon(Icons.move_to_inbox_outlined, size: 15, color: colors.info),
+          ],
+        ],
+      ),
+    );
+
+    final handler = widget.onAcceptDrop;
+    if (handler == null) return content;
+
+    return DragTarget<String>(
+      onWillAcceptWithDetails: (_) {
+        setState(() => _hovering = true);
+        return true;
+      },
+      onLeave: (_) => setState(() => _hovering = false),
+      onAcceptWithDetails: (details) {
+        setState(() => _hovering = false);
+        handler(details.data);
+      },
+      builder: (context, candidate, rejected) => content,
+    );
+  }
+}

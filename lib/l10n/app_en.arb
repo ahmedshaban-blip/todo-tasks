@@ -1,0 +1,304 @@
+{
+  "@@locale": "en",
+  "appName": "Todo Tasks",
+  "appTagline": "Offline task manager",
+  "sidebarViews": "Views",
+  "navToday": "Today",
+  "navUpcoming": "Upcoming",
+  "navCompleted": "Completed",
+  "navOverdue": "Overdue",
+  "navArchived": "Archived",
+  "searchHint": "Search tasks",
+  "searchResultsFor": "Results for “{query}”",
+  "@searchResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResults": "Nothing matches that search.",
+  "clearSearch": "Clear search",
+  "addTask": "Add task",
+  "quickAddHint": "Write a task, then press Enter",
+  "quickAddHelp": "Try “call the bank tomorrow #money !2”",
+  "newTask": "New task",
+  "editTask": "Edit task",
+  "taskTitle": "Title",
+  "taskNotes": "Notes",
+  "scheduledDay": "Scheduled day",
+  "dueDate": "Due date",
+  "priority": "Priority",
+  "status": "Status",
+  "tags": "Tags",
+  "checklist": "Checklist",
+  "addChecklistItem": "Add a step",
+  "addTag": "Add a tag",
+  "notesHint": "Anything worth remembering",
+  "titleHint": "What needs doing?",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "archive": "Archive",
+  "unarchive": "Restore from archive",
+  "edit": "Edit",
+  "undo": "Undo",
+  "markDone": "Mark done",
+  "markInProgress": "Mark in progress",
+  "markCancelled": "Mark cancelled",
+  "markNotStarted": "Mark not started",
+  "reopen": "Reopen",
+  "moveToToday": "Move to today",
+  "moveToTomorrow": "Move to tomorrow",
+  "moreActions": "More actions",
+  "close": "Close",
+  "pickDate": "Pick a date",
+  "clearDate": "Clear date",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "noDate": "No date",
+  "scheduledFor": "Scheduled {date}",
+  "@scheduledFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "completedOn": "Completed {date}",
+  "@completedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "archivedOn": "Archived {date}",
+  "@archivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdueSince": "Overdue since {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksCount": "{count, plural, =0{No tasks} one{1 task} other{{count} tasks}}",
+  "@tasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLate": "{count, plural, one{1 day late} other{{count} days late}}",
+  "@daysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistProgress": "{done} of {total} steps",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "archivedCount": "{count, plural, one{1 task archived} other{{count} tasks archived}}",
+  "@archivedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyToday": "Nothing due today. Enjoy the quiet.",
+  "emptyUpcoming": "Nothing scheduled ahead.",
+  "emptyCompleted": "Nothing completed yet.",
+  "emptyOverdue": "Nothing is late. Good.",
+  "emptyArchived": "The archive is empty.",
+  "emptySearch": "No task matches what you typed.",
+  "emptyFiltered": "Nothing here yet.",
+  "moveAllOverdueToToday": "Move all overdue to today",
+  "archiveAllCompleted": "Archive all completed",
+  "confirmDeleteTitle": "Delete this task?",
+  "confirmDeleteBody": "“{title}” will be removed. You can undo with Ctrl+Z.",
+  "@confirmDeleteBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmArchiveAllTitle": "Archive {count} completed tasks?",
+  "@confirmArchiveAllTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmArchiveAllBody": "They move to Archived and leave the Completed list.",
+  "taskAdded": "Task added",
+  "taskDeleted": "Task deleted",
+  "taskArchived": "Task archived",
+  "taskRestored": "Task restored",
+  "undoDone": "Undone",
+  "movedToToday": "Moved to today",
+  "movedToTomorrow": "Moved to tomorrow",
+  "tasksMoved": "Tasks moved",
+  "nothingToUndo": "Nothing to undo",
+  "settings": "Settings",
+  "language": "Language",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "autoArchive": "Auto-archive completed tasks",
+  "autoArchiveHint": "Move completed tasks to the archive after {days} days",
+  "@autoArchiveHint": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "backups": "Backups",
+  "backupNow": "Back up now",
+  "backupCreated": "Backup created",
+  "lastBackup": "Last backup: {date}",
+  "@lastBackup": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreBackup": "Restore this backup",
+  "restoreDone": "Backup restored",
+  "exportJson": "Export to JSON",
+  "importJson": "Import from JSON",
+  "exportDone": "Saved to {path}",
+  "@exportDone": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importDone": "Imported {count} tasks",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "Import failed: {error}",
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importReplaceTitle": "Replace everything?",
+  "importReplaceBody": "The file has {count} tasks. Replace the current list, or merge them in?",
+  "@importReplaceBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importReplace": "Replace",
+  "importMerge": "Merge",
+  "dataFolder": "Data folder: {path}",
+  "@dataFolder": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "saved": "Saved",
+  "commandPalette": "Command palette",
+  "commandHint": "Type a command…",
+  "cmdNewTask": "New task",
+  "cmdGoToday": "Go to Today",
+  "cmdGoUpcoming": "Go to Upcoming",
+  "cmdGoCompleted": "Go to Completed",
+  "cmdGoOverdue": "Go to Overdue",
+  "cmdGoArchived": "Go to Archived",
+  "cmdToggleTheme": "Toggle light and dark",
+  "cmdSwitchLanguage": "Switch language",
+  "cmdExport": "Export tasks to JSON",
+  "cmdImport": "Import tasks from JSON",
+  "cmdBackupNow": "Back up now",
+  "cmdSettings": "Open settings",
+  "cmdShortcuts": "Keyboard shortcuts",
+  "cmdArchiveAllCompleted": "Archive all completed",
+  "cmdMoveOverdue": "Move all overdue to today",
+  "shortcutsTitle": "Keyboard shortcuts",
+  "shortcutNewTask": "New task",
+  "shortcutSearch": "Focus search",
+  "shortcutPalette": "Command palette",
+  "shortcutUndo": "Undo last change",
+  "shortcutViews": "Switch view (1–5)",
+  "shortcutToggleDone": "Toggle done on the selected task",
+  "shortcutEdit": "Edit the selected task",
+  "shortcutDelete": "Delete the selected task",
+  "shortcutMoveSelection": "Move the selection",
+  "shortcutClose": "Close a dialog or clear search",
+  "shortcutSettings": "Settings",
+  "shortcutHelp": "Show this list",
+  "statusNotStarted": "Not started",
+  "statusInProgress": "In progress",
+  "statusDone": "Done",
+  "statusCancelled": "Cancelled",
+  "priorityNone": "None",
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "tooltipToggleDone": "Toggle done (Space)",
+  "tooltipEdit": "Edit (Enter)",
+  "tooltipDelete": "Delete (Del)",
+  "titleRequired": "A task needs a title",
+  "exportFailed": "Export failed: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
+}
