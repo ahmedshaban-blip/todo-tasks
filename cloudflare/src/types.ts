@@ -7,6 +7,10 @@ export interface Bindings {
   REFRESH_TOKEN_TTL_SECONDS?: string;
   PBKDF2_ITERATIONS?: string;
   CORS_ORIGINS?: string;
+  /** Brute-force protection, all in seconds unless the name says otherwise. */
+  LOGIN_WINDOW_SECONDS?: string;
+  LOGIN_BLOCK_SECONDS?: string;
+  LOGIN_FAILURE_DELAY_MS?: string;
 }
 
 export type Env = Bindings;
@@ -95,4 +99,12 @@ export interface SessionRow {
   expires_at: string;
   revoked_at: string | null;
   last_used_at: string | null;
+}
+
+export interface LoginAttemptRow {
+  bucket: string;
+  failures: number;
+  first_failure_at: string;
+  last_failure_at: string;
+  blocked_until: string | null;
 }
