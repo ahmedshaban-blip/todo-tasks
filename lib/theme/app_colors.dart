@@ -14,6 +14,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     required this.surfaceRaised,
     required this.hover,
     required this.selected,
+    required this.hoverOverlay,
+    required this.pressedOverlay,
     required this.border,
     required this.borderStrong,
     required this.textPrimary,
@@ -48,6 +50,13 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   /// Interaction states for rows and list items.
   final Color hover;
   final Color selected;
+
+  /// Translucent washes painted over whatever is underneath, for buttons and
+  /// other widgets that cannot change their own fill. They are dark on light
+  /// and light on dark, so a hover always moves away from the label colour
+  /// instead of towards it.
+  final Color hoverOverlay;
+  final Color pressedOverlay;
 
   final Color border;
   final Color borderStrong;
@@ -85,6 +94,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surfaceRaised: Color(0xFFFFFFFF),
     hover: Color(0xFFEDEFF3),
     selected: Color(0xFFE6E9EF),
+    hoverOverlay: Color(0x140F172A),
+    pressedOverlay: Color(0x240F172A),
     border: Color(0xFFE3E6EB),
     borderStrong: Color(0xFFC9D0DA),
     textPrimary: Color(0xFF0F172A),
@@ -115,6 +126,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surfaceRaised: Color(0xFF1C2029),
     hover: Color(0xFF1D222B),
     selected: Color(0xFF232935),
+    hoverOverlay: Color(0x1AFFFFFF),
+    pressedOverlay: Color(0x29FFFFFF),
     border: Color(0xFF262B36),
     borderStrong: Color(0xFF39414F),
     textPrimary: Color(0xFFE7EBF2),
@@ -149,6 +162,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     Color? surfaceRaised,
     Color? hover,
     Color? selected,
+    Color? hoverOverlay,
+    Color? pressedOverlay,
     Color? border,
     Color? borderStrong,
     Color? textPrimary,
@@ -178,6 +193,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       surfaceRaised: surfaceRaised ?? this.surfaceRaised,
       hover: hover ?? this.hover,
       selected: selected ?? this.selected,
+      hoverOverlay: hoverOverlay ?? this.hoverOverlay,
+      pressedOverlay: pressedOverlay ?? this.pressedOverlay,
       border: border ?? this.border,
       borderStrong: borderStrong ?? this.borderStrong,
       textPrimary: textPrimary ?? this.textPrimary,
@@ -213,6 +230,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       surfaceRaised: mix(surfaceRaised, other.surfaceRaised),
       hover: mix(hover, other.hover),
       selected: mix(selected, other.selected),
+      hoverOverlay: mix(hoverOverlay, other.hoverOverlay),
+      pressedOverlay: mix(pressedOverlay, other.pressedOverlay),
       border: mix(border, other.border),
       borderStrong: mix(borderStrong, other.borderStrong),
       textPrimary: mix(textPrimary, other.textPrimary),
