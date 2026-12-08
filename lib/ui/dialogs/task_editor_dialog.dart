@@ -95,7 +95,8 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
   }
 
   void _save() {
-    final title = _title.text.trim();
+    // A title is one line even if it was typed or pasted across several.
+    final title = _title.text.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (title.isEmpty) {
       setState(() => _error = context.l10n.titleRequired);
       return;
@@ -149,7 +150,14 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
           TextField(
             controller: _title,
             autofocus: true,
+            // A long title wraps here instead of scrolling out of sight.
+            minLines: 1,
+            maxLines: 4,
+            textInputAction: TextInputAction.done,
             onSubmitted: (_) => _save(),
+            onChanged: (_) {
+              if (_error != null) setState(() => _error = null);
+            },
             style: textTheme.bodyLarge,
             decoration: InputDecoration(
               labelText: l10n.taskTitle,
@@ -160,8 +168,8 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
           const SizedBox(height: 12),
           TextField(
             controller: _notes,
-            minLines: 2,
-            maxLines: 4,
+            minLines: 3,
+            maxLines: 8,
             style: textTheme.bodyMedium,
             decoration: InputDecoration(
               labelText: l10n.taskNotes,
