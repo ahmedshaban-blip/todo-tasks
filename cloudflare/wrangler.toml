@@ -15,9 +15,19 @@ database_id = "00000000-0000-0000-0000-000000000000"
 ACCESS_TOKEN_TTL_SECONDS = "900"
 # 30 days.
 REFRESH_TOKEN_TTL_SECONDS = "2592000"
-# PBKDF2-SHA256 work factor. See README: hashing needs CPU, and the Workers
-# free plan gives a request 10 ms of it.
-PBKDF2_ITERATIONS = "100000"
+# PBKDF2-SHA256 work factor. The Workers free plan gives a request 10 ms of
+# CPU, and 25,000 iterations measures about 4 ms. The count is stored inside
+# every hash, so raising this later upgrades accounts one sign-in at a time.
+PBKDF2_ITERATIONS = "25000"
 # Comma-separated list of browser origins allowed to call the API, or "*".
 # The Windows app is not a browser, so it does not need this at all.
 CORS_ORIGINS = "*"
+
+# Brute-force protection for sign-in (src/login_throttle.ts). Costs a couple of
+# tiny D1 statements and a wall-clock wait, no CPU.
+# Failures allowed before the address is refused: 5 per email, 30 per IP.
+# The count starts again after 15 idle minutes, and a block lasts 15 minutes.
+LOGIN_WINDOW_SECONDS = "900"
+LOGIN_BLOCK_SECONDS = "900"
+# Wall-clock pause on every failed sign-in, in milliseconds.
+LOGIN_FAILURE_DELAY_MS = "300"
