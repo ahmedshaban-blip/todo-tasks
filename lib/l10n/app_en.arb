@@ -300,5 +300,132 @@
         "type": "String"
       }
     }
+  },
+  "account": "Account",
+  "signIn": "Sign in",
+  "signInTitle": "Sign in to sync your tasks",
+  "signInSubtitle": "Your tasks stay on this computer and also go to your account, so another computer can pick them up.",
+  "registerTitle": "Create an account",
+  "registerSubtitle": "One account keeps your tasks together on every computer you sign in on.",
+  "emailLabel": "Email",
+  "emailHint": "you@example.com",
+  "passwordLabel": "Password",
+  "passwordHint": "At least 8 characters",
+  "passwordTooShort": "A password needs at least 8 characters.",
+  "emailLooksWrong": "That email address does not look right.",
+  "signInAction": "Sign in",
+  "registerAction": "Create account",
+  "switchToRegister": "No account yet? Create one",
+  "switchToSignIn": "Already have an account? Sign in",
+  "continueOffline": "Use without an account",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "This removes the tasks stored on this computer for {email}, and the saved sign-in. Your tasks stay in your account and come back when you sign in again.",
+  "@signOutBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signOutConfirm": "Sign out and remove the local copy",
+  "signedOut": "Signed out. The tasks on this computer were removed.",
+  "signInSucceeded": "Signed in as {email}",
+  "@signInSucceeded": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSignedInAs": "Signed in as {email}",
+  "@accountSignedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "authWrongCredentials": "That email or password is not right.",
+  "authEmailTaken": "An account with that email already exists. Sign in instead.",
+  "authWeakPassword": "The server wants a password of at least 8 characters.",
+  "authInvalidEmail": "The server did not accept that email address.",
+  "authSessionEnded": "Your session ended. Sign in again to keep syncing.",
+  "authOffline": "No connection. Your tasks are safe on this computer; try again when you are online.",
+  "authServerError": "The server had a problem ({status}). Try again in a moment.",
+  "@authServerError": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "authServerMisconfigured": "The server is not set up yet. Check the Worker address and its AUTH_SECRET.",
+  "authNotConfigured": "Set the Worker address first, in Settings.",
+  "authUnknownError": "Something went wrong: {detail}",
+  "@authUnknownError": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSection": "Cloud sync",
+  "workerUrlLabel": "Worker address",
+  "workerUrlHint": "https://todo-tasks-api.your-subdomain.workers.dev",
+  "workerUrlHelp": "The address Cloudflare prints after the first deploy. Leave it empty to keep the app local only.",
+  "workerUrlInvalid": "That address is not a web address.",
+  "workerUrlSaved": "Worker address saved",
+  "saveWorkerUrl": "Save",
+  "syncNow": "Sync now",
+  "syncSignedOut": "Not signed in",
+  "syncSynced": "Synced",
+  "syncSyncing": "Syncing",
+  "syncOffline": "Offline",
+  "syncError": "Sync failed",
+  "syncNever": "Not synced yet",
+  "syncLastAt": "Last synced {date} at {time}",
+  "@syncLastAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncPending": "{count, plural, =1{1 change waiting} other{{count} changes waiting}}",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncConflicts": "{count, plural, =1{1 task changed in two places; the newer copy was kept} other{{count} tasks changed in two places; the newer copy was kept}}",
+  "@syncConflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRejected": "The server refused some tasks: {reason}",
+  "@syncRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStorageUnavailable": "This computer has no secure storage, so the sign-in will not be remembered after you close the app.",
+  "syncFailedBecause": "Sync failed: {reason}",
+  "@syncFailedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }
