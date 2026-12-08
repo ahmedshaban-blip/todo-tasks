@@ -118,6 +118,24 @@ class TaskStore {
     return backupNow(tasks);
   }
 
+  /// Removes the whole local copy: the task file, the previous version kept
+  /// beside it, and the dated backups. Signing out promises exactly this, so
+  /// it must delete the files rather than write an empty list over them.
+  Future<void> clearAll() async {
+    for (final target in <File>[file, backupOfPrevious]) {
+      try {
+        if (await target.exists()) await target.delete();
+      } on FileSystemException {
+        // A missing file is the state we want; nothing to do.
+      }
+    }
+    try {
+      if (await backupDir.exists()) await backupDir.delete(recursive: true);
+    } on FileSystemException {
+      // Same: a leftover backup must not stop a sign-out.
+    }
+  }
+
   Future<void> pruneBackups() async {
     if (!await backupDir.exists()) return;
     final files = await _backupFiles();
