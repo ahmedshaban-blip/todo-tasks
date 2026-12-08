@@ -1000,6 +1000,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export failed: {error}'**
   String exportFailed(String error);
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync your tasks'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tasks stay on this computer and also go to your account, so another computer can pick them up.'**
+  String get signInSubtitle;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One account keeps your tasks together on every computer you sign in on.'**
+  String get registerSubtitle;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get emailHint;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordHint;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'A password needs at least 8 characters.'**
+  String get passwordTooShort;
+
+  /// No description provided for @emailLooksWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'That email address does not look right.'**
+  String get emailLooksWrong;
+
+  /// No description provided for @signInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInAction;
+
+  /// No description provided for @registerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerAction;
+
+  /// No description provided for @switchToRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet? Create one'**
+  String get switchToRegister;
+
+  /// No description provided for @switchToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get switchToSignIn;
+
+  /// No description provided for @continueOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Use without an account'**
+  String get continueOffline;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the tasks stored on this computer for {email}, and the saved sign-in. Your tasks stay in your account and come back when you sign in again.'**
+  String signOutBody(String email);
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and remove the local copy'**
+  String get signOutConfirm;
+
+  /// No description provided for @signedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. The tasks on this computer were removed.'**
+  String get signedOut;
+
+  /// No description provided for @signInSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String signInSucceeded(String email);
+
+  /// No description provided for @accountSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String accountSignedInAs(String email);
+
+  /// No description provided for @authWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'That email or password is not right.'**
+  String get authWrongCredentials;
+
+  /// No description provided for @authEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with that email already exists. Sign in instead.'**
+  String get authEmailTaken;
+
+  /// No description provided for @authWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The server wants a password of at least 8 characters.'**
+  String get authWeakPassword;
+
+  /// No description provided for @authInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept that email address.'**
+  String get authInvalidEmail;
+
+  /// No description provided for @authSessionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Sign in again to keep syncing.'**
+  String get authSessionEnded;
+
+  /// No description provided for @authOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your tasks are safe on this computer; try again when you are online.'**
+  String get authOffline;
+
+  /// No description provided for @authServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The server had a problem ({status}). Try again in a moment.'**
+  String authServerError(String status);
+
+  /// No description provided for @authServerMisconfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not set up yet. Check the Worker address and its AUTH_SECRET.'**
+  String get authServerMisconfigured;
+
+  /// No description provided for @authNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the Worker address first, in Settings.'**
+  String get authNotConfigured;
+
+  /// No description provided for @authUnknownError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong: {detail}'**
+  String authUnknownError(String detail);
+
+  /// No description provided for @cloudSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get cloudSection;
+
+  /// No description provided for @workerUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker address'**
+  String get workerUrlLabel;
+
+  /// No description provided for @workerUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://todo-tasks-api.your-subdomain.workers.dev'**
+  String get workerUrlHint;
+
+  /// No description provided for @workerUrlHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The address Cloudflare prints after the first deploy. Leave it empty to keep the app local only.'**
+  String get workerUrlHelp;
+
+  /// No description provided for @workerUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That address is not a web address.'**
+  String get workerUrlInvalid;
+
+  /// No description provided for @workerUrlSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker address saved'**
+  String get workerUrlSaved;
+
+  /// No description provided for @saveWorkerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveWorkerUrl;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get syncSignedOut;
+
+  /// No description provided for @syncSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get syncSynced;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get syncSyncing;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get syncOffline;
+
+  /// No description provided for @syncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get syncError;
+
+  /// No description provided for @syncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncNever;
+
+  /// No description provided for @syncLastAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {date} at {time}'**
+  String syncLastAt(String date, String time);
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting} other{{count} changes waiting}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task changed in two places; the newer copy was kept} other{{count} tasks changed in two places; the newer copy was kept}}'**
+  String syncConflicts(int count);
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused some tasks: {reason}'**
+  String syncRejected(String reason);
+
+  /// No description provided for @syncStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer has no secure storage, so the sign-in will not be remembered after you close the app.'**
+  String get syncStorageUnavailable;
+
+  /// No description provided for @syncFailedBecause.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {reason}'**
+  String syncFailedBecause(String reason);
 }
 
 class _AppLocalizationsDelegate
