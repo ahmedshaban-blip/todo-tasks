@@ -29,17 +29,27 @@ class DialogFrame extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
     final bottom = footer;
+    // A phone is narrow and the on-screen keyboard takes a large bite out of
+    // its height. Dialog itself lifts the surface above the keyboard; the
+    // height cap has to leave room for that lift, and the body already
+    // scrolls, so a focused field is never covered.
+    final media = MediaQuery.of(context);
+    final compact = media.size.width < 720;
+    final inset = compact ? 10.0 : 24.0;
+    final maxHeight =
+        (media.size.height - media.viewInsets.bottom - inset * 2)
+            .clamp(220.0, 680.0);
 
     return Dialog(
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
-      insetPadding: const EdgeInsets.all(24),
+      insetPadding: EdgeInsets.all(inset),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: colors.border),
       ),
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: 680),
+        constraints: BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

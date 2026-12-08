@@ -62,6 +62,7 @@ class _ShellDialogs {
   }
 
   Future<void> openSettings() {
+    final scope = AppScope.of(_context);
     return showSettingsDialog(
       _context,
       settings: _shell._settings,
@@ -71,7 +72,65 @@ class _ShellDialogs {
       onExport: () => unawaited(exportTasks()),
       onImport: () => unawaited(importTasks()),
       onRestore: restoreBackup,
+      cloud: scope.cloud,
+      onSignIn: () => unawaited(openSignIn()),
+      onSignOut: () => unawaited(confirmSignOut()),
+      onSyncNow: () => unawaited(syncNow()),
     );
+  }
+
+  /// The sign-in screen, as a full window rather than a dialog: it is the one
+  /// place where the app asks for a password, and it deserves the room.
+  Future<void> openSignIn() async {
+    final cloud = AppScope.of(_context).cloud;
+    if (cloud == null) return;
+    final signedIn = await Navigator.of(_context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => SignInPage(
+          cloud: cloud,
+          settings: _shell._settings,
+        ),
+      ),
+    );
+    if (signedIn == true && cloud.session.user != null) {
+      toast(_l10n.signInSucceeded(cloud.session.user!.email));
+    }
+  }
+
+  /// Says what signing out does before doing it, then does exactly that.
+  Future<void> confirmSignOut() async {
+    final cloud = AppScope.of(_context).cloud;
+    if (cloud == null) return;
+    final email = cloud.session.user?.email ?? '';
+    final confirmed = await showConfirmDialog(
+      _context,
+      title: _l10n.signOutTitle,
+      body: _l10n.signOutBody(email),
+      confirmLabel: _l10n.signOutConfirm,
+      destructive: true,
+    );
+    if (!confirmed) return;
+    await cloud.sync.signOut();
+    toast(_l10n.signedOut);
+  }
+
+  /// A sync the person asked for always answers, in words.
+  Future<void> syncNow() async {
+    final cloud = AppScope.of(_context).cloud;
+    if (cloud == null) return;
+    if (!cloud.session.isSignedIn) {
+      toast(_l10n.syncSignedOut);
+      return;
+    }
+    final arabic = _context.isArabicInterface;
+    await cloud.sync.syncNow();
+    final status = cloud.sync.status;
+    if (status.hasProblem) {
+      toast(syncStatusDetail(_l10n, status, arabic: arabic));
+      return;
+    }
+    final conflicts = status.conflicts;
+    toast(conflicts > 0 ? _l10n.syncConflicts(conflicts) : _l10n.syncSynced);
   }
 
   Future<void> showShortcuts() => showShortcutsDialog(_context);

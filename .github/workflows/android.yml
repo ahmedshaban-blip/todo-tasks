@@ -1,0 +1,132 @@
+name: Android APK
+
+# Builds the phone app on a real Android toolchain and leaves an installable
+# APK on the run: the artifact "todo-tasks-android-apk" holds it, and pushing a
+# tag also attaches the same file to that GitHub release.
+#
+# It runs when something the Android build depends on changes, or when you
+# start it by hand. The app's Dart code is shared with the Windows build, so
+# lib/ and test/ count as Android-relevant: an APK built from older Dart code
+# would be the wrong file to install. What does not trigger it: the Windows
+# runner, the installer script, the docs, and this file's siblings.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'l10n.yaml'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # The Android Gradle plugin the Flutter 3.50 template uses needs JDK 17.
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # The same version the Windows workflow builds with.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Fetch packages
+        run: flutter pub get
+
+      - name: Analyse
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      # A release APK has to be signed by the same key every time or Android
+      # refuses to install the next one over the last. So the keystore is made
+      # once by you and stored in two repository secrets; this step only writes
+      # it out. See "Android" in README.md for the one-time commands.
+      - name: Write the signing key
+        id: signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/todo-tasks-release.jks
+            {
+              echo "storeFile=todo-tasks-release.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=todo-tasks"
+              echo "keyPassword=$KEYSTORE_PASSWORD"
+            } > android/key.properties
+            echo "signed=release" >> "$GITHUB_OUTPUT"
+            echo "Signing with the release keystore from the repository secrets."
+          else
+            echo "signed=debug" >> "$GITHUB_OUTPUT"
+            echo "::warning::ANDROID_KEYSTORE_BASE64 or ANDROID_KEYSTORE_PASSWORD is not set, so this APK is signed with the debug key. It installs, but it cannot update an APK signed with the release key, and the next release-signed APK cannot update it either: you would have to uninstall first and lose the tasks stored on the phone."
+            echo "::warning::See 'Android' in README.md for the two secrets and the one-time keystore command."
+          fi
+
+      - name: Build the APK
+        run: flutter build apk --release
+
+      - name: Check which key signed it, and name the file for it
+        id: apk
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          signed='${{ steps.signing.outputs.signed }}'
+          apk="dist/TodoTasks-${version}-${signed}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$apk"
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "## Android APK" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- File: \`$(basename "$apk")\` ($(du -h "$apk" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SHA-256: \`$(sha256sum "$apk" | cut -d' ' -f1)\`" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$signed" = "release" ]; then
+            echo "- Signed with: the release keystore" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Signed with: the **debug** key (no keystore secrets set)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # apksigner is the Android SDK's own answer to "who signed this",
+          # rather than taking the build log's word for it.
+          if "$build_tools/apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1; then
+            sed -n 's/^Signer #1 certificate DN: /- Certificate: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
+            sed -n 's/^Signer #1 certificate SHA-256 digest: /- SHA-256: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- The signature could not be read back with apksigner; see the job log." >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/certs.txt
+          fi
+
+      - name: Upload the APK as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: todo-tasks-android-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Attach the APK to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk

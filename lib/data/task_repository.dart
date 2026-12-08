@@ -61,8 +61,13 @@ class TaskRepository extends ChangeNotifier {
     return null;
   }
 
-  Future<void> load() async {
-    final result = await _store.load();
+  /// Loads the local file.
+  ///
+  /// [source] lets the caller hand in rows it has already read and vetted (the
+  /// account cache does that), so the file is not read twice and a file that
+  /// belongs to another account is never loaded at all.
+  Future<void> load({StoreLoadResult? source}) async {
+    final result = source ?? await _store.load();
     _tasks = result.tasks;
     startupNotice = result.recoveredFrom == null
         ? null
@@ -338,6 +343,40 @@ class TaskRepository extends ChangeNotifier {
     _tasks = next;
     notifyListeners();
     await _persist();
+  }
+
+  /// Replaces every task with what a sync produced.
+  ///
+  /// Not an undoable edit: a sync is not something the person did, and an undo
+  /// of it would fight the next sync instead of undoing a change anyone
+  /// recognises. It still notifies and still writes, so a pull that landed is
+  /// on disk before the next thing happens.
+  /// Empties the local copy and deletes it from disk. Signing out uses this,
+  /// because the confirmation says this computer's tasks and backups are gone.
+  Future<void> clearLocalCopy() async {
+    _tasks = <Task>[];
+    clearHistory();
+    await _store.clearAll();
+    notifyListeners();
+  }
+
+  Future<void> replaceFromSync(List<Task> tasks) async {
+    if (_sameTasks(_tasks, tasks)) return;
+    _tasks = tasks;
+    _reindexSortOrder();
+    notifyListeners();
+    await _persist();
+  }
+
+  /// Forgets the undo history, for when the rows under it are gone.
+  void clearHistory() => _undo.clear();
+
+  static bool _sameTasks(List<Task> a, List<Task> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   Future<void> _persist() async {

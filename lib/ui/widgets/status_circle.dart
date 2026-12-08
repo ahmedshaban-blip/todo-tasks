@@ -13,12 +13,18 @@ class StatusCircle extends StatelessWidget {
     required this.onTap,
     this.isOverdue = false,
     this.size = 22,
+    this.hitSize,
   });
 
   final Task task;
   final VoidCallback onTap;
   final bool isOverdue;
   final double size;
+
+  /// The area a tap can land in. A mouse can hit the 30 pixel ring; a finger
+  /// needs at least 44, so a phone row passes a larger box while the ring
+  /// itself keeps its size.
+  final double? hitSize;
 
   @override
   Widget build(BuildContext context) {
@@ -62,8 +68,8 @@ class StatusCircle extends StatelessWidget {
         radius: size,
         containedInkWell: false,
         child: SizedBox(
-          width: size + 8,
-          height: size + 8,
+          width: hitSize ?? size + 8,
+          height: hitSize ?? size + 8,
           child: Center(
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 140),

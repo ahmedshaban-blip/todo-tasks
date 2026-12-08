@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../cloud/cloud_services.dart';
 import '../../core/app_info.dart';
 import '../../data/task_queries.dart';
 import '../../l10n/l10n.dart';
@@ -24,6 +25,10 @@ class Sidebar extends StatelessWidget {
     required this.onChangeLanguage,
     required this.locale,
     required this.isDark,
+    this.cloud,
+    this.onSignIn,
+    this.onSignOut,
+    this.onSyncNow,
   });
 
   final TaskView view;
@@ -36,6 +41,13 @@ class Sidebar extends StatelessWidget {
   final ValueChanged<Locale?> onChangeLanguage;
   final Locale? locale;
   final bool isDark;
+
+  /// Null when the build has no cloud at all: the row is simply absent and
+  /// every task feature keeps working.
+  final CloudServices? cloud;
+  final VoidCallback? onSignIn;
+  final VoidCallback? onSignOut;
+  final VoidCallback? onSyncNow;
 
   static const Map<TaskView, IconData> _icons = <TaskView, IconData>{
     TaskView.today: Icons.wb_sunny_outlined,
@@ -106,16 +118,35 @@ class Sidebar extends StatelessWidget {
               ),
             ),
           ),
-          for (final entry in _icons.entries)
-            SidebarItem(
-              icon: entry.value,
-              label: DateLabels.view(entry.key, l10n),
-              count: counts.of(entry.key),
-              selected: entry.key == view,
-              shortcut: 'Ctrl+${entry.key.index + 1}',
-              onTap: () => onSelectView(entry.key),
+          // The five views scroll, everything else stays put. A phone held
+          // sideways is 412 pixels tall and the sidebar's fixed rows alone are
+          // more than that, so without this the column overflows by a few
+          // dozen pixels and the drawer cuts the last view in half.
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  for (final entry in _icons.entries)
+                    SidebarItem(
+                      icon: entry.value,
+                      label: DateLabels.view(entry.key, l10n),
+                      count: counts.of(entry.key),
+                      selected: entry.key == view,
+                      shortcut: 'Ctrl+${entry.key.index + 1}',
+                      onTap: () => onSelectView(entry.key),
+                    ),
+                ],
+              ),
             ),
-          const Spacer(),
+          ),
+          if (cloud != null && onSignIn != null && onSignOut != null && onSyncNow != null)
+            SidebarAccount(
+              cloud: cloud!,
+              onSignIn: onSignIn!,
+              onSignOut: onSignOut!,
+              onSyncNow: onSyncNow!,
+            ),
           Divider(color: colors.border, height: 1),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 10, 2),

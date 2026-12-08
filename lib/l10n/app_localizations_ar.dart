@@ -532,4 +532,215 @@ class AppLocalizationsAr extends AppLocalizations {
   String exportFailed(String error) {
     return 'فشل التصدير: $error';
   }
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signInTitle => 'سجّل الدخول لمزامنة مهامك';
+
+  @override
+  String get signInSubtitle =>
+      'مهامك تبقى على هذا الجهاز وتُرفع كذلك إلى حسابك، فتجدها على أي جهاز آخر تسجّل الدخول منه.';
+
+  @override
+  String get registerTitle => 'إنشاء حساب';
+
+  @override
+  String get registerSubtitle =>
+      'حساب واحد يجمع مهامك على كل جهاز تسجّل الدخول منه.';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get passwordHint => '8 أحرف على الأقل';
+
+  @override
+  String get passwordTooShort => 'كلمة المرور تحتاج 8 أحرف على الأقل.';
+
+  @override
+  String get emailLooksWrong => 'البريد الإلكتروني لا يبدو صحيحًا.';
+
+  @override
+  String get signInAction => 'تسجيل الدخول';
+
+  @override
+  String get registerAction => 'إنشاء الحساب';
+
+  @override
+  String get switchToRegister => 'ليس لديك حساب؟ أنشئ واحدًا';
+
+  @override
+  String get switchToSignIn => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get continueOffline => 'استخدم التطبيق بدون حساب';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String signOutBody(String email) {
+    return 'سيُحذف من هذا الجهاز مهام $email المحفوظة عليه، وبيانات الدخول المحفوظة. مهامك تبقى في حسابك وتعود عند تسجيل الدخول من جديد.';
+  }
+
+  @override
+  String get signOutConfirm => 'اخرج واحذف النسخة المحلية';
+
+  @override
+  String get signedOut =>
+      'تم تسجيل الخروج، وحُذفت المهام المحفوظة على هذا الجهاز.';
+
+  @override
+  String signInSucceeded(String email) {
+    return 'تم تسجيل الدخول باسم $email';
+  }
+
+  @override
+  String accountSignedInAs(String email) {
+    return 'مسجّل الدخول باسم $email';
+  }
+
+  @override
+  String get authWrongCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authEmailTaken =>
+      'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلًا من ذلك.';
+
+  @override
+  String get authWeakPassword => 'الخادم يطلب كلمة مرور من 8 أحرف على الأقل.';
+
+  @override
+  String get authInvalidEmail => 'الخادم لم يقبل هذا البريد الإلكتروني.';
+
+  @override
+  String get authSessionEnded =>
+      'انتهت الجلسة. سجّل الدخول من جديد لمتابعة المزامنة.';
+
+  @override
+  String get authOffline =>
+      'لا يوجد اتصال. مهامك آمنة على هذا الجهاز، جرّب مرة أخرى عند عودة الشبكة.';
+
+  @override
+  String authServerError(String status) {
+    return 'حدثت مشكلة في الخادم ($status). جرّب بعد قليل.';
+  }
+
+  @override
+  String get authServerMisconfigured =>
+      'الخادم غير مهيّأ بعد. تحقّق من عنوان الـ Worker ومن AUTH_SECRET.';
+
+  @override
+  String get authNotConfigured => 'حدّد عنوان الـ Worker أولًا من الإعدادات.';
+
+  @override
+  String authUnknownError(String detail) {
+    return 'حدث خطأ: $detail';
+  }
+
+  @override
+  String get cloudSection => 'المزامنة السحابية';
+
+  @override
+  String get workerUrlLabel => 'عنوان الـ Worker';
+
+  @override
+  String get workerUrlHint =>
+      'https://todo-tasks-api.your-subdomain.workers.dev';
+
+  @override
+  String get workerUrlHelp =>
+      'العنوان الذي يطبعه Cloudflare بعد أول نشر. اتركه فارغًا ليبقى التطبيق محليًا فقط.';
+
+  @override
+  String get workerUrlInvalid => 'هذا ليس عنوانًا صحيحًا.';
+
+  @override
+  String get workerUrlSaved => 'تم حفظ عنوان الـ Worker';
+
+  @override
+  String get saveWorkerUrl => 'حفظ';
+
+  @override
+  String get syncNow => 'زامن الآن';
+
+  @override
+  String get syncSignedOut => 'غير مسجّل الدخول';
+
+  @override
+  String get syncSynced => 'متزامن';
+
+  @override
+  String get syncSyncing => 'جارٍ التزامن';
+
+  @override
+  String get syncOffline => 'بدون اتصال';
+
+  @override
+  String get syncError => 'فشل التزامن';
+
+  @override
+  String get syncNever => 'لم تتم المزامنة بعد';
+
+  @override
+  String syncLastAt(String date, String time) {
+    return 'آخر مزامنة $date الساعة $time';
+  }
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تغيير في الانتظار',
+      many: '$count تغييرًا في الانتظار',
+      few: '$count تغييرات في الانتظار',
+      two: 'تغييران في الانتظار',
+      one: 'تغيير واحد في الانتظار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncConflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مهمة تغيّرت في مكانين، وحُفظ الأحدث',
+      many: '$count مهمة تغيّرت في مكانين، وحُفظ الأحدث',
+      few: '$count مهام تغيّرت في مكانين، وحُفظ الأحدث',
+      two: 'مهمتان تغيّرتا في مكانين، وحُفظ الأحدث',
+      one: 'مهمة واحدة تغيّرت في مكانين، وحُفظ الأحدث',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncRejected(String reason) {
+    return 'رفض الخادم بعض المهام: $reason';
+  }
+
+  @override
+  String get syncStorageUnavailable =>
+      'لا يوجد تخزين آمن على هذا الجهاز، فلن يُحفظ تسجيل الدخول بعد إغلاق التطبيق.';
+
+  @override
+  String syncFailedBecause(String reason) {
+    return 'فشل التزامن: $reason';
+  }
 }

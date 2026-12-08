@@ -140,12 +140,18 @@ class _QuickAddFieldState extends State<QuickAddField> {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                l10n.quickAddHelp,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall
-                    ?.copyWith(color: colors.textMuted),
+              // The hint is the first thing that has to give on a narrow
+              // window: the field keeps its room and the hint trims itself.
+              Flexible(
+                child: Text(
+                  l10n.quickAddHelp,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context)
+                      .textTheme
+                      .labelSmall
+                      ?.copyWith(color: colors.textMuted),
+                ),
               ),
             ],
           ),
