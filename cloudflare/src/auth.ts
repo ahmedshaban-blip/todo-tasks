@@ -1,6 +1,24 @@
 import { sha256Hex } from './crypto';
 import { ApiError, bearerToken, readJsonObject } from './http';
-import { DEFAULT_ITERATIONS, burnPasswordTime, hashPassword, verifyPassword } from './password';
+import {
+  blockedUntil,
+  clearFailures,
+  clientIp,
+  emailBucket,
+  failureDelay,
+  ipBucket,
+  pruneOldFailures,
+  readThrottleSettings,
+  recordFailure,
+  throttleError,
+} from './login_throttle';
+import {
+  DEFAULT_ITERATIONS,
+  burnPasswordTime,
+  hashPassword,
+  iterationsOf,
+  verifyPassword,
+} from './password';
 import { newRefreshToken, signAccessToken, verifyAccessToken } from './tokens';
 import type { Bindings, SessionRow, UserDto, UserRow } from './types';
 import { asEmail, asPassword } from './validation';
@@ -53,11 +71,7 @@ function toUserDto(row: UserRow): UserDto {
   return { id: row.id, email: row.email, createdAt: row.created_at };
 }
 
-async function issueTokens(
-  db: D1Database,
-  user: UserDto,
-  config: Config,
-): Promise<Tokens> {
+async function issueTokens(db: D1Database, user: UserDto, config: Config): Promise<Tokens> {
   const now = Date.now();
   const issuedAt = Math.floor(now / 1000);
   const accessToken = await signAccessToken(
@@ -141,9 +155,19 @@ export async function register(env: Bindings, request: Request): Promise<AuthRes
 
 export async function login(env: Bindings, request: Request): Promise<AuthResult> {
   const config = readConfig(env);
+  const settings = readThrottleSettings(env);
   const body = await readJsonObject(request);
   const email = asEmail(body['email']);
   const password = asPassword(body['password']);
+
+  const ip = clientIp(request);
+  const buckets = [emailBucket(email), ...(ip === null ? [] : [ipBucket(ip)])];
+  const now = Date.now();
+
+  // Checked before the password, and keyed on what was typed, so a blocked
+  // address answers the same way whether or not the account exists.
+  const blocked = await blockedUntil(env.DB, buckets, now);
+  if (blocked !== null) throw throttleError(blocked, now);
 
   const row = await env.DB.prepare(
     'SELECT id, email, password_hash, created_at, updated_at FROM users WHERE email = ?',
@@ -151,22 +175,37 @@ export async function login(env: Bindings, request: Request): Promise<AuthResult
     .bind(email)
     .first<UserRow>();
 
+  const refuse = async (): Promise<never> => {
+    await recordFailure(env.DB, emailBucket(email), settings.maxFailuresPerEmail, settings, now);
+    if (ip !== null) {
+      await recordFailure(env.DB, ipBucket(ip), settings.maxFailuresPerIp, settings, now);
+    }
+    await failureDelay(settings);
+    throw new ApiError(401, 'invalid_credentials', 'That email or password is not right.');
+  };
+
   if (!row) {
     // Same work as a real check, so a wrong email is not faster than a wrong
     // password and cannot be used to find out who has an account.
     await burnPasswordTime(password, config.iterations);
-    throw new ApiError(401, 'invalid_credentials', 'That email or password is not right.');
+    return refuse();
   }
 
   const ok = await verifyPassword(password, row.password_hash);
-  if (!ok) {
-    throw new ApiError(401, 'invalid_credentials', 'That email or password is not right.');
-  }
+  if (!ok) return refuse();
 
-  // Housekeeping: drop this user's dead sessions while we are here.
-  await env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND expires_at < ?')
-    .bind(row.id, new Date().toISOString())
-    .run();
+  // A good sign-in clears this email's failures and its old rows.
+  await clearFailures(env.DB, emailBucket(email));
+  await pruneOldFailures(env.DB, now - 24 * 60 * 60 * 1000);
+
+  // A hash carrying fewer iterations than we now use is upgraded here, while
+  // the password is in hand. Existing accounts keep working either way.
+  if (iterationsOf(row.password_hash) < config.iterations) {
+    const upgraded = await hashPassword(password, config.iterations);
+    await env.DB.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?')
+      .bind(upgraded, new Date(now).toISOString(), row.id)
+      .run();
+  }
 
   const user = toUserDto(row);
   return { user, tokens: await issueTokens(env.DB, user, config) };
