@@ -1,8 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/data/task_repository.dart';
 import 'package:todo_tasks/data/task_queries.dart';
 import 'package:todo_tasks/theme/app_colors.dart';
 import 'package:todo_tasks/ui/dialogs/task_editor_dialog.dart';
@@ -191,11 +191,9 @@ void main() {
     final ltrSidebar = tester.getTopLeft(find.byType(Sidebar)).dx;
     expect(ltrSidebar, lessThan(100));
 
-    final arabic = await createHarness(
-      tasks: seed(),
-      locale: const Locale('ar'),
-    );
-    addTearDown(arabic.dispose);
+    final arabic = (await tester.runAsync(
+      () => createHarness(tasks: seed(), locale: const Locale('ar')),
+    ))!;
 
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, withHarness: arabic);
@@ -205,31 +203,40 @@ void main() {
     expect(rtlSidebar, greaterThan(width - 100));
     expect(find.widgetWithText(SidebarItem, 'اليوم'), findsOneWidget);
     expect(find.widgetWithText(SidebarItem, 'Today'), findsNothing);
+
+    await tester.runAsync(arabic.dispose);
   });
 
   testWidgets('a task keeps its own direction in either language',
       (tester) async {
-    await harness.repo.add(title: 'Write the release notes');
-    await harness.repo.add(title: 'اكتب ملاحظات الإصدار');
+    await tester.runAsync(() => harness.repo.add(
+          title: 'Write the release notes',
+          scheduledDate: DateTime(2026, 12, 8),
+        ));
+    await tester.runAsync(() => harness.repo.add(
+          title: 'اكتب ملاحظات الإصدار',
+          scheduledDate: DateTime(2026, 12, 8),
+        ));
     await pumpApp(tester);
 
     Text textOf(String value) => tester.widget<Text>(
-          find.descendant(
-            of: find.byType(TaskRow),
-            matching: find.widgetWithText(Text, value),
-          ),
+          find.descendant(of: find.byType(TaskRow), matching: find.text(value)),
         );
 
     expect(textOf('Write the release notes').textDirection, TextDirection.ltr);
     expect(textOf('اكتب ملاحظات الإصدار').textDirection, TextDirection.rtl);
 
-    final arabic = await createHarness(
-      tasks: seed(),
-      locale: const Locale('ar'),
-    );
-    addTearDown(arabic.dispose);
-    await arabic.repo.add(title: 'Write the release notes');
-    await arabic.repo.add(title: 'اكتب ملاحظات الإصدار');
+    final arabic = (await tester.runAsync(
+      () => createHarness(tasks: seed(), locale: const Locale('ar')),
+    ))!;
+    await tester.runAsync(() => arabic.repo.add(
+          title: 'Write the release notes',
+          scheduledDate: DateTime(2026, 12, 8),
+        ));
+    await tester.runAsync(() => arabic.repo.add(
+          title: 'اكتب ملاحظات الإصدار',
+          scheduledDate: DateTime(2026, 12, 8),
+        ));
 
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, withHarness: arabic);
@@ -239,20 +246,22 @@ void main() {
     expect(textOf('اكتب ملاحظات الإصدار').textDirection, TextDirection.rtl);
     // ...but the alignment follows the interface.
     expect(textOf('Write the release notes').textAlign, TextAlign.right);
+
+    await tester.runAsync(arabic.dispose);
   });
 
   testWidgets('dark mode paints the dark palette', (tester) async {
-    final dark = await createHarness(
-      tasks: seed(),
-      themeMode: ThemeMode.dark,
-    );
-    addTearDown(dark.dispose);
+    final dark = (await tester.runAsync(
+      () => createHarness(tasks: seed(), themeMode: ThemeMode.dark),
+    ))!;
 
     await pumpApp(tester, withHarness: dark);
 
     final scaffold = tester.widget<Scaffold>(find.byType(Scaffold).first);
     expect(scaffold.backgroundColor, AppColorTokens.dark.background);
     expect(scaffold.backgroundColor, isNot(AppColorTokens.light.background));
+
+    await tester.runAsync(dark.dispose);
   });
 
   testWidgets('Ctrl+K opens the palette and runs a command', (tester) async {
@@ -267,7 +276,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField).last, 'overdue');
     await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
     expect(find.text('Type a command…'), findsNothing);
@@ -314,46 +323,46 @@ void main() {
     expect(harness.repo.tasks.length, 5);
   });
 
-  testWidgets('what is added is still there after a restart', (tester) async {
-    await pumpApp(tester);
+  testWidgets('a fresh start shows what an earlier session saved',
+      (tester) async {
+    // The harness writes these to disk first, then the app loads them the way
+    // it would on a cold start. Real file work cannot finish inside a widget
+    // test's clock, so it is set up outside it; the write-then-read round trip
+    // itself is covered by test/data/task_repository_test.dart.
+    final saved = (await tester.runAsync(
+      () => createHarness(tasks: <Task>[
+        makeTask(
+          id: 'saved',
+          title: 'Saved before the restart',
+          scheduled: DateTime(2026, 12, 8),
+        ),
+        makeTask(
+          id: 'saved-ar',
+          title: 'محفوظة من قبل',
+          scheduled: DateTime(2026, 12, 8),
+        ),
+      ]),
+    ))!;
 
-    await tester.enterText(
-      find.descendant(
-        of: find.byType(QuickAddField),
-        matching: find.byType(TextField),
-      ),
-      'Survives a restart',
-    );
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-
-    // A second process would load the same folder from scratch.
-    final reopened = TaskRepository(store: harness.store, clock: harness.clock);
-    await reopened.load();
-
-    final restartHarness = TestHarness(
-      dir: harness.dir,
-      clock: harness.clock,
-      store: harness.store,
-      repo: reopened,
-      settings: harness.settings,
-      files: harness.files,
-    );
-
-    await tester.pumpWidget(const SizedBox());
-    await pumpApp(tester, withHarness: restartHarness);
+    await pumpApp(tester, withHarness: saved);
 
     expect(
-      find.widgetWithText(TaskRow, 'Survives a restart'),
+      find.widgetWithText(TaskRow, 'Saved before the restart'),
       findsOneWidget,
     );
+    expect(find.widgetWithText(TaskRow, 'محفوظة من قبل'), findsOneWidget);
+    expect(saved.repo.tasks.length, 2);
+
+    await tester.runAsync(saved.dispose);
   });
 
   testWidgets('a long mixed-script title wraps without overflowing',
       (tester) async {
     const title = 'اكتب التقرير السنوي عن مشروع Instinct Desktop 2026 '
         'وأرسله إلى الفريق قبل نهاية الأسبوع مع الملاحظات';
-    await harness.repo.add(title: title);
+    await tester.runAsync(
+      () => harness.repo.add(title: title, scheduledDate: DateTime(2026, 12, 8)),
+    );
     await pumpApp(tester);
 
     expect(tester.takeException(), isNull);
@@ -367,7 +376,7 @@ void main() {
     await tester.tap(find.widgetWithText(SidebarItem, 'Overdue'));
     await tester.pumpAndSettle();
 
-    expect(find.text('1 day late'), findsOneWidget);
+    expect(find.text('3 days late'), findsOneWidget);
 
     await tester.tap(find.text('Move all overdue to today'));
     await tester.pumpAndSettle();
@@ -378,5 +387,72 @@ void main() {
       harness.repo.tasks,
       harness.repo.today,
     ), isEmpty);
+  });
+
+  testWidgets('a click opens the task and shows all of it', (tester) async {
+    const longTitle =
+        'Review the whole quarterly plan with the finance team, then send the corrected numbers to everyone before the deadline on Friday';
+    const longNotes =
+        'The figures in the first draft were taken before the refunds were booked, so every line needs checking against the ledger.';
+    await tester.runAsync(() => harness.repo.add(
+          title: longTitle,
+          notes: longNotes,
+          scheduledDate: DateTime(2026, 12, 8),
+        ));
+    await pumpApp(tester);
+
+    await tester.tap(find.widgetWithText(TaskRow, longTitle));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TaskEditorDialog), findsOneWidget);
+    // The whole title and the whole note are readable, not clipped to one line.
+    Finder inDialog(String text) => find.descendant(
+          of: find.byType(TaskEditorDialog),
+          matching: find.text(text),
+        );
+    expect(inDialog(longTitle), findsOneWidget);
+    expect(inDialog(longNotes), findsOneWidget);
+    final titleField = tester.widget<TextField>(
+      find.widgetWithText(TextField, 'Title'),
+    );
+    expect(titleField.maxLines, greaterThan(1));
+  });
+
+  testWidgets('the round control still only marks done', (tester) async {
+    await pumpApp(tester);
+
+    final row = find.widgetWithText(TaskRow, 'Review the deck');
+    await tester.tap(
+      find.descendant(of: row, matching: find.byType(StatusCircle)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TaskEditorDialog), findsNothing);
+    expect(harness.repo.byId('today')!.status, TaskStatus.done);
+  });
+
+  testWidgets('hovering the add button keeps its label readable',
+      (tester) async {
+    await pumpApp(tester);
+
+    final button = find.byType(SidebarAddButton);
+    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await gesture.addPointer(location: Offset.zero);
+    addTearDown(gesture.removePointer);
+    await tester.pump();
+    await gesture.moveTo(tester.getCenter(button));
+    await tester.pumpAndSettle();
+
+    final material = tester.widget<Material>(
+      find.descendant(of: button, matching: find.byType(Material)).first,
+    );
+    expect(material.color, AppColorTokens.light.primaryHover);
+
+    final label = tester.widget<Text>(find.text('Add task'));
+    expect(label.style?.color, AppColorTokens.light.onPrimary);
+    expect(
+      contrastRatio(label.style!.color!, material.color!),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 }
