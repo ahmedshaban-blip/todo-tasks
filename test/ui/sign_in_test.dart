@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
+import 'package:todo_tasks/cloud/cloud_config.dart';
 import 'package:todo_tasks/cloud/models.dart';
 import 'package:todo_tasks/l10n/l10n.dart';
 import 'package:todo_tasks/theme/app_theme.dart';
@@ -329,5 +330,25 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('a fresh install goes straight to sign-in, with no setup step',
+      (tester) async {
+    // No Worker address stored at all: what a brand new install looks like.
+    final h = (await tester.runAsync(() => createCloudHarness(workerUrl: '')))!;
+    addTearDown(h.dispose);
+
+    expect(h.settings.workerUrl, CloudConfig.defaultWorkerUrl);
+    expect(h.settings.hasWorkerUrl, isTrue);
+
+    await tester
+        .pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Set the Worker address first, in Settings.'),
+      findsNothing,
+    );
+    expect(find.widgetWithText(FilledButton, 'Sign in'), findsOneWidget);
   });
 }
