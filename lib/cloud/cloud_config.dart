@@ -1,20 +1,21 @@
 /// The address of the Worker, and what counts as one.
 ///
-/// The Worker's name is fixed in `cloudflare/wrangler.toml`, but the account
-/// subdomain in front of it belongs to whoever deployed it, so the app cannot
-/// know the whole address in advance. The field therefore ships with the shape
-/// of a real address and the one part the user has to replace, instead of a
-/// guess that would look real and fail at the first sign-in.
+/// The app ships pointing at the deployed Worker, so a fresh install goes
+/// straight to sign-in: nobody has to know, type or paste a backend address to
+/// use the app. The field in Settings is an override for someone who runs a
+/// different Worker, their own deployment or `npm run dev` locally.
 /// The address the app starts with, in one place: change this line when the
 /// Worker is deployed. [CloudConfig.defaultWorkerUrl] is the same value, and
 /// everything else reads it through there.
 const String kDefaultWorkerUrl =
-    'https://todo-tasks-api.YOUR-SUBDOMAIN.workers.dev';
+    'https://todo-tasks-api.ahmedshabanhassanahmed1234.workers.dev';
 
 class CloudConfig {
   const CloudConfig._();
 
-  /// The part of [defaultWorkerUrl] the user replaces with their subdomain.
+  /// The part of an address that means "somebody still has to fill this in".
+  /// The shipped default no longer contains it, but a typed value that does is
+  /// still refused rather than sent to a host that cannot exist.
   static const String placeholder = 'YOUR-SUBDOMAIN';
 
   static const String defaultWorkerUrl = kDefaultWorkerUrl;
