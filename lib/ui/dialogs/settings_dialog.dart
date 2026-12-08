@@ -161,13 +161,19 @@ class _SettingsDialogState extends State<_SettingsDialog> {
       title: l10n.settings,
       icon: Icons.settings_outlined,
       maxWidth: 620,
-      footer: Row(
+      // Wrapped, not a fixed row: the version and the close button sit at
+      // opposite ends when there is room and take a line each when there is
+      // not, so the footer never runs off a narrow phone.
+      footer: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 8,
         children: <Widget>[
           Text(
             l10n.version(AppInfo.version),
             style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
           ),
-          const Spacer(),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: colors.primary,
@@ -431,27 +437,53 @@ class _SettingsDialogState extends State<_SettingsDialog> {
                 for (final backup in _backups.skip(1).take(3))
                   Padding(
                     padding: const EdgeInsetsDirectional.only(top: 4),
-                    child: Row(
-                      children: <Widget>[
-                        Icon(Icons.history, size: 14, color: colors.textMuted),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            '${DateNames.fullDate(backup.createdAt, arabic: context.isArabicInterface)}'
-                            ' · ${_time(backup.createdAt)} · '
-                            '${l10n.tasksCount(backup.taskCount)}',
-                            style: textTheme.bodySmall
-                                ?.copyWith(color: colors.textSecondary),
-                          ),
-                        ),
-                        TextButton(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final when = Row(
+                          children: <Widget>[
+                            Icon(Icons.history,
+                                size: 14, color: colors.textMuted),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                '${DateNames.fullDate(backup.createdAt, arabic: context.isArabicInterface)}'
+                                ' · ${_time(backup.createdAt)} · '
+                                '${l10n.tasksCount(backup.taskCount)}',
+                                style: textTheme.bodySmall
+                                    ?.copyWith(color: colors.textSecondary),
+                              ),
+                            ),
+                          ],
+                        );
+                        final restore = TextButton(
                           onPressed: () async {
                             await widget.onRestore(backup.path);
                             await _refresh();
                           },
                           child: Text(l10n.restoreBackup),
-                        ),
-                      ],
+                        );
+                        // On a phone the date and the restore link cannot share
+                        // a line without one of them being pushed past the
+                        // edge, so the link gets its own line under the date.
+                        if (constraints.maxWidth < 480) {
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              when,
+                              Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: restore,
+                              ),
+                            ],
+                          );
+                        }
+                        return Row(
+                          children: <Widget>[
+                            Expanded(child: when),
+                            restore,
+                          ],
+                        );
+                      },
                     ),
                   ),
               ],
