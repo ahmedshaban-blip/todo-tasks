@@ -1,0 +1,23 @@
+name = "todo-tasks-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# `npm run d1:ensure` fills in database_id (and the deploy workflow runs it
+# every time). The name is what both sides match on.
+[[d1_databases]]
+binding = "DB"
+database_name = "todo-tasks-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# 15 minutes. The client refreshes with its refresh token.
+ACCESS_TOKEN_TTL_SECONDS = "900"
+# 30 days.
+REFRESH_TOKEN_TTL_SECONDS = "2592000"
+# PBKDF2-SHA256 work factor. See README: hashing needs CPU, and the Workers
+# free plan gives a request 10 ms of it.
+PBKDF2_ITERATIONS = "100000"
+# Comma-separated list of browser origins allowed to call the API, or "*".
+# The Windows app is not a browser, so it does not need this at all.
+CORS_ORIGINS = "*"
