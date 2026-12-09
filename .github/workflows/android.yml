@@ -1,132 +1,263 @@
-name: Android APK
+# name: Android APK
 
-# Builds the phone app on a real Android toolchain and leaves an installable
-# APK on the run: the artifact "todo-tasks-android-apk" holds it, and pushing a
-# tag also attaches the same file to that GitHub release.
-#
-# It runs when something the Android build depends on changes, or when you
-# start it by hand. The app's Dart code is shared with the Windows build, so
-# lib/ and test/ count as Android-relevant: an APK built from older Dart code
-# would be the wrong file to install. What does not trigger it: the Windows
-# runner, the installer script, the docs, and this file's siblings.
+# # Builds the phone app on a real Android toolchain and leaves an installable
+# # APK on the run: the artifact "todo-tasks-android-apk" holds it, and pushing a
+# # tag also attaches the same file to that GitHub release.
+# #
+# # It runs when something the Android build depends on changes, or when you
+# # start it by hand. The app's Dart code is shared with the Windows build, so
+# # lib/ and test/ count as Android-relevant: an APK built from older Dart code
+# # would be the wrong file to install. What does not trigger it: the Windows
+# # runner, the installer script, the docs, and this file's siblings.
+# on:
+#   push:
+#     branches: [main]
+#     paths:
+#       - 'lib/**'
+#       - 'test/**'
+#       - 'assets/**'
+#       - 'android/**'
+#       - 'l10n.yaml'
+#       - 'pubspec.yaml'
+#       - 'pubspec.lock'
+#       - 'analysis_options.yaml'
+#       - '.github/workflows/android.yml'
+#   workflow_dispatch:
+
+# concurrency:
+#   group: android-${{ github.ref }}
+#   cancel-in-progress: true
+
+# jobs:
+#   apk:
+#     runs-on: ubuntu-latest
+#     timeout-minutes: 30
+#     steps:
+#       - name: Check out the code
+#         uses: actions/checkout@v4
+
+#       # The Android Gradle plugin the Flutter 3.50 template uses needs JDK 17.
+#       - name: Set up Java 17
+#         uses: actions/setup-java@v4
+#         with:
+#           distribution: temurin
+#           java-version: '17'
+
+#       - name: Install Flutter
+#         uses: subosito/flutter-action@v2
+#         with:
+#           channel: stable
+#           # The same version the Windows workflow builds with.
+#           flutter-version: 3.50.2
+#           cache: true
+
+#       - name: Fetch packages
+#         run: flutter pub get
+
+#       - name: Analyse
+#         run: flutter analyze
+
+#       - name: Test
+#         run: flutter test
+
+#       # A release APK has to be signed by the same key every time or Android
+#       # refuses to install the next one over the last. So the keystore is made
+#       # once by you and stored in two repository secrets; this step only writes
+#       # it out. See "Android" in README.md for the one-time commands.
+#       - name: Write the signing key
+#         id: signing
+#         env:
+#           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+#           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+#         run: |
+#           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+#             printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/todo-tasks-release.jks
+#             {
+#               echo "storeFile=todo-tasks-release.jks"
+#               echo "storePassword=$KEYSTORE_PASSWORD"
+#               echo "keyAlias=todo-tasks"
+#               echo "keyPassword=$KEYSTORE_PASSWORD"
+#             } > android/key.properties
+#             echo "signed=release" >> "$GITHUB_OUTPUT"
+#             echo "Signing with the release keystore from the repository secrets."
+#           else
+#             echo "signed=debug" >> "$GITHUB_OUTPUT"
+#             echo "::warning::ANDROID_KEYSTORE_BASE64 or ANDROID_KEYSTORE_PASSWORD is not set, so this APK is signed with the debug key. It installs, but it cannot update an APK signed with the release key, and the next release-signed APK cannot update it either: you would have to uninstall first and lose the tasks stored on the phone."
+#             echo "::warning::See 'Android' in README.md for the two secrets and the one-time keystore command."
+#           fi
+
+#       - name: Build the APK
+#         run: flutter build apk --release
+
+#       - name: Check which key signed it, and name the file for it
+#         id: apk
+#         run: |
+#           set -euo pipefail
+#           mkdir -p dist
+#           version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+#           signed='${{ steps.signing.outputs.signed }}'
+#           apk="dist/TodoTasks-${version}-${signed}.apk"
+#           cp build/app/outputs/flutter-apk/app-release.apk "$apk"
+#           build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+#           echo "## Android APK" >> "$GITHUB_STEP_SUMMARY"
+#           echo "" >> "$GITHUB_STEP_SUMMARY"
+#           echo "- File: \`$(basename "$apk")\` ($(du -h "$apk" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+#           echo "- SHA-256: \`$(sha256sum "$apk" | cut -d' ' -f1)\`" >> "$GITHUB_STEP_SUMMARY"
+#           if [ "$signed" = "release" ]; then
+#             echo "- Signed with: the release keystore" >> "$GITHUB_STEP_SUMMARY"
+#           else
+#             echo "- Signed with: the **debug** key (no keystore secrets set)" >> "$GITHUB_STEP_SUMMARY"
+#           fi
+#           # apksigner is the Android SDK's own answer to "who signed this",
+#           # rather than taking the build log's word for it.
+#           if "$build_tools/apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1; then
+#             sed -n 's/^Signer #1 certificate DN: /- Certificate: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
+#             sed -n 's/^Signer #1 certificate SHA-256 digest: /- SHA-256: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
+#           else
+#             echo "- The signature could not be read back with apksigner; see the job log." >> "$GITHUB_STEP_SUMMARY"
+#             cat /tmp/certs.txt
+#           fi
+
+#       - name: Upload the APK as an artifact
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: todo-tasks-android-apk
+#           path: dist/*.apk
+#           if-no-files-found: error
+
+#       - name: Attach the APK to the release
+#         if: startsWith(github.ref, 'refs/tags/')
+#         uses: softprops/action-gh-release@v2
+#         with:
+#           files: dist/*.apk
+# Generated by Air Flutter
+name: Flutter APK CI (RELEASE)
+
 on:
   push:
-    branches: [main]
-    paths:
-      - 'lib/**'
-      - 'test/**'
-      - 'assets/**'
-      - 'android/**'
-      - 'l10n.yaml'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - 'analysis_options.yaml'
-      - '.github/workflows/android.yml'
+    branches:
+      - main
   workflow_dispatch:
 
-concurrency:
-  group: android-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  apk:
-    runs-on: ubuntu-latest
+  build:
+    name: Build Android (release)
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
+
+
     steps:
-      - name: Check out the code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # The Android Gradle plugin the Flutter 3.50 template uses needs JDK 17.
-      - name: Set up Java 17
+      - name: Prepare CI diagnostics
+        run: |
+          mkdir -p "$RUNNER_TEMP/air-flutter-logs"
+          cat > "$RUNNER_TEMP/air-flutter-diagnose.sh" <<'AIR_FLUTTER_DIAGNOSTICS'
+          run_with_diagnostics() {
+            local label="$1"
+            shift
+            local log_file="$RUNNER_TEMP/air-flutter-logs/$label.log"
+            set +e
+            "$@" 2>&1 | tee "$log_file"
+            local status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -eq 0 ]; then
+              return 0
+            fi
+
+            if grep -Eqi 'OutOfMemoryError|Java heap space|Metaspace|exit code 137|(^|[^a-z])Killed([^a-z]|$)' "$log_file"; then
+              echo "::error title=Runner memory exhausted::Gradle or a native compiler exceeded available memory. Enable Limit Gradle memory usage; start with 2048 MB heap and 2 workers."
+            elif grep -Eqi 'requires Android NDK|NDK.*not found|No version of NDK matched|source.properties.*NDK' "$log_file"; then
+              echo "::error title=Android NDK mismatch::Copy the required NDK version from this log, then choose a matching preinstalled NDK or install it in Build Troubleshooting."
+            elif grep -Eqi 'CMake.*not found|Could not find CMake|CXX[0-9]+' "$log_file"; then
+              echo "::error title=CMake configuration failed::Copy the requested CMake version from this log and enable Install NDK and CMake before building."
+            elif grep -Eqi 'No space left on device|ENOSPC' "$log_file"; then
+              echo "::error title=Runner disk full::The GitHub runner ran out of disk space. Remove unnecessary generated files or use a larger runner."
+            elif grep -Eqi 'keystore|signingConfig|key.properties|Failed to read key' "$log_file"; then
+              echo "::error title=Android signing failed::Verify the four signing secrets, keystore Base64 content, alias, and passwords."
+            elif grep -Eqi 'Could not resolve|Connection timed out|SocketException|pub.dev|Temporary failure in name resolution' "$log_file"; then
+              echo "::error title=Dependency or network failure::A dependency could not be resolved. Check package availability, repository configuration, and retry transient network failures."
+            else
+              echo "::error title=Command failed::$label exited with code $status. Download the flutter-build-diagnostics artifact for the complete log."
+            fi
+            return "$status"
+          }
+          AIR_FLUTTER_DIAGNOSTICS
+          chmod +x "$RUNNER_TEMP/air-flutter-diagnose.sh"
+
+
+      - name: Set up Java (21)
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: '17'
+          distribution: 'temurin'
+          java-version: '21'
 
-      - name: Install Flutter
+
+      - name: Set up Flutter (3.47.5)
         uses: subosito/flutter-action@v2
         with:
-          channel: stable
-          # The same version the Windows workflow builds with.
-          flutter-version: 3.50.2
+          flutter-version: '3.47.5'
           cache: true
+          pub-cache: true
 
-      - name: Fetch packages
-        run: flutter pub get
 
-      - name: Analyse
-        run: flutter analyze
-
-      - name: Test
-        run: flutter test
-
-      # A release APK has to be signed by the same key every time or Android
-      # refuses to install the next one over the last. So the keystore is made
-      # once by you and stored in two repository secrets; this step only writes
-      # it out. See "Android" in README.md for the one-time commands.
-      - name: Write the signing key
-        id: signing
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - name: Install dependencies
         run: |
-          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
-            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/todo-tasks-release.jks
-            {
-              echo "storeFile=todo-tasks-release.jks"
-              echo "storePassword=$KEYSTORE_PASSWORD"
-              echo "keyAlias=todo-tasks"
-              echo "keyPassword=$KEYSTORE_PASSWORD"
-            } > android/key.properties
-            echo "signed=release" >> "$GITHUB_OUTPUT"
-            echo "Signing with the release keystore from the repository secrets."
-          else
-            echo "signed=debug" >> "$GITHUB_OUTPUT"
-            echo "::warning::ANDROID_KEYSTORE_BASE64 or ANDROID_KEYSTORE_PASSWORD is not set, so this APK is signed with the debug key. It installs, but it cannot update an APK signed with the release key, and the next release-signed APK cannot update it either: you would have to uninstall first and lose the tasks stored on the phone."
-            echo "::warning::See 'Android' in README.md for the two secrets and the one-time keystore command."
-          fi
+          source "$RUNNER_TEMP/air-flutter-diagnose.sh"
+          run_with_diagnostics "flutter-pub-get" flutter pub get
 
-      - name: Build the APK
-        run: flutter build apk --release
-
-      - name: Check which key signed it, and name the file for it
-        id: apk
+      - name: Build Android APK (release)
         run: |
-          set -euo pipefail
-          mkdir -p dist
-          version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
-          signed='${{ steps.signing.outputs.signed }}'
-          apk="dist/TodoTasks-${version}-${signed}.apk"
-          cp build/app/outputs/flutter-apk/app-release.apk "$apk"
-          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          echo "## Android APK" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "- File: \`$(basename "$apk")\` ($(du -h "$apk" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
-          echo "- SHA-256: \`$(sha256sum "$apk" | cut -d' ' -f1)\`" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$signed" = "release" ]; then
-            echo "- Signed with: the release keystore" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- Signed with: the **debug** key (no keystore secrets set)" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          # apksigner is the Android SDK's own answer to "who signed this",
-          # rather than taking the build log's word for it.
-          if "$build_tools/apksigner" verify --print-certs "$apk" > /tmp/certs.txt 2>&1; then
-            sed -n 's/^Signer #1 certificate DN: /- Certificate: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
-            sed -n 's/^Signer #1 certificate SHA-256 digest: /- SHA-256: /p' /tmp/certs.txt >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- The signature could not be read back with apksigner; see the job log." >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/certs.txt
-          fi
+          source "$RUNNER_TEMP/air-flutter-diagnose.sh"
+          run_with_diagnostics "flutter-apk-build" flutter build apk --release
 
-      - name: Upload the APK as an artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: todo-tasks-android-apk
-          path: dist/*.apk
-          if-no-files-found: error
+          name: flutter-release-apk
+          path: build/app/outputs/flutter-apk/*.apk
+          retention-days: 14
 
-      - name: Attach the APK to the release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - name: Diagnose workflow failure
+        if: failure()
+        run: |
+          mkdir -p "$RUNNER_TEMP/air-flutter-logs"
+          {
+            echo "Air Flutter runner diagnostics"
+            echo "Generated: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo
+            echo "=== Memory ==="
+            free -h || true
+            echo
+            echo "=== Disk ==="
+            df -h || true
+            echo
+            echo "=== Java ==="
+            java -version || true
+            echo
+            echo "=== Flutter ==="
+            flutter --version || true
+            echo
+            echo "=== Gradle ==="
+            (cd android && ./gradlew --version) || true
+            echo
+            echo "=== Safe Gradle resource settings ==="
+            grep -E '^org.gradle.(jvmargs|workers.max|parallel|daemon)=' android/gradle.properties 2>/dev/null || true
+            echo
+            echo "=== Installed NDK versions ==="
+            find "$ANDROID_SDK_ROOT/ndk" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | sort || true
+            echo
+            echo "=== Installed CMake versions ==="
+            find "$ANDROID_SDK_ROOT/cmake" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null | sort || true
+          } | tee "$RUNNER_TEMP/air-flutter-logs/runner-diagnostics.txt"
+          echo "::error title=Workflow failed::Review the failing step annotation and download the flutter-build-diagnostics artifact for complete logs."
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          files: dist/*.apk
+          name: flutter-build-diagnostics-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/air-flutter-logs
+          if-no-files-found: warn
+          retention-days: 7
