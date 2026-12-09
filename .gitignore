@@ -49,3 +49,5 @@ app.*.map.json
 
 # Installer output
 dist/
+.air-flutter/backups/
+.air-flutter/icon-splash/

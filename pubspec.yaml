@@ -4,7 +4,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.14.2
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -36,6 +36,7 @@ dev_dependencies:
   # The seam the token tests stand on: the plugin's own platform interface, so
   # the test proves the app goes through it instead of mocking a channel name.
   flutter_secure_storage_platform_interface: ^2.1.1
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true

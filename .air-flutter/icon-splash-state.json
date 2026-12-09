@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "icon": {
+    "mode": "packages",
+    "applyAndroid": true,
+    "applyIos": false,
+    "backgroundMode": "color",
+    "backgroundColorHex": "#FFFFFF",
+    "gradientStops": [
+      {
+        "color": "#4C6EF5",
+        "position": 0
+      },
+      {
+        "color": "#F76707",
+        "position": 100
+      }
+    ],
+    "gradientAngle": 180,
+    "foregroundImagePath": ".air-flutter/icon-splash/icon-foreground.png",
+    "config": {
+      "adaptive_icon_foreground_inset": 0,
+      "adaptive_icon_foreground": "assets/air_flutter_icon/icon_android_fg.png",
+      "image_path_android": "assets/air_flutter_icon/icon_android_fg.png",
+      "image_path_ios": "assets/air_flutter_icon/icon_ios.png",
+      "macos": {
+        "image_path": "assets/air_flutter_icon/icon_macos.png"
+      },
+      "windows": {
+        "image_path": "assets/air_flutter_icon/icon_windows.png"
+      },
+      "web": {
+        "image_path": "assets/air_flutter_icon/icon_web.png"
+      }
+    },
+    "configTarget": "file",
+    "generatedAt": "2026-12-09T05:33:07.652Z"
+  }
+}
