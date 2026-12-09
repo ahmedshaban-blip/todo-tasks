@@ -35,5 +35,33 @@
     },
     "configTarget": "file",
     "generatedAt": "2026-12-09T05:33:07.652Z"
+  },
+  "splash": {
+    "backgroundColorHex": "#151B29",
+    "fullscreen": true,
+    "useAppIcon": true,
+    "splashScale": 100,
+    "splashCornerMode": "original",
+    "splashUniformRadius": 16,
+    "splashCornerRadii": {
+      "topLeft": 16,
+      "topRight": 16,
+      "bottomRight": 16,
+      "bottomLeft": 16
+    },
+    "backgroundFit": "cover",
+    "config": {
+      "color_dark": "#FFFFFF",
+      "android": true,
+      "ios": true,
+      "image": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "image_android": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "image_ios": "assets/air_flutter_icon/splash_legacy_ios.png",
+      "android_12": {
+        "image": "assets/air_flutter_icon/splash_android12.png"
+      }
+    },
+    "configTarget": "file",
+    "generatedAt": "2026-12-09T05:33:52.026Z"
   }
 }

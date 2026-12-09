@@ -1,0 +1,15 @@
+flutter_native_splash:
+  android: true
+  ios: true
+  color: "#151B29"
+  color_dark: "#FFFFFF"
+  image: assets/air_flutter_icon/splash_legacy_ios.png
+  fullscreen: true
+  image_android: assets/air_flutter_icon/splash_legacy_ios.png
+  image_ios: assets/air_flutter_icon/splash_legacy_ios.png
+  android_12:
+    color: "#151B29"
+    color_dark: "#151B29"
+    image: assets/air_flutter_icon/splash_android12.png
+    icon_background_color: "#151B29"
+    icon_background_color_dark: "#151B29"
