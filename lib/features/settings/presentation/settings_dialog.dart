@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +16,7 @@ import 'package:todo_tasks/features/settings/presentation/settings_footer.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_appearance_section.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_archive_section.dart';
+import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
 
 part 'settings_dialog_widget.dart';
 
@@ -52,11 +55,10 @@ Future<void> showSettingsDialog(
 }
 
 class _SettingsDialogState extends State<_SettingsDialog> {
-  List<BackupInfo> _backups = const <BackupInfo>[];
-  late final TextEditingController _workerUrl =
-      TextEditingController(text: widget.settings.workerUrl);
-  String? _urlError;
-  bool _urlSaved = false;
+  late final TextEditingController _workerUrl = TextEditingController(
+    text: widget.settings.workerUrl,
+  );
+  late final SettingsDialogCubit _cubit = SettingsDialogCubit();
 
   @override
   void initState() {
@@ -66,6 +68,7 @@ class _SettingsDialogState extends State<_SettingsDialog> {
 
   @override
   void dispose() {
+    _cubit.close();
     _workerUrl.dispose();
     super.dispose();
   }
@@ -73,7 +76,7 @@ class _SettingsDialogState extends State<_SettingsDialog> {
   Future<void> _refresh() async {
     final backups = await widget.loadBackups();
     if (!mounted) return;
-    setState(() => _backups = backups);
+    _cubit.backupsLoaded(backups);
   }
 
   Future<void> _saveWorkerUrl() async {
@@ -83,79 +86,74 @@ class _SettingsDialogState extends State<_SettingsDialog> {
       // Empty is a real choice: the app stays local only.
       await widget.settings.setWorkerUrl('');
       if (!mounted) return;
-      setState(() {
-        _urlError = null;
-        _urlSaved = true;
-      });
+      _cubit.urlAccepted();
       return;
     }
     if (CloudConfig.tryParse(text) == null) {
-      setState(() {
-        _urlError = l10n.workerUrlInvalid;
-        _urlSaved = false;
-      });
+      _cubit.urlRejected(l10n.workerUrlInvalid);
       return;
     }
     await widget.settings.setWorkerUrl(text);
     if (!mounted) return;
-    setState(() {
-      _urlError = null;
-      _urlSaved = true;
-      _workerUrl.text = widget.settings.workerUrl;
-    });
+    _cubit.urlAccepted();
+    _workerUrl.text = widget.settings.workerUrl;
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final settings = widget.settings;
+    return BlocProvider<SettingsDialogCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<SettingsDialogCubit, SettingsDialogState>(
+        builder: (context, dialogState) {
+          final l10n = context.l10n;
+          final settings = widget.settings;
 
-    return DialogFrame(
-      title: l10n.settings,
-      icon: Icons.settings_outlined,
-      maxWidth: 620,
-      // Wrapped, not a fixed row: the version and the close button sit at
-      // opposite ends when there is room and take a line each when there is
-      // not, so the footer never runs off a narrow phone.
-      footer: const SettingsFooter(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          SettingsAppearanceSection(settings: settings),
-          SettingsArchiveSection(settings: settings),
-          if (widget.cloud != null)
-            SettingsCloudSection(
-              cloud: widget.cloud!,
-              workerUrl: _workerUrl,
-              urlError: _urlError,
-              urlSaved: _urlSaved,
-              onUrlChanged: () {
-                if (_urlError != null || _urlSaved) {
-                  setState(() {
-                    _urlError = null;
-                    _urlSaved = false;
-                  });
-                }
-              },
-              onSaveWorkerUrl: () => unawaited(_saveWorkerUrl()),
-              onSignIn: widget.onSignIn,
-              onSignOut: widget.onSignOut,
-              onSyncNow: widget.onSyncNow,
+          return DialogFrame(
+            title: l10n.settings,
+            icon: Icons.settings_outlined,
+            maxWidth: 620,
+            // Wrapped, not a fixed row: the version and the close button sit at
+            // opposite ends when there is room and take a line each when there is
+            // not, so the footer never runs off a narrow phone.
+            footer: const SettingsFooter(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                SettingsAppearanceSection(settings: settings),
+                SettingsArchiveSection(settings: settings),
+                if (widget.cloud != null)
+                  SettingsCloudSection(
+                    cloud: widget.cloud!,
+                    workerUrl: _workerUrl,
+                    urlError: dialogState.urlError,
+                    urlSaved: dialogState.urlSaved,
+                    onUrlChanged: () {
+                      if (dialogState.urlError != null ||
+                          dialogState.urlSaved) {
+                        _cubit.urlCleared();
+                      }
+                    },
+                    onSaveWorkerUrl: () => unawaited(_saveWorkerUrl()),
+                    onSignIn: widget.onSignIn,
+                    onSignOut: widget.onSignOut,
+                    onSyncNow: widget.onSyncNow,
+                  ),
+                SettingsBackupSection(
+                  backups: dialogState.backups,
+                  onBackupNow: widget.onBackupNow,
+                  onRestore: widget.onRestore,
+                  onExport: widget.onExport,
+                  onImport: widget.onImport,
+                  onChanged: _refresh,
+                ),
+                SettingsDataFolderSection(dataDir: widget.dataDir),
+              ],
             ),
-          SettingsBackupSection(
-            backups: _backups,
-            onBackupNow: widget.onBackupNow,
-            onRestore: widget.onRestore,
-            onExport: widget.onExport,
-            onImport: widget.onImport,
-            onChanged: _refresh,
-          ),
-          SettingsDataFolderSection(dataDir: widget.dataDir),
-        ],
+          );
+        },
       ),
     );
   }
-
 }
 
 /// The account, in Settings: who it is, how the last sync went, and the three

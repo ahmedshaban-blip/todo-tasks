@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
+import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
@@ -90,6 +92,38 @@ void main() {
       expect(cubit.state, 0);
       cubit.up(0);
       expect(cubit.state, 0);
+    });
+  });
+
+  group('settings dialog cubit', () {
+    test('keeps the backup list while the url field changes state', () {
+      final cubit = SettingsDialogCubit();
+      addTearDown(cubit.close);
+      final backups = <BackupInfo>[
+        BackupInfo(
+          path: '/tmp/a.json',
+          createdAt: DateTime(2026, 12, 11),
+          taskCount: 3,
+          sizeBytes: 512,
+        ),
+      ];
+
+      expect(cubit.state.backups, isEmpty);
+      cubit.backupsLoaded(backups);
+      expect(cubit.state.backups.length, 1);
+
+      cubit.urlRejected('bad url');
+      expect(cubit.state.urlError, 'bad url');
+      expect(cubit.state.urlSaved, isFalse);
+      expect(cubit.state.backups.length, 1);
+
+      cubit.urlAccepted();
+      expect(cubit.state.urlError, isNull);
+      expect(cubit.state.urlSaved, isTrue);
+
+      cubit.urlCleared();
+      expect(cubit.state.urlSaved, isFalse);
+      expect(cubit.state.backups.length, 1);
     });
   });
 
