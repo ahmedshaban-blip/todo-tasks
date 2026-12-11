@@ -1,0 +1,32 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/widgets/bidi_text.dart';
+
+class TaskDragFeedback extends StatelessWidget {
+  const TaskDragFeedback({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 320),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: colors.surfaceRaised,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: colors.accent),
+        boxShadow: <BoxShadow>[
+          BoxShadow(color: colors.shadow, blurRadius: 16, offset: const Offset(0, 6)),
+        ],
+      ),
+      child: BidiText(
+        title,
+        maxLines: 1,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
+    );
+  }
+}
