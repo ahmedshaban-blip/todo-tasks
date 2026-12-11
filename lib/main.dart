@@ -3,22 +3,22 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'app.dart';
-import 'cloud/account_cache.dart';
-import 'cloud/api.dart';
-import 'cloud/cloud_config.dart';
-import 'cloud/cloud_services.dart';
-import 'cloud/cloud_session.dart';
-import 'cloud/sync_controller.dart';
-import 'cloud/sync_state.dart';
-import 'cloud/token_store.dart';
-import 'core/clock.dart';
-import 'data/app_paths.dart';
-import 'data/settings_store.dart';
-import 'data/task_repository.dart';
-import 'data/task_store.dart';
-import 'state/app_settings.dart';
-import 'ui/file_dialogs.dart';
+import 'package:todo_tasks/app.dart';
+import 'package:todo_tasks/features/sync/data/account_cache.dart';
+import 'package:todo_tasks/features/sync/data/api.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/platform/app_paths.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/core/platform/file_dialogs.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

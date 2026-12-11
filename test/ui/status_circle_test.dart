@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/l10n/l10n.dart';
-import 'package:todo_tasks/theme/app_colors.dart';
-import 'package:todo_tasks/theme/app_theme.dart';
-import 'package:todo_tasks/ui/widgets/status_circle.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/theme/app_theme.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
 
 import '../helpers.dart';
 

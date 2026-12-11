@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/cloud_config.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/data/settings_store.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/state/app_settings.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 import 'fakes.dart';
 

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/ui/dialogs/dialog_frame.dart';
-import 'package:todo_tasks/ui/shell/sidebar.dart';
-import 'package:todo_tasks/ui/shell/sidebar_parts.dart';
-import 'package:todo_tasks/ui/widgets/status_circle.dart';
-import 'package:todo_tasks/ui/widgets/task_row.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/core/widgets/dialog_frame.dart';
+import 'package:todo_tasks/features/shell/presentation/sidebar.dart';
+import 'package:todo_tasks/features/shell/presentation/sidebar_parts.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../helpers.dart';
 

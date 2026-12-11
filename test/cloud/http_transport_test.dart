@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/http_transport.dart';
+import 'package:todo_tasks/features/sync/data/http_transport.dart';
 
 void main() {
   late HttpServer server;

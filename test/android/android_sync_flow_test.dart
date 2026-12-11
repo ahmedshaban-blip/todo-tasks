@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/cloud/sync_controller.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/ui/auth/sign_in_page.dart';
-import 'package:todo_tasks/ui/widgets/quick_add_field.dart';
-import 'package:todo_tasks/ui/widgets/sync_status_chip.dart';
-import 'package:todo_tasks/ui/widgets/task_row.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.dart';
+import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../cloud/fakes.dart';
 import '../helpers.dart';

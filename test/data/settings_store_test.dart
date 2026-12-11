@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/data/settings_store.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
 
 void main() {
   late Directory dir;

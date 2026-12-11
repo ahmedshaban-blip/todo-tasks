@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/cloud/sync_controller.dart';
-import 'package:todo_tasks/cloud/sync_state.dart';
-import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 import 'fakes.dart';
 

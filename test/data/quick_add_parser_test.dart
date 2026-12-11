@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/data/quick_add_parser.dart';
-import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 void main() {
   const parser = QuickAddParser();

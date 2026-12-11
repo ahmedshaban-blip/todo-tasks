@@ -1,21 +1,21 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:todo_tasks/cloud/account_cache.dart';
-import 'package:todo_tasks/cloud/api.dart';
-import 'package:todo_tasks/cloud/cloud_services.dart';
-import 'package:todo_tasks/cloud/cloud_session.dart';
-import 'package:todo_tasks/cloud/http_transport.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/cloud/sync_controller.dart';
-import 'package:todo_tasks/cloud/sync_state.dart';
-import 'package:todo_tasks/cloud/token_store.dart';
+import 'package:todo_tasks/features/sync/data/account_cache.dart';
+import 'package:todo_tasks/features/sync/data/api.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
+import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/token_store.dart';
 import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/data/settings_store.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/data/task_repository.dart';
-import 'package:todo_tasks/data/task_store.dart';
-import 'package:todo_tasks/state/app_settings.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 /// A clock the tests can move, so "newer" is never a matter of luck.
 FixedClock cloudClock([DateTime? now]) =>

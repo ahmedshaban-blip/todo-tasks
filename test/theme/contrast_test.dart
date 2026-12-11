@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/core/theme/app_colors.dart';
 
 import '../helpers.dart';
 

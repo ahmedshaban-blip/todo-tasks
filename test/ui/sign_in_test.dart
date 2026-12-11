@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
-import 'package:todo_tasks/cloud/cloud_config.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/l10n/l10n.dart';
-import 'package:todo_tasks/theme/app_theme.dart';
-import 'package:todo_tasks/ui/auth/sign_in_page.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/theme/app_theme.dart';
+import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';
 
 import '../helpers.dart';
 import '../cloud/fakes.dart';

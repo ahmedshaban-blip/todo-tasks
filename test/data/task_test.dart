@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 import '../helpers.dart';
 

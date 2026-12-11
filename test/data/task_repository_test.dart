@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/data/task_queries.dart';
-import 'package:todo_tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
 
 import '../helpers.dart';
 

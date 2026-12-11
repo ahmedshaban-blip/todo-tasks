@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'cloud/cloud_services.dart';
-import 'core/clock.dart';
-import 'data/task_repository.dart';
-import 'l10n/l10n.dart';
-import 'state/app_scope.dart';
-import 'state/app_settings.dart';
-import 'theme/app_theme.dart';
-import 'ui/file_dialogs.dart';
-import 'ui/shell/app_shell.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/di/app_scope.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/core/theme/app_theme.dart';
+import 'package:todo_tasks/core/platform/file_dialogs.dart';
+import 'package:todo_tasks/features/shell/presentation/app_shell.dart';
 
 class TodoTasksApp extends StatelessWidget {
   const TodoTasksApp({

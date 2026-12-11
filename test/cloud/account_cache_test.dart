@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/account_cache.dart';
-import 'package:todo_tasks/cloud/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/account_cache.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
 import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
 
 import 'fakes.dart';
 

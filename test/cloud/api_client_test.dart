@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/api.dart';
-import 'package:todo_tasks/cloud/http_transport.dart';
-import 'package:todo_tasks/cloud/models.dart';
+import 'package:todo_tasks/features/sync/data/api.dart';
+import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
 
 import 'fakes.dart';
 

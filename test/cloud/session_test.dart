@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/cloud/cloud_session.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/cloud/token_store.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/data/token_store.dart';
 
 import 'fakes.dart';
 

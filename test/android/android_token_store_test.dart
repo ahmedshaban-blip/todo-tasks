@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:todo_tasks/cloud/cloud_session.dart';
-import 'package:todo_tasks/cloud/models.dart';
-import 'package:todo_tasks/cloud/sync_state.dart';
-import 'package:todo_tasks/cloud/token_store.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
+import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/token_store.dart';
 import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/data/task.dart';
-import 'package:todo_tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
 
 import '../cloud/fakes.dart';
 

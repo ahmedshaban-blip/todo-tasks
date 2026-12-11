@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/data/settings_store.dart';
-import 'package:todo_tasks/data/task_store.dart';
-import 'package:todo_tasks/l10n/l10n.dart';
-import 'package:todo_tasks/state/app_settings.dart';
-import 'package:todo_tasks/theme/app_theme.dart';
-import 'package:todo_tasks/ui/dialogs/settings_dialog.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/core/theme/app_theme.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
 
 /// Settings on a phone. The dialog has to fit the screen in both directions,
 /// and every action in the backup section has to be reachable with a thumb:

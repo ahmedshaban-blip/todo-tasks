@@ -1,0 +1,43 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/core/platform/file_dialogs.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+
+/// Hands the repository, settings, clock and file dialogs to the widget tree
+/// once, instead of threading them through every constructor.
+class AppScope extends InheritedWidget {
+  const AppScope({
+    super.key,
+    required this.repository,
+    required this.settings,
+    required this.files,
+    required this.clock,
+    this.cloud,
+    required super.child,
+  });
+
+  final TaskRepository repository;
+  final AppSettings settings;
+  final FileDialogs files;
+  final Clock clock;
+
+  /// Null when this build runs without a cloud at all.
+  final CloudServices? cloud;
+
+  static AppScope of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
+    assert(scope != null, 'No AppScope above this widget.');
+    return scope!;
+  }
+
+  @override
+  bool updateShouldNotify(AppScope oldWidget) =>
+      repository != oldWidget.repository ||
+      settings != oldWidget.settings ||
+      files != oldWidget.files ||
+      clock != oldWidget.clock ||
+      cloud != oldWidget.cloud;
+}
