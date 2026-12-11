@@ -49,6 +49,8 @@ part 'app_shell_sidebar.dart';
 part 'app_shell_keys.dart';
 part 'app_shell_task_actions.dart';
 part 'app_shell_view_actions.dart';
+part 'app_shell_file_dialogs.dart';
+part 'app_shell_palette.dart';
 
 /// The window: sidebar, header, quick add, list and status bar, plus every
 /// keyboard action that acts on the current view.
