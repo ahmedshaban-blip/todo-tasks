@@ -1,0 +1,90 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/widgets/pills.dart';
+
+class SidebarItem extends StatefulWidget {
+  const SidebarItem({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.count,
+    required this.selected,
+    required this.shortcut,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final int count;
+  final bool selected;
+  final String shortcut;
+  final VoidCallback onTap;
+
+  @override
+  State<SidebarItem> createState() => _SidebarItemState();
+}
+
+class _SidebarItemState extends State<SidebarItem> {
+  bool _hovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final textTheme = Theme.of(context).textTheme;
+    final selected = widget.selected;
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 1, 10, 1),
+      child: Tooltip(
+        message: '${widget.label} - ${widget.shortcut}',
+        waitDuration: const Duration(milliseconds: 600),
+        child: MouseRegion(
+          onEnter: (_) => setState(() => _hovering = true),
+          onExit: (_) => setState(() => _hovering = false),
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            onTap: widget.onTap,
+            behavior: HitTestBehavior.opaque,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              height: 38,
+              padding: const EdgeInsetsDirectional.fromSTEB(10, 0, 10, 0),
+              decoration: BoxDecoration(
+                color: selected
+                    ? colors.selected
+                    : _hovering
+                        ? colors.hover
+                        : Colors.transparent,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    widget.icon,
+                    size: 18,
+                    color: selected ? colors.accent : colors.textSecondary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      widget.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: selected ? colors.textPrimary : colors.textSecondary,
+                        fontWeight:
+                            selected ? FontWeight.w600 : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                  CountBadge(count: widget.count, selected: selected),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
