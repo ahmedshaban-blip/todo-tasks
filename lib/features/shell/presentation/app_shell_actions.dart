@@ -10,7 +10,7 @@ class _ShellActions {
   final _ShellDialogs _dialogs;
 
   BuildContext get _context => _shell.context;
-  TaskRepository get _repo => _shell._repo;
+  TasksCubit get _repo => _shell._repo;
   AppSettings get _settings => _shell._settings;
   AppLocalizations get _l10n => _context.l10n;
 

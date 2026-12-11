@@ -11,7 +11,7 @@ class _ShellDialogs {
 
   BuildContext get _context => _shell.context;
 
-  TaskRepository get _repo => _shell._repo;
+  TasksCubit get _repo => _shell._repo;
 
   AppLocalizations get _l10n => _context.l10n;
 
@@ -66,7 +66,7 @@ class _ShellDialogs {
     return showSettingsDialog(
       _context,
       settings: _shell._settings,
-      dataDir: _repo.store.dataDir.path,
+      dataDir: _shell._store.dataDir.path,
       loadBackups: loadBackups,
       onBackupNow: () => unawaited(backupNow()),
       onExport: () => unawaited(exportTasks()),
@@ -154,7 +154,7 @@ class _ShellDialogs {
     );
   }
 
-  Future<List<BackupInfo>> loadBackups() => _repo.store.listBackups();
+  Future<List<BackupInfo>> loadBackups() => _shell._store.listBackups();
 
   Future<void> backupNow() async {
     await _repo.backupNow();
@@ -182,8 +182,8 @@ class _ShellDialogs {
     }
     try {
       final file = path == null
-          ? await _repo.store.exportToDefaultLocation(_repo.tasks)
-          : await _repo.store.exportTo(path, _repo.tasks);
+          ? await _shell._store.exportToDefaultLocation(_repo.tasks)
+          : await _shell._store.exportTo(path, _repo.tasks);
       toast(_l10n.exportDone(file.path));
     } on Object catch (error) {
       toast(_l10n.exportFailed('$error'));
@@ -201,7 +201,7 @@ class _ShellDialogs {
 
     final List<Task> incoming;
     try {
-      incoming = await _repo.store.importFrom(path);
+      incoming = await _shell._store.importFrom(path);
     } on Object catch (error) {
       toast(_l10n.importFailed('$error'));
       return;

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/clock.dart';
@@ -9,7 +10,9 @@ import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit_edits.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_state.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/di/app_scope.dart';
@@ -71,7 +74,8 @@ class _AppShellState extends State<AppShell> {
   bool _startupNoticeShown = false;
   String? _shownError;
 
-  TaskRepository get _repo => AppScope.of(context).repository;
+  TasksCubit get _repo => context.read<TasksCubit>();
+  TaskStore get _store => AppScope.of(context).repository.store;
   AppSettings get _settings => AppScope.of(context).settings;
   Clock get _clock => AppScope.of(context).clock;
 
@@ -117,12 +121,13 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final scope = AppScope.of(context);
-    return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[
-        scope.repository,
-        scope.settings,
-      ]),
-      builder: (context, _) => _buildShell(context),
+    // The tasks come from the cubit, which emits one state per change; the
+    // settings are still a notifier, so both are listened to here.
+    return BlocBuilder<TasksCubit, TasksState>(
+      builder: (context, _) => ListenableBuilder(
+        listenable: scope.settings,
+        builder: (context, _) => _buildShell(context),
+      ),
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
@@ -9,6 +10,7 @@ import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/core/theme/app_theme.dart';
 import 'package:todo_tasks/core/platform/file_dialogs.dart';
 import 'package:todo_tasks/features/shell/presentation/app_shell.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 
 class TodoTasksApp extends StatelessWidget {
   const TodoTasksApp({
@@ -31,8 +33,10 @@ class TodoTasksApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: settings,
+    return BlocProvider<TasksCubit>(
+      create: (context) => TasksCubit(repository),
+      child: ListenableBuilder(
+        listenable: settings,
       builder: (context, _) {
         final locale = settings.resolveLocale();
         final arabic = locale.languageCode == 'ar';
@@ -50,16 +54,17 @@ class TodoTasksApp extends StatelessWidget {
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
-          home: AppScope(
-            repository: repository,
-            settings: settings,
-            files: files,
-            clock: clock,
-            cloud: cloud,
-            child: const AppShell(),
-          ),
-        );
-      },
+            home: AppScope(
+              repository: repository,
+              settings: settings,
+              files: files,
+              clock: clock,
+              cloud: cloud,
+              child: const AppShell(),
+            ),
+          );
+        },
+      ),
     );
   }
 }
