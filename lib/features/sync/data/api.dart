@@ -6,45 +6,15 @@ import 'package:todo_tasks/core/clock.dart';
 import 'package:todo_tasks/features/sync/data/http_transport.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 
+import 'package:todo_tasks/features/sync/data/cloud_api.dart';
+
+export 'package:todo_tasks/features/sync/data/cloud_api.dart';
+
 /// Everything the app does to the cloud, as one interface.
 ///
 /// Two implementations exist: [HttpCloudApi] talks to the Worker, and the
 /// tests use a scripted fake. The sync engine only ever sees this interface,
 /// which is what makes the sync rules testable with no server and no network.
-abstract class CloudApi {
-  Future<AuthResult> register({required String email, required String password});
-
-  Future<AuthResult> login({required String email, required String password});
-
-  Future<AuthResult> refresh({required String refreshToken});
-
-  Future<void> logout({required String refreshToken});
-
-  /// Everything the server changed above [cursor], oldest first.
-  Future<TaskPage> pull({
-    required String accessToken,
-    int cursor = 0,
-    int limit = 200,
-  });
-
-  /// Up to 200 changed tasks in one call. Each item is applied or refused on
-  /// its own, so one bad row cannot hold back the rest.
-  Future<PushResult> push({
-    required String accessToken,
-    required List<CloudTask> tasks,
-  });
-
-  /// Deletes one task, leaving a tombstone the other devices will see.
-  Future<CloudTask> deleteTask({
-    required String accessToken,
-    required String id,
-  });
-}
-
-/// The Worker, over HTTP.
-///
-/// The address is read on every call rather than captured once, so changing the
-/// Worker address in Settings takes effect without a restart.
 class HttpCloudApi implements CloudApi {
   HttpCloudApi({
     required this.baseUrl,
