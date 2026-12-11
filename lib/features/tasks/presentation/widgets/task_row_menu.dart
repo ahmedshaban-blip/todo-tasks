@@ -6,7 +6,7 @@ import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 
 class TaskRowMenu extends StatelessWidget {
-  const TaskRowMenu({
+  const TaskRowMenu({super.key, 
     required this.task,
     required this.onAction,
     this.touch = false,

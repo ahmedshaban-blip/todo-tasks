@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/core/widgets/bidi_text.dart';
 
 class SignInNotice extends StatelessWidget {
-  const SignInNotice({
+  const SignInNotice({super.key, 
     required this.icon,
     required this.message,
     required this.color,

@@ -5,7 +5,7 @@ import 'package:todo_tasks/core/widgets/bidi_text.dart';
 
 /// The label above a field on the sign-in card.
 class SignInFieldLabel extends StatelessWidget {
-  const SignInFieldLabel(this.text);
+  const SignInFieldLabel(this.text, {super.key});
 
   final String text;
 

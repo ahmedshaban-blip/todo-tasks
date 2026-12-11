@@ -7,7 +7,7 @@ import 'package:todo_tasks/core/widgets/bidi_text.dart';
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 
 class SettingsAccountPanel extends StatelessWidget {
-  const SettingsAccountPanel({
+  const SettingsAccountPanel({super.key, 
     required this.cloud,
     this.onSignIn,
     this.onSignOut,

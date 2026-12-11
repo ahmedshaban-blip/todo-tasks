@@ -3,7 +3,7 @@ import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/core/widgets/bidi_text.dart';
 
 class SettingsSection extends StatelessWidget {
-  const SettingsSection({required this.label, required this.child});
+  const SettingsSection({super.key, required this.label, required this.child});
 
   final String label;
   final Widget child;
