@@ -20,6 +20,42 @@ class _ShellActions {
 
   Map<Type, Action<Intent>> actions() => _actionsFor(this);
 
+  Future<void> createTask() => _actCreateTask(this);
+
+  Future<void> openEditor(Task task) => _actOpenEditor(this, task);
+
+  Future<void> editSelected() => _actEditSelected(this);
+
+  Future<void> toggleSelectedDone() => _actToggleSelectedDone(this);
+
+  Future<void> deleteSelected() => _actDeleteSelected(this);
+
+  Future<void> quickAdd(QuickAddResult result) => _actQuickAdd(this, result);
+
+  void toggleDone(Task task) => _actToggleDone(this, task);
+
+  Future<void> handleAction(Task task, TaskAction action) => _actHandleAction(this, task, action);
+
+  Future<void> moveTaskToDay(String taskId, DateTime day) => _actMoveTaskToDay(this, taskId, day);
+
+  Future<void> moveAllOverdueToToday() => _actMoveAllOverdueToToday(this);
+
+  Future<void> archiveAllCompleted() => _actArchiveAllCompleted(this);
+
+  void selectView(TaskView view) => _actSelectView(this, view);
+
+  void moveSelection(int delta) => _actMoveSelection(this, delta);
+
+  void close() => _actClose(this);
+
+  Future<void> undo() => _actUndo(this);
+
+  Future<void> toggleTheme() => _actToggleTheme(this);
+
+  Future<void> openPalette() => _actOpenPalette(this);
+
+  Future<void> runCommand(String id) => _actRunCommand(this, id);
+
   bool get _typing {
     final focus = FocusManager.instance.primaryFocus;
     final target = focus?.context;
@@ -34,29 +70,9 @@ class _ShellActions {
 
 
 
-  void selectView(TaskView view) {
-    _shell._mutate(() {
-      _shell._view = view;
-      _shell._query = '';
-      _shell._selectedId = null;
-      _shell._searchController.clear();
-    });
-    _shell._pageFocus.requestFocus();
-  }
 
-  void moveSelection(int delta) {
-    final visible = _visibleTasks(_shell);
-    if (visible.isEmpty) return;
-    final current = _effectiveSelection(_shell, visible);
-    var index = visible.indexWhere((task) => task.id == current);
-    if (index < 0) index = 0;
-    final next = (index + delta).clamp(0, visible.length - 1);
-    final id = visible[next].id;
-    _shell._mutate(() => _shell._selectedId = id);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _shell._listKey.currentState?.scrollToTask(id);
-    });
-  }
+
+
 
   Task? _selectedTask() {
     final visible = _visibleTasks(_shell);
@@ -68,42 +84,11 @@ class _ShellActions {
     return null;
   }
 
-  void close() {
-    if (_shell._searching) {
-      _shell._mutate(() {
-        _shell._query = '';
-        _shell._searchController.clear();
-      });
-      return;
-    }
-    _shell._pageFocus.requestFocus();
-  }
 
-  Future<void> undo() async {
-    if (!_repo.canUndo) {
-      _dialogs.toast(_l10n.nothingToUndo);
-      return;
-    }
-    await _repo.undo();
-    _dialogs.toast(_l10n.undoDone);
-  }
 
-  Future<void> createTask() async {
-    final draft = await _dialogs.openEditor(scheduledDay: _defaultScheduledDay());
-    if (draft == null) return;
-    final task = await _repo.add(
-      title: draft.title,
-      notes: draft.notes,
-      scheduledDate: draft.scheduledDate,
-      dueDate: draft.dueDate,
-      status: draft.status,
-      priority: draft.priority,
-      tags: draft.tags,
-      checklist: draft.checklist,
-    );
-    _shell._mutate(() => _shell._selectedId = task.id);
-    _dialogs.toast(_l10n.taskAdded, onUndo: () => unawaited(_repo.undo()));
-  }
+
+
+
 
   DateTime? _defaultScheduledDay() => switch (_shell._view) {
         TaskView.today => _repo.today,
@@ -111,63 +96,17 @@ class _ShellActions {
         _ => null,
       };
 
-  Future<void> openEditor(Task task) async {
-    final draft = await _dialogs.openEditor(task: task);
-    if (draft == null) return;
-    await _repo.update(
-      task.copyWith(
-        title: draft.title,
-        notes: draft.notes,
-        scheduledDate: draft.scheduledDate,
-        clearScheduledDate: draft.scheduledDate == null,
-        dueDate: draft.dueDate,
-        clearDueDate: draft.dueDate == null,
-        status: draft.status,
-        priority: draft.priority,
-        tags: draft.tags,
-        checklist: draft.checklist,
-      ),
-    );
-    _dialogs.toast(_l10n.saved, onUndo: () => unawaited(_repo.undo()));
-  }
 
-  Future<void> editSelected() async {
-    final task = _selectedTask();
-    if (task == null) return;
-    await openEditor(task);
-  }
 
-  Future<void> toggleSelectedDone() async {
-    final task = _selectedTask();
-    if (task == null) return;
-    toggleDone(task);
-  }
 
-  Future<void> deleteSelected() async {
-    final task = _selectedTask();
-    if (task == null) return;
-    await _delete(task);
-  }
 
-  Future<void> quickAdd(QuickAddResult result) async {
-    final task = await _repo.add(
-      title: result.title,
-      scheduledDate: result.scheduledDate ?? _defaultScheduledDay(),
-      dueDate: result.dueDate,
-      priority: result.priority,
-      tags: result.tags,
-    );
-    _shell._mutate(() => _shell._selectedId = task.id);
-    _dialogs.toast(_l10n.taskAdded, onUndo: () => unawaited(_repo.undo()));
-  }
 
-  void toggleDone(Task task) {
-    final wasFinished = task.isFinished;
-    _change(
-      () => _repo.toggleDone(task.id),
-      wasFinished ? _l10n.statusNotStarted : _l10n.statusDone,
-    );
-  }
+
+
+
+
+
+
 
   /// Runs a change and shows its notification at once.
   ///
@@ -179,32 +118,7 @@ class _ShellActions {
     _dialogs.toast(message, onUndo: () => unawaited(_repo.undo()));
   }
 
-  Future<void> handleAction(Task task, TaskAction action) async {
-    switch (action) {
-      case TaskAction.edit:
-        await openEditor(task);
-      case TaskAction.startProgress:
-        _setStatus(task, TaskStatus.inProgress, _l10n.statusInProgress);
-      case TaskAction.markDone:
-        _setStatus(task, TaskStatus.done, _l10n.statusDone);
-      case TaskAction.markCancelled:
-        _setStatus(task, TaskStatus.cancelled, _l10n.statusCancelled);
-      case TaskAction.markNotStarted:
-        _setStatus(task, TaskStatus.notStarted, _l10n.statusNotStarted);
-      case TaskAction.moveToToday:
-        _moveTo(task, _repo.today, _l10n.movedToToday);
-      case TaskAction.moveToTomorrow:
-        _moveTo(task, DateX.addDays(_repo.today, 1), _l10n.movedToTomorrow);
-      case TaskAction.pickDate:
-        await _pickDate(task);
-      case TaskAction.archive:
-        _change(() => _repo.archive(task.id), _l10n.taskArchived);
-      case TaskAction.unarchive:
-        _change(() => _repo.unarchive(task.id), _l10n.taskRestored);
-      case TaskAction.delete:
-        await _delete(task);
-    }
-  }
+
 
   void _setStatus(Task task, TaskStatus status, String message) {
     _change(() => _repo.setStatus(task.id, status), message);
@@ -233,77 +147,15 @@ class _ShellActions {
     _dialogs.toast(_l10n.taskDeleted, onUndo: () => unawaited(_repo.undo()));
   }
 
-  Future<void> moveTaskToDay(String taskId, DateTime day) async {
-    await _repo.moveToDay(taskId, day);
-    _dialogs.toast(_l10n.saved, onUndo: () => unawaited(_repo.undo()));
-  }
 
-  Future<void> moveAllOverdueToToday() async {
-    final moved = await _repo.moveAllOverdueToToday();
-    if (moved == 0) return;
-    _dialogs.toast(_l10n.tasksMoved, onUndo: () => unawaited(_repo.undo()));
-  }
 
-  Future<void> archiveAllCompleted() async {
-    final count = _repo.counts.completed;
-    if (count == 0) return;
-    final confirmed = await _dialogs.confirmArchiveAll(count);
-    if (!confirmed) return;
-    final archived = await _repo.archiveCompleted();
-    _dialogs.toast(
-      _l10n.archivedCount(archived),
-      onUndo: () => unawaited(_repo.undo()),
-    );
-  }
 
-  Future<void> toggleTheme() async {
-    await _settings.toggleBrightness(Theme.of(_context).brightness);
-  }
 
-  Future<void> openPalette() async {
-    final id = await showCommandPalette(
-      _context,
-      commands: _dialogs.paletteCommands(),
-    );
-    if (id != null) await runCommand(id);
-  }
 
-  Future<void> runCommand(String id) async {
-    switch (id) {
-      case 'new':
-        await createTask();
-      case 'today':
-        selectView(TaskView.today);
-      case 'upcoming':
-        selectView(TaskView.upcoming);
-      case 'completed':
-        selectView(TaskView.completed);
-      case 'overdue':
-        selectView(TaskView.overdue);
-      case 'archived':
-        selectView(TaskView.archived);
-      case 'archive-completed':
-        await archiveAllCompleted();
-      case 'move-overdue':
-        await moveAllOverdueToToday();
-      case 'theme':
-        await toggleTheme();
-      case 'language':
-        await _settings.setLocale(
-          _settings.resolveLocale().languageCode == 'ar'
-              ? AppSettings.english
-              : AppSettings.arabic,
-        );
-      case 'export':
-        await _dialogs.exportTasks();
-      case 'import':
-        await _dialogs.importTasks();
-      case 'backup':
-        await _dialogs.backupNow();
-      case 'settings':
-        await _dialogs.openSettings();
-      case 'shortcuts':
-        await _dialogs.showShortcuts();
-    }
-  }
+
+
+
+
+
+
 }
