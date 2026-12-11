@@ -7,6 +7,7 @@ import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/core/date_x.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
+import 'package:todo_tasks/core/widgets/priority_flag.dart';
 
 /// The line of small pills under a task's title: its state, how late it is,
 /// its checklist progress and its tags.

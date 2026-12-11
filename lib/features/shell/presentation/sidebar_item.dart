@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/core/widgets/pills.dart';
+import 'package:todo_tasks/core/widgets/count_badge.dart';
 
 class SidebarItem extends StatefulWidget {
   const SidebarItem({

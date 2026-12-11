@@ -6,6 +6,7 @@ import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/core/widgets/pills.dart';
+import 'package:todo_tasks/core/widgets/priority_flag.dart';
 
 /// The one-line add field. It reads the date, priority and tags as you type and
 /// shows what it understood, so the guess is visible before it is saved.

@@ -13,6 +13,7 @@ import 'package:todo_tasks/features/settings/presentation/settings_data_folder_s
 import 'package:todo_tasks/features/settings/presentation/settings_footer.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_sections.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_archive_section.dart';
 
 part 'settings_dialog_widget.dart';
 
