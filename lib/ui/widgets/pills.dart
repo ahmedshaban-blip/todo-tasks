@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../theme/app_colors.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
 
 /// A small label with an icon, used for dates, statuses and counts on a row.
 class Pill extends StatelessWidget {

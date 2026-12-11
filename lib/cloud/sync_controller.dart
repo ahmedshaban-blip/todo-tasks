@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import '../core/clock.dart';
-import '../data/task.dart';
-import '../data/task_repository.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/data/task_repository.dart';
 import 'account_cache.dart';
 import 'api.dart';
 import 'cloud_session.dart';

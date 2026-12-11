@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../theme/app_colors.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
 import 'bidi_text.dart';
 
 /// A day heading in Upcoming, Completed and Archived. It doubles as the drop

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../date_labels.dart';
-import '../widgets/bidi_text.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/date_labels.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
 
 /// A small caps label above a field.
 class FieldLabel extends StatelessWidget {

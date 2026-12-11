@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/date_x.dart';
-import '../../data/task.dart';
-import '../../data/task_queries.dart';
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../date_labels.dart';
-import '../task_action.dart';
+import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/data/task_queries.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/date_labels.dart';
+import 'package:todo_tasks/ui/task_action.dart';
 import 'bidi_text.dart';
 import 'pills.dart';
 import 'status_circle.dart';

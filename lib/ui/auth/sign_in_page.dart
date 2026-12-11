@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../cloud/cloud_services.dart';
-import '../../cloud/models.dart';
-import '../../core/app_info.dart';
-import '../../l10n/l10n.dart';
-import '../../state/app_settings.dart';
-import '../../theme/app_colors.dart';
-import '../sync_status_text.dart';
-import '../widgets/bidi_text.dart';
+import 'package:todo_tasks/cloud/cloud_services.dart';
+import 'package:todo_tasks/cloud/models.dart';
+import 'package:todo_tasks/core/app_info.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/state/app_settings.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/sync_status_text.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
 
 /// Signing in, and making an account, in the app's own window rather than a
 /// browser: same palette, same type, mirrored with the interface language.

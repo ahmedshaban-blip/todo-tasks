@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../cloud/cloud_config.dart';
-import '../../cloud/cloud_services.dart';
-import '../../core/app_info.dart';
-import '../../core/date_x.dart';
-import '../../data/task_store.dart';
-import '../../l10n/l10n.dart';
-import '../../state/app_settings.dart';
-import '../../theme/app_colors.dart';
-import '../sync_status_text.dart';
-import '../widgets/bidi_text.dart';
-import '../widgets/sync_status_chip.dart';
+import 'package:todo_tasks/cloud/cloud_config.dart';
+import 'package:todo_tasks/cloud/cloud_services.dart';
+import 'package:todo_tasks/core/app_info.dart';
+import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/data/task_store.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/state/app_settings.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/sync_status_text.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
+import 'package:todo_tasks/ui/widgets/sync_status_chip.dart';
 import 'dialog_frame.dart';
 
 /// Everything that is not a task: language, theme, auto-archive, cloud sync,

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../data/task.dart';
+import 'package:todo_tasks/data/task.dart';
 
 /// The account as the API describes it.
 @immutable

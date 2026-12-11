@@ -1,4 +1,4 @@
-import '../data/task.dart';
+import 'package:todo_tasks/data/task.dart';
 import 'models.dart';
 import 'sync_state.dart';
 

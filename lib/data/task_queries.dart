@@ -1,5 +1,5 @@
-import '../core/arabic_text.dart';
-import '../core/date_x.dart';
+import 'package:todo_tasks/core/arabic_text.dart';
+import 'package:todo_tasks/core/date_x.dart';
 import 'task.dart';
 
 /// The five places a task can be seen, matching the sidebar.

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/quick_add_parser.dart';
-import '../../data/task.dart';
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../date_labels.dart';
+import 'package:todo_tasks/data/quick_add_parser.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/date_labels.dart';
 import 'pills.dart';
 
 /// The one-line add field. It reads the date, priority and tags as you type and

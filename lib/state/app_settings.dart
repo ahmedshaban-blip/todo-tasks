@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cloud/cloud_config.dart';
-import '../data/settings_store.dart';
+import 'package:todo_tasks/cloud/cloud_config.dart';
+import 'package:todo_tasks/data/settings_store.dart';
 
 /// User preferences: interface language, theme, the auto-archive rule, and the
 /// address of the sync Worker.

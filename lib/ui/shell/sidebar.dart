@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../cloud/cloud_services.dart';
-import '../../core/app_info.dart';
-import '../../data/task_queries.dart';
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../date_labels.dart';
-import '../widgets/bidi_text.dart';
+import 'package:todo_tasks/cloud/cloud_services.dart';
+import 'package:todo_tasks/core/app_info.dart';
+import 'package:todo_tasks/data/task_queries.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/date_labels.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
 import 'sidebar_parts.dart';
 
 /// The desktop sidebar: the five views with live counts, the add button, and the

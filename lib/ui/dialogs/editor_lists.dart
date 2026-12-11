@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/task.dart';
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../widgets/bidi_text.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
 
 /// Tags as chips with an inline add field.
 class TagEditor extends StatefulWidget {

@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-import '../core/clock.dart';
-import '../core/date_x.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/date_x.dart';
 import 'task.dart';
 import 'task_codec.dart';
 import 'task_queries.dart';

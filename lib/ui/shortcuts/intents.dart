@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/task_queries.dart';
+import 'package:todo_tasks/data/task_queries.dart';
 
 /// The things a key press can ask the shell to do.
 class NewTaskIntent extends Intent {

@@ -1,4 +1,4 @@
-import '../data/task.dart';
+import 'package:todo_tasks/data/task.dart';
 
 /// What the editor dialog hands back: the values to write, without an id or
 /// timestamps, which belong to the repository.

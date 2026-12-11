@@ -1,7 +1,7 @@
-import '../cloud/models.dart';
-import '../cloud/sync_controller.dart';
-import '../core/date_x.dart';
-import '../l10n/l10n.dart';
+import 'package:todo_tasks/cloud/models.dart';
+import 'package:todo_tasks/cloud/sync_controller.dart';
+import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
 
 /// The short label on the status indicator.
 String syncPhaseLabel(AppLocalizations l10n, SyncStatus status) {

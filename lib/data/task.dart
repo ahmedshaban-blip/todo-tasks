@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../core/date_x.dart';
+import 'package:todo_tasks/core/date_x.dart';
 
 /// Where a task is in its life. Done and cancelled both finish a task, but they
 /// are different outcomes, so they stay separate instead of collapsing into a

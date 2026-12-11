@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../cloud/cloud_services.dart';
-import '../core/clock.dart';
-import '../data/task_repository.dart';
-import '../ui/file_dialogs.dart';
+import 'package:todo_tasks/cloud/cloud_services.dart';
+import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/data/task_repository.dart';
+import 'package:todo_tasks/ui/file_dialogs.dart';
 import 'app_settings.dart';
 
 /// Hands the repository, settings, clock and file dialogs to the widget tree

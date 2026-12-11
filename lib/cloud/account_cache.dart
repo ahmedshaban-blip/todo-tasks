@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import '../core/atomic_file.dart';
-import '../data/task.dart';
-import '../data/task_store.dart';
+import 'package:todo_tasks/core/atomic_file.dart';
+import 'package:todo_tasks/data/task.dart';
+import 'package:todo_tasks/data/task_store.dart';
 import 'sync_state.dart';
 
 /// Ties the local task file to one account.

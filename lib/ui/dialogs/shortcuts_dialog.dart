@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../l10n/l10n.dart';
-import '../widgets/bidi_text.dart';
-import '../widgets/key_cap.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/ui/widgets/bidi_text.dart';
+import 'package:todo_tasks/ui/widgets/key_cap.dart';
 import 'dialog_frame.dart';
 
 /// The full key map, so the shortcuts are discoverable instead of folklore.

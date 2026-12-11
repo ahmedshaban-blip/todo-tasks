@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../cloud/sync_controller.dart';
-import '../../l10n/l10n.dart';
-import '../../theme/app_colors.dart';
-import '../sync_status_text.dart';
+import 'package:todo_tasks/cloud/sync_controller.dart';
+import 'package:todo_tasks/l10n/l10n.dart';
+import 'package:todo_tasks/theme/app_colors.dart';
+import 'package:todo_tasks/ui/sync_status_text.dart';
 import 'bidi_text.dart';
 
 /// The one place the app says whether the cloud has this computer's tasks.
