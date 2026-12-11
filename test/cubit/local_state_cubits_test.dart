@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
@@ -60,6 +61,35 @@ void main() {
       cubit.leave();
       expect(cubit.state.hovering, isFalse);
       expect(cubit.state.pressed, isFalse);
+    });
+  });
+
+  group('command palette cubit', () {
+    test('walks the list and wraps at both ends', () {
+      final cubit = CommandPaletteCubit();
+      addTearDown(cubit.close);
+
+      expect(cubit.state, 0);
+      cubit.down(3);
+      expect(cubit.state, 1);
+      cubit.up(3);
+      expect(cubit.state, 0);
+      cubit.up(3);
+      expect(cubit.state, 2);
+      cubit.select(1);
+      expect(cubit.state, 1);
+      cubit.reset();
+      expect(cubit.state, 0);
+    });
+
+    test('stays at zero when there is nothing to walk', () {
+      final cubit = CommandPaletteCubit();
+      addTearDown(cubit.close);
+
+      cubit.down(0);
+      expect(cubit.state, 0);
+      cubit.up(0);
+      expect(cubit.state, 0);
     });
   });
 

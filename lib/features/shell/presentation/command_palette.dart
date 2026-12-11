@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,7 @@ import 'package:todo_tasks/core/widgets/bidi_text.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
 import 'package:todo_tasks/features/shell/presentation/palette_command.dart';
 import 'package:todo_tasks/features/shell/presentation/palette_row.dart';
+import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
 
 export 'package:todo_tasks/features/shell/presentation/palette_command.dart';
 
@@ -33,10 +35,11 @@ class _CommandPalette extends StatefulWidget {
 
 class _CommandPaletteState extends State<_CommandPalette> {
   final TextEditingController _controller = TextEditingController();
-  int _index = 0;
+  late final CommandPaletteCubit _cubit = CommandPaletteCubit();
 
   @override
   void dispose() {
+    _cubit.close();
     _controller.dispose();
     super.dispose();
   }
@@ -55,11 +58,11 @@ class _CommandPaletteState extends State<_CommandPalette> {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final results = _filtered;
     if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
-      setState(() => _index = (results.isEmpty ? 0 : (_index + 1) % results.length));
+      _cubit.down(results.length);
       return KeyEventResult.handled;
     }
     if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-      setState(() => _index = (results.isEmpty ? 0 : (_index - 1 + results.length) % results.length));
+      _cubit.up(results.length);
       return KeyEventResult.handled;
     }
     if (event.logicalKey == LogicalKeyboardKey.escape) {
@@ -71,57 +74,68 @@ class _CommandPaletteState extends State<_CommandPalette> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final results = _filtered;
-    final index = results.isEmpty ? 0 : _index.clamp(0, results.length - 1);
+    return BlocProvider<CommandPaletteCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<CommandPaletteCubit, int>(
+        builder: (context, selected) {
+          final colors = context.colors;
+          final l10n = context.l10n;
+          final results = _filtered;
+          final index = results.isEmpty
+              ? 0
+              : selected.clamp(0, results.length - 1);
 
-    return DialogFrame(
-      title: l10n.commandPalette,
-      icon: Icons.keyboard_command_key_outlined,
-      maxWidth: 520,
-      padded: false,
-      child: Focus(
-        onKeyEvent: _onKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
-              child: TextField(
-                controller: _controller,
-                autofocus: true,
-                onChanged: (_) => setState(() => _index = 0),
-                onSubmitted: (_) {
-                  if (results.isNotEmpty) _run(results[index]);
-                },
-                style: Theme.of(context).textTheme.bodyMedium,
-                decoration: InputDecoration(
-                  hintText: l10n.commandHint,
-                  prefixIcon: Icon(Icons.search, size: 18, color: colors.textMuted),
-                ),
+          return DialogFrame(
+            title: l10n.commandPalette,
+            icon: Icons.keyboard_command_key_outlined,
+            maxWidth: 520,
+            padded: false,
+            child: Focus(
+              onKeyEvent: _onKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 8),
+                    child: TextField(
+                      controller: _controller,
+                      autofocus: true,
+                      onChanged: (_) => _cubit.reset(),
+                      onSubmitted: (_) {
+                        if (results.isNotEmpty) _run(results[index]);
+                      },
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      decoration: InputDecoration(
+                        hintText: l10n.commandHint,
+                        prefixIcon: Icon(
+                          Icons.search,
+                          size: 18,
+                          color: colors.textMuted,
+                        ),
+                      ),
+                    ),
+                  ),
+                  for (var i = 0; i < results.length; i++)
+                    PaletteRow(
+                      command: results[i],
+                      selected: i == index,
+                      onTap: () => _run(results[i]),
+                      onHover: () => _cubit.select(i),
+                    ),
+                  if (results.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: BidiText(
+                        l10n.searchNoResults,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colors.textMuted),
+                      ),
+                    ),
+                ],
               ),
             ),
-            for (var i = 0; i < results.length; i++)
-              PaletteRow(
-                command: results[i],
-                selected: i == index,
-                onTap: () => _run(results[i]),
-                onHover: () => setState(() => _index = i),
-              ),
-            if (results.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: BidiText(
-                  l10n.searchNoResults,
-                  style: Theme.of(context)
-                      .textTheme
-                      .bodyMedium
-                      ?.copyWith(color: colors.textMuted),
-                ),
-              ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
