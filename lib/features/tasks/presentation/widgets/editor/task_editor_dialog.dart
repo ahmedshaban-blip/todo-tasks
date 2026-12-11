@@ -8,6 +8,7 @@ import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/editor_fields.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/editor/checklist_editor.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/editor_lists.dart';
 
 /// Opens the full editor for a new or existing task.
