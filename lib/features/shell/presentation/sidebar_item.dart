@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/core/widgets/count_badge.dart';
+import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
 
 class SidebarItem extends StatefulWidget {
   const SidebarItem({
@@ -26,10 +28,22 @@ class SidebarItem extends StatefulWidget {
 }
 
 class _SidebarItemState extends State<SidebarItem> {
-  bool _hovering = false;
+  late final SidebarItemCubit _hoveringCubit = SidebarItemCubit();
+
+  @override
+  void dispose() {
+    _hoveringCubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<SidebarItemCubit>.value(
+      value: _hoveringCubit,
+      child: BlocBuilder<SidebarItemCubit, bool>(
+      builder: (context, hovering) {
+        final _hovering = hovering;
+
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
     final selected = widget.selected;
@@ -40,8 +54,8 @@ class _SidebarItemState extends State<SidebarItem> {
         message: '${widget.label} - ${widget.shortcut}',
         waitDuration: const Duration(milliseconds: 600),
         child: MouseRegion(
-          onEnter: (_) => setState(() => _hovering = true),
-          onExit: (_) => setState(() => _hovering = false),
+          onEnter: (_) => _hoveringCubit.enter(),
+          onExit: (_) => _hoveringCubit.leave(),
           cursor: SystemMouseCursors.click,
           child: GestureDetector(
             onTap: widget.onTap,
@@ -84,6 +98,9 @@ class _SidebarItemState extends State<SidebarItem> {
             ),
           ),
         ),
+      ),
+    );
+        },
       ),
     );
   }

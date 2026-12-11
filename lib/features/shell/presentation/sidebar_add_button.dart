@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
 
 class SidebarAddButton extends StatefulWidget {
   const SidebarAddButton({super.key, required this.onPressed});
@@ -13,20 +15,31 @@ class SidebarAddButton extends StatefulWidget {
 }
 
 class _SidebarAddButtonState extends State<SidebarAddButton> {
-  bool _hovering = false;
-  bool _pressed = false;
+  late final SidebarAddButtonCubit _cubit = SidebarAddButtonCubit();
+
+  @override
+  void dispose() {
+    _cubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<SidebarAddButtonCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<SidebarAddButtonCubit, SidebarAddButtonState>(
+      builder: (context, state) {
+
+
     final colors = context.colors;
     final l10n = context.l10n;
     // The fill comes from the palette's own primary pair, so the label keeps
     // its contrast on hover and while pressed. No overlay is painted on top:
     // an overlay is what made the label unreadable before.
     final Color fill;
-    if (_pressed) {
+    if (state.pressed) {
       fill = Color.alphaBlend(colors.pressedOverlay, colors.primaryHover);
-    } else if (_hovering) {
+    } else if (state.hovering) {
       fill = colors.primaryHover;
     } else {
       fill = colors.primary;
@@ -36,14 +49,14 @@ class _SidebarAddButtonState extends State<SidebarAddButton> {
       message: '${l10n.newTask} - Ctrl+N',
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
-        onEnter: (_) => setState(() => _hovering = true),
-        onExit: (_) => setState(() => _hovering = false),
+        onEnter: (_) => _cubit.enter(),
+        onExit: (_) => _cubit.leave(),
         child: Material(
           color: fill,
           borderRadius: BorderRadius.circular(10),
           child: InkWell(
             onTap: widget.onPressed,
-            onHighlightChanged: (value) => setState(() => _pressed = value),
+            onHighlightChanged: _cubit.press,
             hoverColor: Colors.transparent,
             highlightColor: Colors.transparent,
             splashColor: Colors.transparent,
@@ -74,6 +87,9 @@ class _SidebarAddButtonState extends State<SidebarAddButton> {
             ),
           ),
         ),
+      ),
+    );
+        },
       ),
     );
   }

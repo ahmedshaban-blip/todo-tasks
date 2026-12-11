@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
@@ -7,6 +8,7 @@ import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/core/widgets/pills.dart';
 import 'package:todo_tasks/core/widgets/priority_flag.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
 
 /// The one-line add field. It reads the date, priority and tags as you type and
 /// shows what it understood, so the guess is visible before it is saved.
@@ -27,23 +29,24 @@ class QuickAddField extends StatefulWidget {
 }
 
 class _QuickAddFieldState extends State<QuickAddField> {
+  late final QuickAddPreviewCubit _cubit = QuickAddPreviewCubit();
   static const QuickAddParser _parser = QuickAddParser();
 
   final TextEditingController _controller = TextEditingController();
-  QuickAddResult? _preview;
 
   @override
   void dispose() {
+    _cubit.close();
     _controller.dispose();
     super.dispose();
   }
 
   void _onChanged(String value) {
     if (value.trim().isEmpty) {
-      if (_preview != null) setState(() => _preview = null);
+      _cubit.clear();
       return;
     }
-    setState(() => _preview = _parser.parse(value, now: widget.today));
+    _cubit.show(_parser.parse(value, now: widget.today));
   }
 
   void _submit() {
@@ -53,15 +56,20 @@ class _QuickAddFieldState extends State<QuickAddField> {
     if (result.title.trim().isEmpty) return;
     widget.onSubmit(result);
     _controller.clear();
-    setState(() => _preview = null);
+    _cubit.clear();
   }
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<QuickAddPreviewCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<QuickAddPreviewCubit, QuickAddResult?>(
+      builder: (context, preview) {
+
     final colors = context.colors;
     final l10n = context.l10n;
     final arabic = context.isArabicInterface;
-    final preview = _preview;
+    // preview comes from the cubit through the builder below.
     final pills = <Widget>[
       if (preview != null && preview.scheduledDate != null)
         Pill(
@@ -162,6 +170,9 @@ class _QuickAddFieldState extends State<QuickAddField> {
               child: Wrap(spacing: 6, runSpacing: 6, children: pills),
             ),
         ],
+      ),
+    );
+        },
       ),
     );
   }

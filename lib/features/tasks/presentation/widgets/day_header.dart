@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
 
 /// A day heading in Upcoming, Completed and Archived. It doubles as the drop
 /// target for dragging a task onto another day.
@@ -24,10 +26,22 @@ class DayHeader extends StatefulWidget {
 }
 
 class _DayHeaderState extends State<DayHeader> {
-  bool _hovering = false;
+  late final DayHeaderCubit _hoveringCubit = DayHeaderCubit();
+
+  @override
+  void dispose() {
+    _hoveringCubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<DayHeaderCubit>.value(
+      value: _hoveringCubit,
+      child: BlocBuilder<DayHeaderCubit, bool>(
+      builder: (context, hovering) {
+        final _hovering = hovering;
+
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
@@ -71,15 +85,18 @@ class _DayHeaderState extends State<DayHeader> {
 
     return DragTarget<String>(
       onWillAcceptWithDetails: (_) {
-        setState(() => _hovering = true);
+        _hoveringCubit.enter();
         return true;
       },
-      onLeave: (_) => setState(() => _hovering = false),
+      onLeave: (_) => _hoveringCubit.leave(),
       onAcceptWithDetails: (details) {
-        setState(() => _hovering = false);
+        _hoveringCubit.leave();
         handler(details.data);
       },
       builder: (context, candidate, rejected) => content,
+    );
+        },
+      ),
     );
   }
 }

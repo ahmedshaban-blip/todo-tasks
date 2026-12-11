@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
@@ -9,6 +10,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_drag_feedback.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_menu.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_meta.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
 
 class TaskRow extends StatefulWidget {
   const TaskRow({
@@ -37,10 +39,22 @@ class TaskRow extends StatefulWidget {
 }
 
 class _TaskRowState extends State<TaskRow> {
-  bool _hovering = false;
+  late final TaskRowCubit _hoveringCubit = TaskRowCubit();
+
+  @override
+  void dispose() {
+    _hoveringCubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<TaskRowCubit>.value(
+      value: _hoveringCubit,
+      child: BlocBuilder<TaskRowCubit, bool>(
+      builder: (context, hovering) {
+        final _hovering = hovering;
+
     final colors = context.colors;
     // A narrow window is a phone, so the row is driven by a finger: targets
     // grow and the actions stop depending on hover to be discoverable.
@@ -50,8 +64,8 @@ class _TaskRowState extends State<TaskRow> {
     final finished = task.isFinished;
 
     final row = MouseRegion(
-      onEnter: (_) => setState(() => _hovering = true),
-      onExit: (_) => setState(() => _hovering = false),
+      onEnter: (_) => _hoveringCubit.enter(),
+      onExit: (_) => _hoveringCubit.leave(),
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         // One click opens the task: a long title and its notes are then shown
@@ -145,6 +159,9 @@ class _TaskRowState extends State<TaskRow> {
       ),
       childWhenDragging: Opacity(opacity: 0.35, child: row),
       child: row,
+    );
+        },
+      ),
     );
   }
 }
