@@ -37,6 +37,7 @@ import 'package:todo_tasks/core/widgets/key_cap.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.dart';
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 import 'package:todo_tasks/features/shell/presentation/sidebar.dart';
+import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
 
 part 'app_shell_parts.dart';
 
@@ -62,9 +63,19 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  TaskView _view = TaskView.today;
-  String _query = '';
-  String? _selectedId;
+  late final ShellCubit _cubit = ShellCubit();
+
+  TaskView get _view => _cubit.state.view;
+
+  set _view(TaskView value) => _cubit.setView(value);
+
+  String get _query => _cubit.state.query;
+
+  set _query(String value) => _cubit.setQuery(value);
+
+  String? get _selectedId => _cubit.state.selectedId;
+
+  set _selectedId(String? value) => _cubit.select(value);
 
   final FocusNode _pageFocus = FocusNode(debugLabel: 'shell');
   final FocusNode _searchFocus = FocusNode(debugLabel: 'search');
@@ -92,18 +103,17 @@ class _AppShellState extends State<AppShell> {
 
   bool get _searching => _query.trim().isNotEmpty;
 
-  /// Lets the behaviour class rebuild the shell after it changes state.
-  void _mutate(VoidCallback action) => setState(action);
+  /// Lets the behaviour class change shell state through the cubit.
+  void _mutate(VoidCallback action) => action();
 
   void _clearSearch() {
-    setState(() {
-      _query = '';
-      _searchController.clear();
-    });
+    _cubit.clearSearch();
+    _searchController.clear();
   }
 
   @override
   void dispose() {
+    _cubit.close();
     _dialogs.dispose();
     _pageFocus.dispose();
     _searchFocus.dispose();
@@ -118,10 +128,15 @@ class _AppShellState extends State<AppShell> {
     final scope = AppScope.of(context);
     // The tasks come from the cubit, which emits one state per change; the
     // settings are still a notifier, so both are listened to here.
-    return BlocBuilder<TasksCubit, TasksState>(
-      builder: (context, _) => ListenableBuilder(
-        listenable: scope.settings,
-        builder: (context, _) => _buildShell(context),
+    return BlocProvider<ShellCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<TasksCubit, TasksState>(
+        builder: (context, _) => BlocBuilder<ShellCubit, ShellState>(
+          builder: (context, _) => ListenableBuilder(
+            listenable: scope.settings,
+            builder: (context, _) => _buildShell(context),
+          ),
+        ),
       ),
     );
   }
@@ -131,26 +146,23 @@ class _AppShellState extends State<AppShell> {
     final cloud = AppScope.of(context).cloud;
     _scheduleMessages(context);
 
-    Widget sidebarWith({ValueChanged<TaskView>? onSelectView}) => _ShellSidebar(
-          shell: this,
-          cloud: cloud,
-          onSelectView: onSelectView,
-        );
+    Widget sidebarWith({ValueChanged<TaskView>? onSelectView}) =>
+        _ShellSidebar(shell: this, cloud: cloud, onSelectView: onSelectView);
 
     Widget content({required bool compact}) => _ShellContent(
-          shell: this,
-          compact: compact,
-          onSearchChanged: (value) => setState(() => _query = value),
-          onClearSearch: _clearSearch,
-          onSelect: (task) {
-            setState(() => _selectedId = task.id);
-            _pageFocus.requestFocus();
-          },
-          onToggleDone: (task) {
-            setState(() => _selectedId = task.id);
-            _actions.toggleDone(task);
-          },
-        );
+      shell: this,
+      compact: compact,
+      onSearchChanged: (value) => _query = value,
+      onClearSearch: _clearSearch,
+      onSelect: (task) {
+        _selectedId = task.id;
+        _pageFocus.requestFocus();
+      },
+      onToggleDone: (task) {
+        _selectedId = task.id;
+        _actions.toggleDone(task);
+      },
+    );
 
     return Shortcuts(
       shortcuts: _actions.shortcuts(),

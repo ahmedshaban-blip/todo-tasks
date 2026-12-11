@@ -4,9 +4,11 @@ import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
 import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
+import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
 import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
+import 'package:todo_tasks/features/tasks/domain/task_view.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
@@ -93,6 +95,34 @@ void main() {
       expect(cubit.state, 0);
       cubit.up(0);
       expect(cubit.state, 0);
+    });
+  });
+
+  group('shell cubit', () {
+    test('holds the view, the search text and the selection', () {
+      final cubit = ShellCubit();
+      addTearDown(cubit.close);
+
+      expect(cubit.state.view, TaskView.today);
+      expect(cubit.state.query, '');
+      expect(cubit.state.selectedId, isNull);
+
+      cubit.setView(TaskView.upcoming);
+      expect(cubit.state.view, TaskView.upcoming);
+
+      cubit.setQuery('milk');
+      expect(cubit.state.query, 'milk');
+
+      cubit.select('task-1');
+      expect(cubit.state.selectedId, 'task-1');
+
+      cubit.clearSearch();
+      expect(cubit.state.query, '');
+      expect(cubit.state.selectedId, 'task-1');
+
+      cubit.select(null);
+      expect(cubit.state.selectedId, isNull);
+      expect(cubit.state.view, TaskView.upcoming);
     });
   });
 
