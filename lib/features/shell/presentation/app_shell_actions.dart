@@ -169,9 +169,9 @@ class _ShellActions {
   }
 
   void moveSelection(int delta) {
-    final visible = _shell._visibleTasks();
+    final visible = _visibleTasks(_shell);
     if (visible.isEmpty) return;
-    final current = _shell._effectiveSelection(visible);
+    final current = _effectiveSelection(_shell, visible);
     var index = visible.indexWhere((task) => task.id == current);
     if (index < 0) index = 0;
     final next = (index + delta).clamp(0, visible.length - 1);
@@ -183,8 +183,8 @@ class _ShellActions {
   }
 
   Task? _selectedTask() {
-    final visible = _shell._visibleTasks();
-    final id = _shell._effectiveSelection(visible);
+    final visible = _visibleTasks(_shell);
+    final id = _effectiveSelection(_shell, visible);
     if (id == null) return null;
     for (final task in visible) {
       if (task.id == id) return task;
