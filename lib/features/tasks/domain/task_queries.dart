@@ -1,9 +1,9 @@
-import 'package:todo_tasks/core/arabic_text.dart';
 import 'package:todo_tasks/core/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 /// The five places a task can be seen, matching the sidebar.
 
+import 'package:todo_tasks/features/tasks/domain/task_search.dart';
 import 'package:todo_tasks/features/tasks/domain/task_view.dart';
 
 export 'package:todo_tasks/features/tasks/domain/task_view.dart';
@@ -113,26 +113,8 @@ class TaskQueries {
     return late > 0 && task.isActive ? late : 0;
   }
 
-  /// Instant search across open, finished and archived tasks. Arabic is
-  /// normalised on both sides so ة/ه, ى/ي, أ/ا and diacritics do not matter.
-  static List<Task> search(List<Task> all, String query) {
-    final needle = ArabicText.normalize(query);
-    if (needle.isEmpty) return const <Task>[];
-    final results = all.where((task) {
-      if (ArabicText.matches(task.title, query)) return true;
-      if (ArabicText.matches(task.notes, query)) return true;
-      for (final tag in task.tags) {
-        if (ArabicText.matches(tag, query)) return true;
-      }
-      return false;
-    }).toList();
-    results.sort((a, b) {
-      final byTitle = a.title.length.compareTo(b.title.length);
-      if (byTitle != 0) return byTitle;
-      return a.title.compareTo(b.title);
-    });
-    return results;
-  }
+  static List<Task> search(List<Task> all, String query) =>
+      TaskSearch.run(all, query);
 
   /// Default ordering inside a day: high priority first, then the order tasks
   /// were added.
