@@ -9,10 +9,10 @@ import 'package:todo_tasks/core/date_x.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_cloud_section.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_section.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_sections.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
-import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
 
 /// Everything that is not a task: language, theme, auto-archive, cloud sync,
@@ -142,21 +142,6 @@ class _SettingsDialogState extends State<_SettingsDialog> {
     final settings = widget.settings;
     final latest = _backups.isEmpty ? null : _backups.first;
 
-    Widget choice(String label, bool selected, VoidCallback onTap) {
-      return ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) => onTap(),
-        showCheckmark: false,
-        labelStyle: textTheme.labelMedium?.copyWith(
-          color: selected ? colors.onPrimary : colors.textSecondary,
-        ),
-        selectedColor: colors.primary,
-        backgroundColor: colors.background,
-        side: BorderSide(color: selected ? colors.primary : colors.border),
-      );
-    }
-
     return DialogFrame(
       title: l10n.settings,
       icon: Icons.settings_outlined,
@@ -187,152 +172,28 @@ class _SettingsDialogState extends State<_SettingsDialog> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          _Section(
-            label: l10n.language,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                choice(l10n.themeSystem, settings.locale == null,
-                    () => unawaited(settings.setLocale(null))),
-                choice('English', settings.locale?.languageCode == 'en',
-                    () => unawaited(settings.setLocale(AppSettings.english))),
-                choice('العربية', settings.locale?.languageCode == 'ar',
-                    () => unawaited(settings.setLocale(AppSettings.arabic))),
-              ],
-            ),
-          ),
-          _Section(
-            label: l10n.theme,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                choice(l10n.themeLight, settings.themeMode == ThemeMode.light,
-                    () => unawaited(settings.setThemeMode(ThemeMode.light))),
-                choice(l10n.themeDark, settings.themeMode == ThemeMode.dark,
-                    () => unawaited(settings.setThemeMode(ThemeMode.dark))),
-                choice(l10n.themeSystem, settings.themeMode == ThemeMode.system,
-                    () => unawaited(settings.setThemeMode(ThemeMode.system))),
-              ],
-            ),
-          ),
-          _Section(
-            label: l10n.autoArchive,
-            child: Row(
-              children: <Widget>[
-                Switch(
-                  value: settings.autoArchiveEnabled,
-                  onChanged: (value) => unawaited(
-                    settings.setAutoArchive(enabled: value),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: BidiText(
-                    l10n.autoArchiveHint(settings.autoArchiveDays),
-                    softWrap: true,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.textSecondary),
-                  ),
-                ),
-                IconButton(
-                  onPressed: settings.autoArchiveDays > 1
-                      ? () => unawaited(settings.setAutoArchive(
-                            enabled: settings.autoArchiveEnabled,
-                            days: settings.autoArchiveDays - 1,
-                          ))
-                      : null,
-                  icon: const Icon(Icons.remove_circle_outline, size: 18),
-                  color: colors.textSecondary,
-                ),
-                IconButton(
-                  onPressed: () => unawaited(settings.setAutoArchive(
-                        enabled: settings.autoArchiveEnabled,
-                        days: settings.autoArchiveDays + 1,
-                      )),
-                  icon: const Icon(Icons.add_circle_outline, size: 18),
-                  color: colors.textSecondary,
-                ),
-              ],
-            ),
-          ),
+          SettingsAppearanceSection(settings: settings),
+          SettingsArchiveSection(settings: settings),
           if (widget.cloud != null)
-            _Section(
-              label: l10n.cloudSection,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: TextField(
-                          controller: _workerUrl,
-                          textDirection: TextDirection.ltr,
-                          textAlign: TextAlign.left,
-                          onChanged: (_) {
-                            if (_urlError != null || _urlSaved) {
-                              setState(() {
-                                _urlError = null;
-                                _urlSaved = false;
-                              });
-                            }
-                          },
-                          onSubmitted: (_) => unawaited(_saveWorkerUrl()),
-                          style: textTheme.bodySmall,
-                          decoration: InputDecoration(
-                            hintText: l10n.workerUrlHint,
-                            isDense: true,
-                            errorText: _urlError,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: colors.primary,
-                          foregroundColor: colors.onPrimary,
-                        ),
-                        onPressed: () => unawaited(_saveWorkerUrl()),
-                        child: Text(l10n.saveWorkerUrl),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  BidiText(
-                    l10n.workerUrlHelp,
-                    softWrap: true,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.textMuted),
-                  ),
-                  if (_urlSaved) ...<Widget>[
-                    const SizedBox(height: 6),
-                    Row(
-                      children: <Widget>[
-                        Icon(Icons.check_circle_outline,
-                            size: 14, color: colors.success),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: BidiText(
-                            l10n.workerUrlSaved,
-                            style: textTheme.labelSmall
-                                ?.copyWith(color: colors.success),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  _AccountPanel(
-                    cloud: widget.cloud!,
-                    onSignIn: widget.onSignIn,
-                    onSignOut: widget.onSignOut,
-                    onSyncNow: widget.onSyncNow,
-                  ),
-                ],
-              ),
+            SettingsCloudSection(
+              cloud: widget.cloud!,
+              workerUrl: _workerUrl,
+              urlError: _urlError,
+              urlSaved: _urlSaved,
+              onUrlChanged: () {
+                if (_urlError != null || _urlSaved) {
+                  setState(() {
+                    _urlError = null;
+                    _urlSaved = false;
+                  });
+                }
+              },
+              onSaveWorkerUrl: () => unawaited(_saveWorkerUrl()),
+              onSignIn: widget.onSignIn,
+              onSignOut: widget.onSignOut,
+              onSyncNow: widget.onSyncNow,
             ),
-          _Section(
+          SettingsSection(
             label: l10n.backups,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -489,7 +350,7 @@ class _SettingsDialogState extends State<_SettingsDialog> {
               ],
             ),
           ),
-          _Section(
+          SettingsSection(
             label: l10n.dataFolder(widget.dataDir),
             child: SelectableText(
               widget.dataDir,
@@ -510,136 +371,3 @@ class _SettingsDialogState extends State<_SettingsDialog> {
 
 /// The account, in Settings: who it is, how the last sync went, and the three
 /// things that can be done about it.
-class _AccountPanel extends StatelessWidget {
-  const _AccountPanel({
-    required this.cloud,
-    this.onSignIn,
-    this.onSignOut,
-    this.onSyncNow,
-  });
-
-  final CloudServices cloud;
-  final VoidCallback? onSignIn;
-  final VoidCallback? onSignOut;
-  final VoidCallback? onSyncNow;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    final textTheme = Theme.of(context).textTheme;
-
-    return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[cloud.session, cloud.sync]),
-      builder: (context, _) {
-        final user = cloud.session.user;
-        if (user == null) {
-          return Row(
-            children: <Widget>[
-              Icon(Icons.cloud_off_outlined, size: 15, color: colors.textMuted),
-              const SizedBox(width: 8),
-              Expanded(
-                child: BidiText(
-                  l10n.syncSignedOut,
-                  style: textTheme.bodySmall
-                      ?.copyWith(color: colors.textSecondary),
-                ),
-              ),
-              OutlinedButton.icon(
-                onPressed: onSignIn,
-                icon: const Icon(Icons.login_rounded, size: 16),
-                label: Text(l10n.signIn),
-              ),
-            ],
-          );
-        }
-
-        final status = cloud.sync.status;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Row(
-              children: <Widget>[
-                Icon(Icons.account_circle_outlined,
-                    size: 15, color: colors.textMuted),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: BidiText(
-                    user.email,
-                    maxLines: 1,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.textSecondary),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                SyncStatusChip(status: status, onTap: onSyncNow),
-              ],
-            ),
-            const SizedBox(height: 6),
-            BidiText(
-              syncStatusDetail(l10n, status, arabic: context.isArabicInterface),
-              softWrap: true,
-              style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
-            ),
-            if (cloud.session.storageError != null) ...<Widget>[
-              const SizedBox(height: 6),
-              BidiText(
-                l10n.syncStorageUnavailable,
-                softWrap: true,
-                style: textTheme.labelSmall?.copyWith(color: colors.warning),
-              ),
-            ],
-            const SizedBox(height: 10),
-            // Wrapped, not a fixed row: two labels with icons do not fit side
-            // by side on a narrow phone in either direction.
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: <Widget>[
-                OutlinedButton.icon(
-                  onPressed: status.isBusy ? null : onSyncNow,
-                  icon: const Icon(Icons.sync, size: 16),
-                  label: Text(l10n.syncNow),
-                ),
-                OutlinedButton.icon(
-                  onPressed: onSignOut,
-                  icon: const Icon(Icons.logout_rounded, size: 16),
-                  label: Text(l10n.signOut),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.label, required this.child});
-
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          BidiText(
-            label,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
-                ?.copyWith(color: colors.textMuted, letterSpacing: 0.4),
-          ),
-          const SizedBox(height: 8),
-          child,
-        ],
-      ),
-    );
-  }
-}
