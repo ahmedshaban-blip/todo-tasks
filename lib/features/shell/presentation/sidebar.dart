@@ -5,9 +5,9 @@ import 'package:todo_tasks/core/app_info.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/features/shell/presentation/sidebar_header.dart';
 import 'package:todo_tasks/features/shell/presentation/sidebar_parts.dart';
+import 'package:todo_tasks/features/shell/presentation/sidebar_views.dart';
 
 /// The desktop sidebar: the five views with live counts, the add button, and the
 /// language and theme switches. It mirrors to the right edge in Arabic because
@@ -49,13 +49,6 @@ class Sidebar extends StatelessWidget {
   final VoidCallback? onSignOut;
   final VoidCallback? onSyncNow;
 
-  static const Map<TaskView, IconData> _icons = <TaskView, IconData>{
-    TaskView.today: Icons.wb_sunny_outlined,
-    TaskView.upcoming: Icons.calendar_month_outlined,
-    TaskView.completed: Icons.check_circle_outline,
-    TaskView.overdue: Icons.error_outline_rounded,
-    TaskView.archived: Icons.inventory_2_outlined,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -69,41 +62,7 @@ class Sidebar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(18, 20, 18, 16),
-            child: Row(
-              children: <Widget>[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    'assets/icon/app_icon.png',
-                    width: 30,
-                    height: 30,
-                    filterQuality: FilterQuality.medium,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        AppInfo.name,
-                        style: textTheme.titleMedium
-                            ?.copyWith(color: colors.textPrimary),
-                      ),
-                      BidiText(
-                        l10n.appTagline,
-                        maxLines: 1,
-                        style: textTheme.labelSmall
-                            ?.copyWith(color: colors.textMuted),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const SidebarHeader(),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 6),
             child: SidebarAddButton(onPressed: onAddTask),
@@ -123,21 +82,10 @@ class Sidebar extends StatelessWidget {
           // more than that, so without this the column overflows by a few
           // dozen pixels and the drawer cuts the last view in half.
           Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  for (final entry in _icons.entries)
-                    SidebarItem(
-                      icon: entry.value,
-                      label: DateLabels.view(entry.key, l10n),
-                      count: counts.of(entry.key),
-                      selected: entry.key == view,
-                      shortcut: 'Ctrl+${entry.key.index + 1}',
-                      onTap: () => onSelectView(entry.key),
-                    ),
-                ],
-              ),
+            child: SidebarViewList(
+              view: view,
+              counts: counts,
+              onSelectView: onSelectView,
             ),
           ),
           if (cloud != null && onSignIn != null && onSignOut != null && onSyncNow != null)
