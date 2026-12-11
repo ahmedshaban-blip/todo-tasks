@@ -16,6 +16,10 @@ class _ShellActions {
 
   /// True while a text field has the keyboard, so plain letters and arrows keep
   /// working as typing instead of firing shortcuts.
+  Map<ShortcutActivator, Intent> shortcuts() => _shortcutsFor(this);
+
+  Map<Type, Action<Intent>> actions() => _actionsFor(this);
+
   bool get _typing {
     final focus = FocusManager.instance.primaryFocus;
     final target = focus?.context;
@@ -26,137 +30,9 @@ class _ShellActions {
 
   bool _notTyping() => !_typing;
 
-  Map<ShortcutActivator, Intent> shortcuts() {
-    PhysicalShortcut plain(PhysicalKeyboardKey key) =>
-        PhysicalShortcut(key, when: _notTyping);
 
-    return <ShortcutActivator, Intent>{
-      // Commands that carry a modifier work everywhere, even while typing.
-      const PhysicalShortcut(PhysicalKeyboardKey.keyN, control: true):
-          const NewTaskIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.keyK, control: true):
-          const OpenPaletteIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.keyP, control: true):
-          const OpenPaletteIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.keyF, control: true):
-          const FocusSearchIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.keyZ, control: true):
-          const UndoIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.comma, control: true):
-          const OpenSettingsIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.slash, control: true):
-          const ShowShortcutsIntent(),
-      const PhysicalShortcut(PhysicalKeyboardKey.digit1, control: true):
-          const SwitchViewIntent(TaskView.today),
-      const PhysicalShortcut(PhysicalKeyboardKey.digit2, control: true):
-          const SwitchViewIntent(TaskView.upcoming),
-      const PhysicalShortcut(PhysicalKeyboardKey.digit3, control: true):
-          const SwitchViewIntent(TaskView.completed),
-      const PhysicalShortcut(PhysicalKeyboardKey.digit4, control: true):
-          const SwitchViewIntent(TaskView.overdue),
-      const PhysicalShortcut(PhysicalKeyboardKey.digit5, control: true):
-          const SwitchViewIntent(TaskView.archived),
 
-      // Single keys, only when nothing is being typed.
-      plain(PhysicalKeyboardKey.keyN): const NewTaskIntent(),
-      plain(PhysicalKeyboardKey.enter): const EditSelectedIntent(),
-      plain(PhysicalKeyboardKey.space): const ToggleDoneIntent(),
-      plain(PhysicalKeyboardKey.keyX): const ToggleDoneIntent(),
-      plain(PhysicalKeyboardKey.delete): const DeleteSelectedIntent(),
-      plain(PhysicalKeyboardKey.backspace): const DeleteSelectedIntent(),
-      plain(PhysicalKeyboardKey.arrowDown): const MoveSelectionIntent(1),
-      plain(PhysicalKeyboardKey.arrowUp): const MoveSelectionIntent(-1),
-      plain(PhysicalKeyboardKey.keyJ): const MoveSelectionIntent(1),
-      plain(PhysicalKeyboardKey.keyK): const MoveSelectionIntent(-1),
-      plain(PhysicalKeyboardKey.escape): const CloseIntent(),
-      plain(PhysicalKeyboardKey.digit1): const SwitchViewIntent(TaskView.today),
-      plain(PhysicalKeyboardKey.digit2):
-          const SwitchViewIntent(TaskView.upcoming),
-      plain(PhysicalKeyboardKey.digit3):
-          const SwitchViewIntent(TaskView.completed),
-      plain(PhysicalKeyboardKey.digit4):
-          const SwitchViewIntent(TaskView.overdue),
-      plain(PhysicalKeyboardKey.digit5):
-          const SwitchViewIntent(TaskView.archived),
-    };
-  }
 
-  Map<Type, Action<Intent>> actions() {
-    return <Type, Action<Intent>>{
-      NewTaskIntent: CallbackAction<NewTaskIntent>(
-        onInvoke: (_) {
-          unawaited(createTask());
-          return null;
-        },
-      ),
-      OpenPaletteIntent: CallbackAction<OpenPaletteIntent>(
-        onInvoke: (_) {
-          unawaited(openPalette());
-          return null;
-        },
-      ),
-      FocusSearchIntent: CallbackAction<FocusSearchIntent>(
-        onInvoke: (_) {
-          _shell._searchFocus.requestFocus();
-          return null;
-        },
-      ),
-      UndoIntent: CallbackAction<UndoIntent>(
-        onInvoke: (_) {
-          unawaited(undo());
-          return null;
-        },
-      ),
-      SwitchViewIntent: CallbackAction<SwitchViewIntent>(
-        onInvoke: (intent) {
-          selectView(intent.view);
-          return null;
-        },
-      ),
-      ToggleDoneIntent: CallbackAction<ToggleDoneIntent>(
-        onInvoke: (_) {
-          unawaited(toggleSelectedDone());
-          return null;
-        },
-      ),
-      EditSelectedIntent: CallbackAction<EditSelectedIntent>(
-        onInvoke: (_) {
-          unawaited(editSelected());
-          return null;
-        },
-      ),
-      DeleteSelectedIntent: CallbackAction<DeleteSelectedIntent>(
-        onInvoke: (_) {
-          unawaited(deleteSelected());
-          return null;
-        },
-      ),
-      MoveSelectionIntent: CallbackAction<MoveSelectionIntent>(
-        onInvoke: (intent) {
-          moveSelection(intent.delta);
-          return null;
-        },
-      ),
-      CloseIntent: CallbackAction<CloseIntent>(
-        onInvoke: (_) {
-          close();
-          return null;
-        },
-      ),
-      OpenSettingsIntent: CallbackAction<OpenSettingsIntent>(
-        onInvoke: (_) {
-          unawaited(_dialogs.openSettings());
-          return null;
-        },
-      ),
-      ShowShortcutsIntent: CallbackAction<ShowShortcutsIntent>(
-        onInvoke: (_) {
-          unawaited(_dialogs.showShortcuts());
-          return null;
-        },
-      ),
-    };
-  }
 
   void selectView(TaskView view) {
     _shell._mutate(() {
