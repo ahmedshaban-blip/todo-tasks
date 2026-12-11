@@ -89,22 +89,22 @@ void main() {
     });
   }
 
-  // The two places where the palette as given does not reach AA. These are
-  // recorded rather than quietly changed: they are the user's colour choices,
-  // and the fix is a token value, not a layout change.
+  // Where the Quvlox palette still falls short of AA, and where it now clears
+  // it. The muted grey is the brand's own support grey, so the light canvas
+  // keeps the gap; on the dark canvas the same grey now passes.
   group('palette gaps recorded for a decision', () {
-    test('muted text is below AA in both themes', () {
+    test('muted text is below AA on the light canvas and clears it on the dark', () {
       expect(
         contrastRatio(AppColorTokens.light.textMuted, AppColorTokens.light.surface),
         lessThan(4.5),
       );
       expect(
         contrastRatio(AppColorTokens.dark.textMuted, AppColorTokens.dark.surface),
-        lessThan(4.5),
+        greaterThanOrEqualTo(4.5),
       );
     });
 
-    test('light warning on its subtle background is below AA', () {
+    test('the light warning still sits under AA on its subtle background', () {
       expect(
         contrastRatio(
           AppColorTokens.light.warning,
@@ -121,21 +121,20 @@ void main() {
       );
     });
 
-    test('the light focus ring is just under 3:1 on the canvas', () {
-      expect(
-        contrastRatio(
-          AppColorTokens.light.focusRing,
-          AppColorTokens.light.background,
-        ),
-        lessThan(3.0),
-      );
-      expect(
-        contrastRatio(
-          AppColorTokens.light.focusRing,
-          AppColorTokens.light.surface,
-        ),
-        greaterThanOrEqualTo(3.0),
-      );
+    test('the focus ring clears 3:1 on the canvas and on a card, both themes', () {
+      for (final colors in <AppColorTokens>[
+        AppColorTokens.light,
+        AppColorTokens.dark,
+      ]) {
+        expect(
+          contrastRatio(colors.focusRing, colors.background),
+          greaterThanOrEqualTo(3.0),
+        );
+        expect(
+          contrastRatio(colors.focusRing, colors.surface),
+          greaterThanOrEqualTo(3.0),
+        );
+      }
     });
   });
 }
