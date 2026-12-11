@@ -6,6 +6,7 @@ import 'package:todo_tasks/core/clock.dart';
 import 'package:todo_tasks/core/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_codec.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 
@@ -17,7 +18,7 @@ class _UndoEntry {
 
 /// The single source of truth for tasks. Every change goes through one commit
 /// path, which keeps an undo snapshot, notifies the UI, and writes to disk.
-class TaskRepository extends ChangeNotifier {
+class TaskRepository extends ChangeNotifier implements TasksRepository {
   TaskRepository({
     required TaskStore store,
     required Clock clock,
@@ -27,6 +28,9 @@ class TaskRepository extends ChangeNotifier {
         _clock = clock,
         _random = random ?? Random(),
         _maxUndo = maxUndo;
+
+  @override
+  Listenable get changes => this;
 
   final TaskStore _store;
   final Clock _clock;
@@ -39,21 +43,28 @@ class TaskRepository extends ChangeNotifier {
 
   /// Set when the last save failed, so the shell can tell the user instead of
   /// pretending the change was written.
+  @override
   String? lastError;
 
   /// Set when the task file had to be recovered from a backup at startup.
+  @override
   String? startupNotice;
 
+  @override
   List<Task> get tasks => List<Task>.unmodifiable(_tasks);
 
   TaskStore get store => _store;
 
+  @override
   DateTime get today => DateX.dateOnly(_clock.now());
 
+  @override
   bool get canUndo => _undo.isNotEmpty;
 
+  @override
   ViewCounts get counts => TaskQueries.counts(_tasks, today);
 
+  @override
   Task? byId(String id) {
     for (final task in _tasks) {
       if (task.id == id) return task;
@@ -79,6 +90,7 @@ class TaskRepository extends ChangeNotifier {
     await _store.ensureDailyBackup(_tasks);
   }
 
+  @override
   Future<Task> add({
     required String title,
     String notes = '',
@@ -109,6 +121,7 @@ class TaskRepository extends ChangeNotifier {
     return task;
   }
 
+  @override
   Future<void> update(Task task) async {
     final index = _tasks.indexWhere((entry) => entry.id == task.id);
     if (index == -1) return;
@@ -130,6 +143,7 @@ class TaskRepository extends ChangeNotifier {
     await _commit(next);
   }
 
+  @override
   Future<void> setStatus(String id, TaskStatus status) async {
     final task = byId(id);
     if (task == null) return;
@@ -142,6 +156,7 @@ class TaskRepository extends ChangeNotifier {
     ));
   }
 
+  @override
   Future<void> toggleDone(String id) async {
     final task = byId(id);
     if (task == null) return;
@@ -151,6 +166,7 @@ class TaskRepository extends ChangeNotifier {
     );
   }
 
+  @override
   Future<void> setChecklistItem(String taskId, String itemId, bool done) async {
     final task = byId(taskId);
     if (task == null) return;
@@ -161,6 +177,7 @@ class TaskRepository extends ChangeNotifier {
     await _replace(task.copyWith(checklist: items, updatedAt: _clock.now()));
   }
 
+  @override
   Future<void> addChecklistItem(String taskId, String text) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
@@ -175,6 +192,7 @@ class TaskRepository extends ChangeNotifier {
     ));
   }
 
+  @override
   Future<void> removeChecklistItem(String taskId, String itemId) async {
     final task = byId(taskId);
     if (task == null) return;
@@ -187,6 +205,7 @@ class TaskRepository extends ChangeNotifier {
     ));
   }
 
+  @override
   Future<void> archive(String id) async {
     final task = byId(id);
     if (task == null) return;
@@ -196,6 +215,7 @@ class TaskRepository extends ChangeNotifier {
     ));
   }
 
+  @override
   Future<void> unarchive(String id) async {
     final task = byId(id);
     if (task == null) return;
@@ -205,6 +225,7 @@ class TaskRepository extends ChangeNotifier {
     ));
   }
 
+  @override
   Future<void> delete(String id) async {
     if (byId(id) == null) return;
     await _commit(<Task>[
@@ -215,6 +236,7 @@ class TaskRepository extends ChangeNotifier {
 
   /// Moves a task to a day. Both dates move, so a task dragged out of Overdue
   /// stops being overdue.
+  @override
   Future<void> moveToDay(String id, DateTime day) async {
     final task = byId(id);
     if (task == null) return;
@@ -229,6 +251,7 @@ class TaskRepository extends ChangeNotifier {
 
   /// Clears the whole Overdue view in one action: every late task is scheduled
   /// for today and its due date moves to today.
+  @override
   Future<int> moveAllOverdueToToday() async {
     final now = today;
     final late = TaskQueries.forView(TaskView.overdue, _tasks, now);
@@ -251,6 +274,7 @@ class TaskRepository extends ChangeNotifier {
 
   /// Archives finished tasks. With [olderThanDays] above zero, only tasks that
   /// were finished at least that many days ago.
+  @override
   Future<int> archiveCompleted({int olderThanDays = 0}) async {
     final cutoff = DateX.addDays(today, -olderThanDays);
     final stamp = _clock.now();
@@ -274,6 +298,7 @@ class TaskRepository extends ChangeNotifier {
   }
 
   /// Called at startup: applies the auto-archive rule from settings.
+  @override
   Future<int> runAutoArchive({
     required bool enabled,
     required int days,
@@ -284,6 +309,7 @@ class TaskRepository extends ChangeNotifier {
     return archived;
   }
 
+  @override
   Future<void> undo() async {
     if (_undo.isEmpty) return;
     final entry = _undo.removeLast();
@@ -293,10 +319,12 @@ class TaskRepository extends ChangeNotifier {
     await _persist();
   }
 
+  @override
   String exportJson() => TaskCodec.encode(_tasks, savedAt: _clock.now());
 
   /// Imports tasks. With [replace] the imported list becomes the whole list;
   /// otherwise tasks whose id is already present are skipped.
+  @override
   Future<int> importTasks(List<Task> incoming, {required bool replace}) async {
     if (replace) {
       final next = incoming.toList();
@@ -314,15 +342,18 @@ class TaskRepository extends ChangeNotifier {
     return additions.length;
   }
 
+  @override
   Future<int> importJson(String source, {required bool replace}) async {
     final tasks = TaskCodec.decode(source);
     return importTasks(tasks, replace: replace);
   }
 
+  @override
   Future<void> backupNow() async {
     await _store.backupNow(_tasks);
   }
 
+  @override
   Future<void> restoreBackup(String path) async {
     final tasks = await _store.readBackup(path);
     await _commit(tasks);
@@ -353,6 +384,7 @@ class TaskRepository extends ChangeNotifier {
   /// on disk before the next thing happens.
   /// Empties the local copy and deletes it from disk. Signing out uses this,
   /// because the confirmation says this computer's tasks and backups are gone.
+  @override
   Future<void> clearLocalCopy() async {
     _tasks = <Task>[];
     clearHistory();
@@ -360,6 +392,7 @@ class TaskRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Future<void> replaceFromSync(List<Task> tasks) async {
     if (_sameTasks(_tasks, tasks)) return;
     _tasks = tasks;
@@ -369,6 +402,7 @@ class TaskRepository extends ChangeNotifier {
   }
 
   /// Forgets the undo history, for when the rows under it are gone.
+  @override
   void clearHistory() => _undo.clear();
 
   static bool _sameTasks(List<Task> a, List<Task> b) {
