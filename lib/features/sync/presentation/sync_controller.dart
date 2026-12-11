@@ -170,7 +170,7 @@ class SyncController extends ChangeNotifier {
   /// tests and anything that needs the end state can.
   Future<void> get signInWork => _signInWork ?? Future<void>.value();
 
-  Future<void> _adoptAndSync() => _act_adoptAndSync(this);
+  Future<void> _adoptAndSync() => _actAdoptAndSync(this);
 
   /// Signs in, then binds the local copy to the account and syncs once.
   Future<void> signIn({required String email, required String password}) => _actSignIn(this, email, password);
@@ -201,21 +201,21 @@ class SyncController extends ChangeNotifier {
     return future;
   }
 
-  Future<void> _run() => _act_run(this);
+  Future<void> _run() => _actRun(this);
 
-  SyncStatus _statusFromException(CloudException error, {int conflicts = 0}) => _act_statusFromException(this, error, conflicts);
+  SyncStatus _statusFromException(CloudException error, {int conflicts = 0}) => _actStatusFromException(this, error, conflicts);
 
-  Future<void> _applyPlan(SyncPlan plan) => _act_applyPlan(this, plan);
+  Future<void> _applyPlan(SyncPlan plan) => _actApplyPlan(this, plan);
 
-  Future<void> _replaceLocal(List<Task> tasks) => _act_replaceLocal(this, tasks);
+  Future<void> _replaceLocal(List<Task> tasks) => _actReplaceLocal(this, tasks);
 
-  Future<void> _adoptAccount() => _act_adoptAccount(this);
+  Future<void> _adoptAccount() => _actAdoptAccount(this);
 
-  void _onSessionChanged() => _act_onSessionChanged(this);
+  void _onSessionChanged() => _actOnSessionChanged(this);
 
-  void _onRepositoryChanged() => _act_onRepositoryChanged(this);
+  void _onRepositoryChanged() => _actOnRepositoryChanged(this);
 
   void _notify() => notifyListeners();
 
-  void _emit(SyncStatus status) => _act_emit(this, status);
+  void _emit(SyncStatus status) => _actEmit(this, status);
 }

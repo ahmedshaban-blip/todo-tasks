@@ -53,7 +53,7 @@ class _TaskRowState extends State<TaskRow> {
       value: _hoveringCubit,
       child: BlocBuilder<TaskRowCubit, bool>(
       builder: (context, hovering) {
-        final _hovering = hovering;
+        final hovered = hovering;
 
     final colors = context.colors;
     // A narrow window is a phone, so the row is driven by a finger: targets
@@ -82,14 +82,14 @@ class _TaskRowState extends State<TaskRow> {
           decoration: BoxDecoration(
             color: widget.selected
                 ? colors.selected
-                : _hovering
+                : hovered
                     ? colors.hover
                     : colors.surface,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               color: widget.selected
                   ? colors.focusRing.withValues(alpha: 0.65)
-                  : _hovering
+                  : hovered
                       ? colors.border
                       : Colors.transparent,
               width: widget.selected ? 1.4 : 1,

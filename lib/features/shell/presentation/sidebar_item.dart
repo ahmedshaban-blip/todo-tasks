@@ -42,7 +42,7 @@ class _SidebarItemState extends State<SidebarItem> {
       value: _hoveringCubit,
       child: BlocBuilder<SidebarItemCubit, bool>(
       builder: (context, hovering) {
-        final _hovering = hovering;
+        final hovered = hovering;
 
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
@@ -67,7 +67,7 @@ class _SidebarItemState extends State<SidebarItem> {
               decoration: BoxDecoration(
                 color: selected
                     ? colors.selected
-                    : _hovering
+                    : hovered
                         ? colors.hover
                         : Colors.transparent,
                 borderRadius: BorderRadius.circular(9),

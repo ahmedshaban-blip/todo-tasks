@@ -52,7 +52,7 @@ Future<void> _actImportTasks(_ShellDialogs a) async {
     a.toast(a._l10n.importDone(count), onUndo: () => unawaited(a._repo.undo()));
   }
 
-Future<_ImportMode?> _act_askImportMode(_ShellDialogs a, int count) {
+Future<_ImportMode?> _actAskImportMode(_ShellDialogs a, int count) {
     final colors = a._context.colors;
     final textTheme = Theme.of(a._context).textTheme;
     return showDialog<_ImportMode>(

@@ -32,12 +32,12 @@ Future<void> _actSignOut(SyncController a) async {
     a._emit(const SyncStatus());
   }
 
-Future<void> _act_adoptAndSync(SyncController a) async {
+Future<void> _actAdoptAndSync(SyncController a) async {
     await a._adoptAccount();
     await a.syncNow();
   }
 
-Future<void> _act_adoptAccount(SyncController a) async {
+Future<void> _actAdoptAccount(SyncController a) async {
     final user = a._session.user;
     if (user == null) return;
     final current = await a._stateStore.load();
@@ -54,7 +54,7 @@ Future<void> _act_adoptAccount(SyncController a) async {
     ));
   }
 
-void _act_onSessionChanged(SyncController a) {
+void _actOnSessionChanged(SyncController a) {
     if (a._session.isSignedIn) {
       if (a._status.phase == SyncPhase.signedOut) {
         a._emit(a._status.copyWith(phase: SyncPhase.idle, failure: null));

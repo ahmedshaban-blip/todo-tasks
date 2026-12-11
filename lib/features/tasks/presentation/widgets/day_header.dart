@@ -40,7 +40,7 @@ class _DayHeaderState extends State<DayHeader> {
       value: _hoveringCubit,
       child: BlocBuilder<DayHeaderCubit, bool>(
       builder: (context, hovering) {
-        final _hovering = hovering;
+        final hovered = hovering;
 
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
@@ -50,10 +50,10 @@ class _DayHeaderState extends State<DayHeader> {
       margin: const EdgeInsetsDirectional.only(top: 14, bottom: 8),
       padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
       decoration: BoxDecoration(
-        color: _hovering ? colors.infoSubtle : Colors.transparent,
+        color: hovered ? colors.infoSubtle : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: _hovering ? colors.info : Colors.transparent,
+          color: hovered ? colors.info : Colors.transparent,
         ),
       ),
       child: Row(
@@ -62,7 +62,7 @@ class _DayHeaderState extends State<DayHeader> {
             child: BidiText(
               widget.label,
               style: textTheme.labelLarge?.copyWith(
-                color: _hovering ? colors.info : colors.textSecondary,
+                color: hovered ? colors.info : colors.textSecondary,
                 letterSpacing: 0.3,
               ),
             ),
@@ -72,7 +72,7 @@ class _DayHeaderState extends State<DayHeader> {
             '${widget.count}',
             style: textTheme.labelMedium?.copyWith(color: colors.textMuted),
           ),
-          if (widget.showDropHint && _hovering) ...<Widget>[
+          if (widget.showDropHint && hovered) ...<Widget>[
             const SizedBox(width: 8),
             Icon(Icons.move_to_inbox_outlined, size: 15, color: colors.info),
           ],

@@ -176,7 +176,7 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
     @override
   Future<void> restoreBackup(String path) => _actRestoreBackup(this, path);
 
-  Future<void> _replace(Task task) => _act_replace(this, task);
+  Future<void> _replace(Task task) => _actReplace(this, task);
 
   Future<void> _commit(List<Task> next) async {
     _undo.add(_UndoEntry(_tasks));
@@ -214,11 +214,11 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
 
   void _notify() => notifyListeners();
 
-  Future<void> _persist() => _act_persist(this);
+  Future<void> _persist() => _actPersist(this);
 
-  void _reindexSortOrder() => _act_reindexSortOrder(this);
+  void _reindexSortOrder() => _actReindexSortOrder(this);
 
-  List<String> _cleanTags(List<String> tags) => _act_cleanTags(this, tags);
+  List<String> _cleanTags(List<String> tags) => _actCleanTags(this, tags);
 
-  String _newId() => _act_newId(this);
+  String _newId() => _actNewId(this);
 }

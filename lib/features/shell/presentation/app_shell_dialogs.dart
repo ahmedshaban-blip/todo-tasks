@@ -164,7 +164,7 @@ class _ShellDialogs {
 
   Future<void> importTasks() => _actImportTasks(this);
 
-  Future<_ImportMode?> _askImportMode(int count) => _act_askImportMode(this, count);
+  Future<_ImportMode?> _askImportMode(int count) => _actAskImportMode(this, count);
 
   List<PaletteCommand> paletteCommands() => _actPaletteCommands(this);
 

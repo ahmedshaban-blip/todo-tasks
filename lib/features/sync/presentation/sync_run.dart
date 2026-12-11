@@ -2,7 +2,7 @@ part of 'sync_controller.dart';
 
 /// One sync round: push what is local, pull what is remote, settle the result.
 
-Future<void> _act_run(SyncController a) async {
+Future<void> _actRun(SyncController a) async {
     a._emit(SyncStatus(
       phase: SyncPhase.syncing,
       lastSyncedAt: a._status.lastSyncedAt,

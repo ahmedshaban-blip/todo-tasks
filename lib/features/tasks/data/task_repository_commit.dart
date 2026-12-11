@@ -2,7 +2,7 @@ part of 'task_repository.dart';
 
 /// The one commit path every change goes through: snapshot, notify, write.
 
-Future<void> _act_replace(TaskRepository a, Task task) async {
+Future<void> _actReplace(TaskRepository a, Task task) async {
     final index = a._tasks.indexWhere((entry) => entry.id == task.id);
     if (index == -1) return;
     final next = <Task>[...a._tasks];
@@ -10,7 +10,7 @@ Future<void> _act_replace(TaskRepository a, Task task) async {
     await a._commit(next);
   }
 
-Future<void> _act_persist(TaskRepository a) async {
+Future<void> _actPersist(TaskRepository a) async {
     try {
       await a._store.save(a._tasks);
       if (a.lastError != null) {
@@ -23,7 +23,7 @@ Future<void> _act_persist(TaskRepository a) async {
     }
   }
 
-void _act_reindexSortOrder(TaskRepository a) {
+void _actReindexSortOrder(TaskRepository a) {
     var highest = 0;
     for (final task in a._tasks) {
       if (task.sortIndex > highest) highest = task.sortIndex;
@@ -31,7 +31,7 @@ void _act_reindexSortOrder(TaskRepository a) {
     a._nextSortIndex = highest + 1;
   }
 
-List<String> _act_cleanTags(TaskRepository a, List<String> tags) {
+List<String> _actCleanTags(TaskRepository a, List<String> tags) {
     final seen = <String>{};
     final cleaned = <String>[];
     for (final tag in tags) {
@@ -42,7 +42,7 @@ List<String> _act_cleanTags(TaskRepository a, List<String> tags) {
     return cleaned;
   }
 
-String _act_newId(TaskRepository a) {
+String _actNewId(TaskRepository a) {
     final stamp = a._clock.now().microsecondsSinceEpoch.toRadixString(36);
     final noise = a._random.nextInt(1 << 32).toRadixString(36).padLeft(7, '0');
     return 't$stamp$noise';
