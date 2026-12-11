@@ -5,22 +5,11 @@ import 'package:todo_tasks/core/arabic_text.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/core/widgets/bidi_text.dart';
-import 'package:todo_tasks/core/widgets/key_cap.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
+import 'package:todo_tasks/features/shell/presentation/palette_command.dart';
+import 'package:todo_tasks/features/shell/presentation/palette_row.dart';
 
-class PaletteCommand {
-  const PaletteCommand({
-    required this.id,
-    required this.label,
-    required this.icon,
-    this.shortcut,
-  });
-
-  final String id;
-  final String label;
-  final IconData icon;
-  final String? shortcut;
-}
+export 'package:todo_tasks/features/shell/presentation/palette_command.dart';
 
 /// Ctrl+K: every action in one list, searchable in Arabic or English.
 Future<String?> showCommandPalette(
@@ -114,7 +103,7 @@ class _CommandPaletteState extends State<_CommandPalette> {
               ),
             ),
             for (var i = 0; i < results.length; i++)
-              _PaletteRow(
+              PaletteRow(
                 command: results[i],
                 selected: i == index,
                 onTap: () => _run(results[i]),
@@ -132,56 +121,6 @@ class _CommandPaletteState extends State<_CommandPalette> {
                 ),
               ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PaletteRow extends StatelessWidget {
-  const _PaletteRow({
-    required this.command,
-    required this.selected,
-    required this.onTap,
-    required this.onHover,
-  });
-
-  final PaletteCommand command;
-  final bool selected;
-  final VoidCallback onTap;
-  final VoidCallback onHover;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return MouseRegion(
-      onEnter: (_) => onHover(),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          margin: const EdgeInsetsDirectional.fromSTEB(10, 1, 10, 1),
-          padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
-          decoration: BoxDecoration(
-            color: selected ? colors.selected : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Row(
-            children: <Widget>[
-              Icon(command.icon, size: 17, color: colors.textSecondary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: BidiText(
-                  command.label,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: selected ? colors.textPrimary : colors.textSecondary,
-                      ),
-                ),
-              ),
-              if (command.shortcut != null) KeyCap(label: command.shortcut!),
-            ],
-          ),
         ),
       ),
     );
