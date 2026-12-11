@@ -1,76 +1,13 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task_status.dart';
 
-/// Where a task is in its life. Done and cancelled both finish a task, but they
-/// are different outcomes, so they stay separate instead of collapsing into a
-/// single boolean.
-enum TaskStatus { notStarted, inProgress, done, cancelled }
+export 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';
+export 'package:todo_tasks/features/tasks/domain/entities/task_copy.dart';
+export 'package:todo_tasks/features/tasks/domain/entities/task_status.dart';
 
-enum TaskPriority { none, low, medium, high }
-
-extension TaskStatusX on TaskStatus {
-  bool get isFinished => this == TaskStatus.done || this == TaskStatus.cancelled;
-
-  static TaskStatus fromStorage(Object? value) {
-    for (final status in TaskStatus.values) {
-      if (status.name == value) return status;
-    }
-    return TaskStatus.notStarted;
-  }
-}
-
-extension TaskPriorityX on TaskPriority {
-  static TaskPriority fromStorage(Object? value) {
-    for (final priority in TaskPriority.values) {
-      if (priority.name == value) return priority;
-    }
-    return TaskPriority.none;
-  }
-}
-
-@immutable
-class ChecklistItem {
-  const ChecklistItem({required this.id, required this.text, this.done = false});
-
-  final String id;
-  final String text;
-  final bool done;
-
-  ChecklistItem copyWith({String? text, bool? done}) => ChecklistItem(
-        id: id,
-        text: text ?? this.text,
-        done: done ?? this.done,
-      );
-
-  Map<String, Object?> toJson() => <String, Object?>{
-        'id': id,
-        'text': text,
-        'done': done,
-      };
-
-  factory ChecklistItem.fromJson(Map<String, Object?> json) => ChecklistItem(
-        id: (json['id'] as String?) ?? '',
-        text: (json['text'] as String?) ?? '',
-        done: json['done'] == true,
-      );
-
-  @override
-  bool operator ==(Object other) =>
-      other is ChecklistItem &&
-      other.id == id &&
-      other.text == text &&
-      other.done == done;
-
-  @override
-  int get hashCode => Object.hash(id, text, done);
-
-  @override
-  String toString() => 'ChecklistItem($id, $text, done: $done)';
-}
-
-/// One task. Immutable: every edit produces a new instance, which makes undo a
-/// matter of keeping the previous list and makes tests readable.
 @immutable
 class Task {
   const Task({
@@ -130,45 +67,6 @@ class Task {
 
   /// The day this task is placed on in day-grouped views.
   DateTime? get placedOn => scheduledDate ?? dueDate;
-
-  Task copyWith({
-    String? title,
-    String? notes,
-    DateTime? scheduledDate,
-    bool clearScheduledDate = false,
-    DateTime? dueDate,
-    bool clearDueDate = false,
-    TaskStatus? status,
-    TaskPriority? priority,
-    List<String>? tags,
-    List<ChecklistItem>? checklist,
-    DateTime? updatedAt,
-    DateTime? completedAt,
-    bool clearCompletedAt = false,
-    DateTime? archivedAt,
-    bool clearArchivedAt = false,
-    int? sortIndex,
-  }) {
-    return Task(
-      id: id,
-      title: title ?? this.title,
-      notes: notes ?? this.notes,
-      scheduledDate: clearScheduledDate
-          ? null
-          : DateX.dateOnlyOrNull(scheduledDate ?? this.scheduledDate),
-      dueDate:
-          clearDueDate ? null : DateX.dateOnlyOrNull(dueDate ?? this.dueDate),
-      status: status ?? this.status,
-      priority: priority ?? this.priority,
-      tags: tags ?? this.tags,
-      checklist: checklist ?? this.checklist,
-      createdAt: createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      completedAt: clearCompletedAt ? null : (completedAt ?? this.completedAt),
-      archivedAt: clearArchivedAt ? null : (archivedAt ?? this.archivedAt),
-      sortIndex: sortIndex ?? this.sortIndex,
-    );
-  }
 
   Map<String, Object?> toJson() => <String, Object?>{
         'id': id,
