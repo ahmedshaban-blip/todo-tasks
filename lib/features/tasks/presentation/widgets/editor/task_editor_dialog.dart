@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/date_x.dart';
@@ -11,6 +12,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_edito
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_scheduling.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_footer.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/editor_lists.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/task_editor_cubit.dart';
 
 /// Opens the full editor for a new or existing task.
 Future<TaskDraft?> showTaskEditor(
@@ -48,13 +50,10 @@ class TaskEditorDialog extends StatefulWidget {
 class _TaskEditorDialogState extends State<TaskEditorDialog> {
   late final TextEditingController _title;
   late final TextEditingController _notes;
-  late DateTime? _scheduled;
-  late DateTime? _due;
-  late TaskStatus _status;
-  late TaskPriority _priority;
-  late List<String> _tags;
-  late List<ChecklistItem> _checklist;
-  String? _error;
+  late final TaskEditorCubit _cubit = TaskEditorCubit.forDraft(
+    task: widget.task,
+    initialScheduledDay: widget.initialScheduledDay,
+  );
 
   @override
   void initState() {
@@ -62,23 +61,19 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
     final task = widget.task;
     _title = TextEditingController(text: task?.title ?? '');
     _notes = TextEditingController(text: task?.notes ?? '');
-    _scheduled = task?.scheduledDate ?? widget.initialScheduledDay;
-    _due = task?.dueDate;
-    _status = task?.status ?? TaskStatus.notStarted;
-    _priority = task?.priority ?? TaskPriority.none;
-    _tags = <String>[...?task?.tags];
-    _checklist = <ChecklistItem>[...?task?.checklist];
   }
 
   @override
   void dispose() {
+    _cubit.close();
     _title.dispose();
     _notes.dispose();
     super.dispose();
   }
 
   Future<void> _pickDate({required bool due}) async {
-    final initial = (due ? _due : _scheduled) ?? widget.today;
+    final initial =
+        (due ? _cubit.state.due : _cubit.state.scheduled) ?? widget.today;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
@@ -87,82 +82,85 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
       helpText: due ? context.l10n.dueDate : context.l10n.scheduledDay,
     );
     if (picked == null) return;
-    setState(() {
-      if (due) {
-        _due = DateX.dateOnly(picked);
-      } else {
-        _scheduled = DateX.dateOnly(picked);
-      }
-    });
+    if (due) {
+      _cubit.setDue(DateX.dateOnly(picked));
+    } else {
+      _cubit.setScheduled(DateX.dateOnly(picked));
+    }
   }
 
   void _save() {
+    final draft = _cubit.state;
     // A title is one line even if it was typed or pasted across several.
     final title = _title.text.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (title.isEmpty) {
-      setState(() => _error = context.l10n.titleRequired);
+      _cubit.fail(context.l10n.titleRequired);
       return;
     }
     Navigator.of(context).pop(
       TaskDraft(
         title: title,
         notes: _notes.text.trim(),
-        scheduledDate: _scheduled,
-        dueDate: _due,
-        status: _status,
-        priority: _priority,
-        tags: _tags,
-        checklist: _checklist,
+        scheduledDate: draft.scheduled,
+        dueDate: draft.due,
+        status: draft.status,
+        priority: draft.priority,
+        tags: draft.tags,
+        checklist: draft.checklist,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final editing = widget.task != null;
+    return BlocProvider<TaskEditorCubit>.value(
+      value: _cubit,
+      child: BlocBuilder<TaskEditorCubit, TaskEditorState>(
+        builder: (context, draft) {
+          final l10n = context.l10n;
+          final editing = widget.task != null;
 
-    return DialogFrame(
-      title: editing ? l10n.editTask : l10n.newTask,
-      icon: editing ? Icons.edit_outlined : Icons.add_task,
-      maxWidth: 580,
-      footer: TaskEditorFooter(onSave: _save),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          TaskEditorFields(
-            title: _title,
-            notes: _notes,
-            error: _error,
-            onSubmitted: _save,
-            onTitleChanged: () {
-              if (_error != null) setState(() => _error = null);
-            },
-          ),
-          TaskEditorScheduling(
-            scheduled: _scheduled,
-            due: _due,
-            today: widget.today,
-            status: _status,
-            priority: _priority,
-            onPickDate: _pickDate,
-            onClearScheduled: () => setState(() => _scheduled = null),
-            onClearDue: () => setState(() => _due = null),
-            onStatus: (status) => setState(() => _status = status),
-            onPriority: (priority) => setState(() => _priority = priority),
-          ),
-          FieldLabel(l10n.tags),
-          TagEditor(
-            tags: _tags,
-            onChanged: (tags) => setState(() => _tags = tags),
-          ),
-          const SizedBox(height: 18),
-          FieldLabel(l10n.checklist),
-          ChecklistEditor(
-            items: _checklist,
-            onChanged: (items) => setState(() => _checklist = items),
-          ),
-        ],
+          return DialogFrame(
+            title: editing ? l10n.editTask : l10n.newTask,
+            icon: editing ? Icons.edit_outlined : Icons.add_task,
+            maxWidth: 580,
+            footer: TaskEditorFooter(onSave: _save),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                TaskEditorFields(
+                  title: _title,
+                  notes: _notes,
+                  error: draft.error,
+                  onSubmitted: _save,
+                  onTitleChanged: () {
+                    if (draft.error != null) _cubit.clearError();
+                  },
+                ),
+                TaskEditorScheduling(
+                  scheduled: draft.scheduled,
+                  due: draft.due,
+                  today: widget.today,
+                  status: draft.status,
+                  priority: draft.priority,
+                  onPickDate: _pickDate,
+                  onClearScheduled: _cubit.clearScheduled,
+                  onClearDue: _cubit.clearDue,
+                  onStatus: _cubit.setStatus,
+                  onPriority: _cubit.setPriority,
+                ),
+                FieldLabel(l10n.tags),
+                TagEditor(tags: draft.tags, onChanged: _cubit.setTags),
+                const SizedBox(height: 18),
+                FieldLabel(l10n.checklist),
+                ChecklistEditor(
+                  items: draft.checklist,
+                  onChanged: _cubit.setChecklist,
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

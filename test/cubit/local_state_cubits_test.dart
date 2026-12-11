@@ -8,9 +8,11 @@ import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
 import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_view.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/task_editor_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
 
 void main() {
@@ -95,6 +97,80 @@ void main() {
       expect(cubit.state, 0);
       cubit.up(0);
       expect(cubit.state, 0);
+    });
+  });
+
+  group('task editor cubit', () {
+    test('a new task starts empty and takes the scheduling the shell passed', () {
+      final day = DateTime(2026, 12, 12);
+      final cubit = TaskEditorCubit.forDraft(initialScheduledDay: day);
+      addTearDown(cubit.close);
+
+      expect(cubit.state.scheduled, day);
+      expect(cubit.state.due, isNull);
+      expect(cubit.state.status, TaskStatus.notStarted);
+      expect(cubit.state.priority, TaskPriority.none);
+      expect(cubit.state.tags, isEmpty);
+      expect(cubit.state.checklist, isEmpty);
+      expect(cubit.state.error, isNull);
+    });
+
+    test('clearing a date leaves the other date alone', () {
+      final cubit = TaskEditorCubit.forDraft(
+        initialScheduledDay: DateTime(2026, 12, 12),
+      );
+      addTearDown(cubit.close);
+
+      cubit.setDue(DateTime(2026, 12, 20));
+      cubit.clearScheduled();
+      expect(cubit.state.scheduled, isNull);
+      expect(cubit.state.due, DateTime(2026, 12, 20));
+
+      cubit.clearDue();
+      expect(cubit.state.due, isNull);
+    });
+
+    test('status, priority, tags, checklist and the error all land', () {
+      final cubit = TaskEditorCubit.forDraft();
+      addTearDown(cubit.close);
+
+      cubit.setStatus(TaskStatus.done);
+      cubit.setPriority(TaskPriority.high);
+      cubit.setTags(<String>['home', 'urgent']);
+      cubit.setChecklist(<ChecklistItem>[
+        const ChecklistItem(id: 'c1', text: 'milk', done: false),
+      ]);
+      expect(cubit.state.status, TaskStatus.done);
+      expect(cubit.state.priority, TaskPriority.high);
+      expect(cubit.state.tags, <String>['home', 'urgent']);
+      expect(cubit.state.checklist.length, 1);
+
+      cubit.fail('title required');
+      expect(cubit.state.error, 'title required');
+      cubit.clearError();
+      expect(cubit.state.error, isNull);
+      expect(cubit.state.tags.length, 2);
+    });
+
+    test('editing an existing task keeps its values', () {
+      final task = Task(
+        id: 't1',
+        title: 'buy milk',
+        notes: '',
+        status: TaskStatus.inProgress,
+        priority: TaskPriority.medium,
+        tags: const <String>['home'],
+        checklist: const <ChecklistItem>[],
+        createdAt: DateTime(2026, 12, 1),
+        sortIndex: 1,
+        updatedAt: DateTime(2026, 12, 1),
+      );
+      final cubit = TaskEditorCubit.forDraft(task: task);
+      addTearDown(cubit.close);
+
+      expect(cubit.state.status, TaskStatus.inProgress);
+      expect(cubit.state.priority, TaskPriority.medium);
+      expect(cubit.state.tags, <String>['home']);
     });
   });
 
