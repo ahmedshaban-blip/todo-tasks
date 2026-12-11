@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
 import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
@@ -92,6 +93,47 @@ void main() {
       expect(cubit.state, 0);
       cubit.up(0);
       expect(cubit.state, 0);
+    });
+  });
+
+  group('sign in cubit', () {
+    test('a failed submit stops and shows the message', () {
+      final cubit = SignInCubit();
+      addTearDown(cubit.close);
+
+      expect(cubit.state.busy, isFalse);
+      expect(cubit.state.registering, isFalse);
+
+      cubit.failed('email looks wrong');
+      expect(cubit.state.error, 'email looks wrong');
+      expect(cubit.state.busy, isFalse);
+
+      cubit.started();
+      expect(cubit.state.busy, isTrue);
+      expect(cubit.state.error, isNull);
+
+      cubit.stopped('server said no');
+      expect(cubit.state.busy, isFalse);
+      expect(cubit.state.error, 'server said no');
+
+      cubit.stopped(null);
+      expect(cubit.state.error, isNull);
+    });
+
+    test('switching mode clears the message and can start in register mode', () {
+      final cubit = SignInCubit(registering: true);
+      addTearDown(cubit.close);
+
+      expect(cubit.state.registering, isTrue);
+      cubit.failed('bad');
+      cubit.switchedMode();
+      expect(cubit.state.registering, isFalse);
+      expect(cubit.state.error, isNull);
+
+      cubit.togglePassword();
+      expect(cubit.state.showPassword, isTrue);
+      cubit.togglePassword();
+      expect(cubit.state.showPassword, isFalse);
     });
   });
 
