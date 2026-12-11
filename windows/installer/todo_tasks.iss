@@ -4,7 +4,11 @@
 ; The installer is written to dist\TodoTasks-<version>-setup.exe.
 
 #define AppName "Todo Tasks"
-#define AppVersion "1.0.0"
+; The workflow passes the version from pubspec.yaml; this default is for a
+; local build run by hand.
+#ifndef AppVersion
+  #define AppVersion "1.0.0"
+#endif
 #define AppPublisher "Ahmed Shaban"
 #define AppExeName "todo_tasks.exe"
 
