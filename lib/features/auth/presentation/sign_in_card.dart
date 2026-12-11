@@ -55,7 +55,7 @@ class SignInCard extends StatelessWidget {
     
     
     
-    final Future<void> Function() submit = () async => onSubmit();
+    Future<void> submit() async => onSubmit();
     final void Function() switchMode = onSwitchMode;
 
     return Container(

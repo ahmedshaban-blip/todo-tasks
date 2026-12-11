@@ -10,6 +10,8 @@ import 'package:todo_tasks/features/sync/data/cloud_api.dart';
 
 export 'package:todo_tasks/features/sync/data/cloud_api.dart';
 
+part 'api_helpers.dart';
+
 /// Everything the app does to the cloud, as one interface.
 ///
 /// Two implementations exist: [HttpCloudApi] talks to the Worker, and the
@@ -34,12 +36,12 @@ class HttpCloudApi implements CloudApi {
     required String email,
     required String password,
   }) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'POST',
       '/api/auth/register',
       body: <String, Object?>{'email': email, 'password': password},
     );
-    return _authResult(body);
+    return _authResult(body, _clock);
   }
 
   @override
@@ -47,27 +49,27 @@ class HttpCloudApi implements CloudApi {
     required String email,
     required String password,
   }) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'POST',
       '/api/auth/login',
       body: <String, Object?>{'email': email, 'password': password},
     );
-    return _authResult(body);
+    return _authResult(body, _clock);
   }
 
   @override
   Future<AuthResult> refresh({required String refreshToken}) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'POST',
       '/api/auth/refresh',
       body: <String, Object?>{'refreshToken': refreshToken},
     );
-    return _authResult(body);
+    return _authResult(body, _clock);
   }
 
   @override
   Future<void> logout({required String refreshToken}) async {
-    await _send(
+    await _sendHttp(_transport, baseUrl, _clock, 
       'POST',
       '/api/auth/logout',
       body: <String, Object?>{'refreshToken': refreshToken},
@@ -80,7 +82,7 @@ class HttpCloudApi implements CloudApi {
     int cursor = 0,
     int limit = 200,
   }) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'GET',
       '/api/tasks',
       accessToken: accessToken,
@@ -113,7 +115,7 @@ class HttpCloudApi implements CloudApi {
     required String accessToken,
     required List<CloudTask> tasks,
   }) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'POST',
       '/api/sync',
       accessToken: accessToken,
@@ -143,7 +145,7 @@ class HttpCloudApi implements CloudApi {
     required String accessToken,
     required String id,
   }) async {
-    final body = await _send(
+    final body = await _sendHttp(_transport, baseUrl, _clock, 
       'DELETE',
       '/api/tasks/${Uri.encodeComponent(id)}',
       accessToken: accessToken,
@@ -159,84 +161,9 @@ class HttpCloudApi implements CloudApi {
     return _parseTask(raw.cast<String, Object?>());
   }
 
-  AuthResult _authResult(Map<String, Object?> body) {
-    final user = body['user'];
-    if (user is! Map) {
-      throw const CloudException(
-        kind: CloudErrorKind.unknown,
-        code: 'bad_response',
-        message: 'The server did not send the account.',
-      );
-    }
-    try {
-      return AuthResult(
-        user: CloudUser.fromJson(user.cast<String, Object?>()),
-        tokens: CloudTokens.fromResponse(body, _clock.now()),
-      );
-    } on FormatException catch (error) {
-      throw CloudException(
-        kind: CloudErrorKind.unknown,
-        code: 'bad_response',
-        message: error.message,
-      );
-    }
-  }
 
-  CloudTask _parseTask(Map<String, Object?> json) {
-    try {
-      return CloudTask.fromJson(json);
-    } on FormatException catch (error) {
-      throw CloudException(
-        kind: CloudErrorKind.unknown,
-        code: 'bad_response',
-        message: error.message,
-      );
-    }
-  }
 
-  Future<Map<String, Object?>> _send(
-    String method,
-    String path, {
-    String? accessToken,
-    Object? body,
-    Map<String, String> query = const <String, String>{},
-  }) async {
-    final base = baseUrl();
-    if (base.host.isEmpty) {
-      throw const CloudException(
-        kind: CloudErrorKind.misconfigured,
-        code: 'not_configured',
-        message: 'No Worker address is set.',
-      );
-    }
-    final url = base.replace(
-      path: path,
-      queryParameters: query.isEmpty ? null : query,
-    );
 
-    final headers = <String, String>{'accept': 'application/json'};
-    if (body != null) headers['content-type'] = 'application/json';
-    if (accessToken != null) headers['authorization'] = 'Bearer $accessToken';
-
-    final HttpReply reply;
-    try {
-      reply = await _transport.send(
-        method: method,
-        url: url,
-        headers: headers,
-        body: body == null ? null : jsonEncode(body),
-      );
-    } on SocketException {
-      throw _offline();
-    } on TimeoutException {
-      throw _offline();
-    } on HandshakeException {
-      throw _offline();
-    } on HttpException {
-      throw _offline();
-    }
-    return _decode(reply);
-  }
 
   static CloudException _offline() => const CloudException(
         kind: CloudErrorKind.offline,
@@ -244,43 +171,6 @@ class HttpCloudApi implements CloudApi {
         message: 'No connection to the server.',
       );
 
-  Map<String, Object?> _decode(HttpReply reply) {
-    Map<String, Object?>? json;
-    if (reply.body.trim().isNotEmpty) {
-      try {
-        final decoded = jsonDecode(reply.body);
-        if (decoded is Map) json = decoded.cast<String, Object?>();
-      } on FormatException {
-        json = null;
-      }
-    }
-
-    if (reply.status >= 200 && reply.status < 300) {
-      return json ?? const <String, Object?>{};
-    }
-
-    final code = (json?['error'] as String?) ?? 'http_${reply.status}';
-    final message = (json?['message'] as String?) ??
-        'The server answered ${reply.status}.';
-
-    CloudTask? serverTask;
-    final details = json?['details'];
-    if (details is Map && details['task'] is Map) {
-      try {
-        serverTask = _parseTask((details['task'] as Map).cast<String, Object?>());
-      } on CloudException {
-        serverTask = null;
-      }
-    }
-
-    throw CloudException(
-      kind: _kindFor(reply.status),
-      code: code,
-      message: message,
-      status: reply.status,
-      serverTask: serverTask,
-    );
-  }
 
   static CloudErrorKind _kindFor(int status) {
     if (status == 401 || status == 403) return CloudErrorKind.unauthorized;
