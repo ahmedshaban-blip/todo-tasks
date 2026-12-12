@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/features/shell/presentation/sidebar_icon_action.dart';
+import 'package:todo_tasks/app/shell/presentation/sidebar_icon_action.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';

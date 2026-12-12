@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import 'package:todo_tasks/app/router/app_routes.dart';
-import 'package:todo_tasks/features/shell/presentation/app_shell.dart';
+import 'package:todo_tasks/app/shell/presentation/app_shell.dart';
 
 /// Builds the app's router.
 ///

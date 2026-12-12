@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
 import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/command_palette_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/sidebar_add_button_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/sidebar_item_cubit.dart';
 import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';

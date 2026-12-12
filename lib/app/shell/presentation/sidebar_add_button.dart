@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/sidebar_add_button_cubit.dart';
 
 class SidebarAddButton extends StatefulWidget {
   const SidebarAddButton({super.key, required this.onPressed});

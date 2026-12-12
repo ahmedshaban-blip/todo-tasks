@@ -21,13 +21,13 @@ import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
-import 'package:todo_tasks/features/shell/presentation/command_palette.dart';
+import 'package:todo_tasks/app/shell/presentation/command_palette.dart';
 import 'package:todo_tasks/shared/widgets/feedback/confirm_dialog.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
-import 'package:todo_tasks/features/shell/presentation/shortcuts_dialog.dart';
+import 'package:todo_tasks/app/shell/presentation/shortcuts_dialog.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_dialog.dart';
-import 'package:todo_tasks/features/shell/presentation/shortcuts/intents.dart';
-import 'package:todo_tasks/features/shell/presentation/shortcuts/physical_shortcut.dart';
+import 'package:todo_tasks/app/shell/presentation/shortcuts/intents.dart';
+import 'package:todo_tasks/app/shell/presentation/shortcuts/physical_shortcut.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
@@ -37,8 +37,8 @@ import 'package:todo_tasks/shared/widgets/feedback/empty_state.dart';
 import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.dart';
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
-import 'package:todo_tasks/features/shell/presentation/sidebar.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
 
 part 'app_shell_parts.dart';
 

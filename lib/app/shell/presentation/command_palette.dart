@@ -7,11 +7,11 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
-import 'package:todo_tasks/features/shell/presentation/palette_command.dart';
-import 'package:todo_tasks/features/shell/presentation/palette_row.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/palette_command.dart';
+import 'package:todo_tasks/app/shell/presentation/palette_row.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/command_palette_cubit.dart';
 
-export 'package:todo_tasks/features/shell/presentation/palette_command.dart';
+export 'package:todo_tasks/app/shell/presentation/palette_command.dart';
 
 /// Ctrl+K: every action in one list, searchable in Arabic or English.
 Future<String?> showCommandPalette(

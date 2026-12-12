@@ -10,8 +10,8 @@ import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
-import 'package:todo_tasks/features/shell/presentation/command_palette.dart';
-import 'package:todo_tasks/features/shell/presentation/shortcuts_dialog.dart';
+import 'package:todo_tasks/app/shell/presentation/command_palette.dart';
+import 'package:todo_tasks/app/shell/presentation/shortcuts_dialog.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_dialog.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 

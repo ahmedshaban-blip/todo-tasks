@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/features/tasks/domain/task_view.dart';
-import 'package:todo_tasks/features/shell/presentation/sidebar_parts.dart';
+import 'package:todo_tasks/app/shell/presentation/sidebar_parts.dart';
 
 /// The five views, in the order the shortcuts number them.
 class SidebarViewList extends StatelessWidget {

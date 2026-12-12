@@ -2,8 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
-import 'package:todo_tasks/features/shell/presentation/sidebar.dart';
-import 'package:todo_tasks/features/shell/presentation/sidebar_parts.dart';
+import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
+import 'package:todo_tasks/app/shell/presentation/sidebar_parts.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 

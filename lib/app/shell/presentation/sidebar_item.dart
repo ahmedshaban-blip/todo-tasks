@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/feedback/count_badge.dart';
-import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
+import 'package:todo_tasks/app/shell/presentation/cubit/sidebar_item_cubit.dart';
 
 class SidebarItem extends StatefulWidget {
   const SidebarItem({
