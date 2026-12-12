@@ -294,10 +294,7 @@ void main() {
     expect(find.byType(TaskEditorDialog), findsOneWidget);
 
     await tester.enterText(
-      find.descendant(
-        of: find.byType(TaskEditorDialog),
-        matching: find.widgetWithText(TextField, 'Title'),
-      ),
+      find.byKey(const Key('task-editor-title')),
       'Plan the week',
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
@@ -413,7 +410,7 @@ void main() {
     expect(inDialog(longTitle), findsOneWidget);
     expect(inDialog(longNotes), findsOneWidget);
     final titleField = tester.widget<TextField>(
-      find.widgetWithText(TextField, 'Title'),
+      find.byKey(const Key('task-editor-title')),
     );
     expect(titleField.maxLines, greaterThan(1));
   });
