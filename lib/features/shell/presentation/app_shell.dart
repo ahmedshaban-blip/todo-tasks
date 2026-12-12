@@ -8,6 +8,7 @@ import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
+import 'package:todo_tasks/features/tasks/domain/usecases/quick_add_task.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';

@@ -58,13 +58,11 @@ Future<void> _actDeleteSelected(_ShellActions a) async {
   }
 
 Future<void> _actQuickAdd(_ShellActions a, QuickAddResult result) async {
-    final task = await a._repo.add(
-      title: result.title,
-      scheduledDate: result.scheduledDate ?? a._defaultScheduledDay(),
-      dueDate: result.dueDate,
-      priority: result.priority,
-      tags: result.tags,
+    final task = await QuickAddTask(a._repo.repository)(
+      result,
+      defaultScheduledDay: a._defaultScheduledDay(),
     );
+    if (task == null) return;
     a._shell._mutate(() => a._shell._selectedId = task.id);
     a._dialogs.toast(a._l10n.taskAdded, onUndo: () => unawaited(a._repo.undo()));
   }
