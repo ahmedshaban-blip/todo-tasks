@@ -2,9 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
-import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_public.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
-import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 
 class SettingsAccountPanel extends StatelessWidget {
   const SettingsAccountPanel({super.key, 

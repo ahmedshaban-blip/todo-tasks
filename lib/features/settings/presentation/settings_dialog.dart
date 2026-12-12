@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
 import 'package:todo_tasks/app/di/cloud_services.dart';
-import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_backup_section.dart';
@@ -17,6 +16,7 @@ import 'package:todo_tasks/features/settings/presentation/settings_appearance_se
 import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_archive_section.dart';
 import 'package:todo_tasks/features/settings/presentation/cubit/settings_dialog_cubit.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
 
 part 'settings_dialog_widget.dart';
 

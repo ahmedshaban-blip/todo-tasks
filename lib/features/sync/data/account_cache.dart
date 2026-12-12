@@ -2,9 +2,10 @@ import 'dart:io';
 
 import 'package:todo_tasks/core/storage/atomic_file.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/task_snapshot_store.dart';
 import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/store_load_result.dart';
 
 /// Ties the local task file to one account.
 ///
@@ -15,14 +16,14 @@ import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart'
 /// and a migration of the existing one, and it would still have to answer the
 /// same question at sign-out.
 class AccountCache {
-  AccountCache({required TaskStore store, required SyncStateStore state})
+  AccountCache({required TaskSnapshotStore store, required SyncStateStore state})
       : _store = store,
         _state = state;
 
-  final TaskStore _store;
+  final TaskSnapshotStore _store;
   final SyncStateStore _state;
 
-  TaskStore get store => _store;
+  TaskSnapshotStore get store => _store;
 
   /// The local rows, as long as they do not belong to a different account.
   ///
@@ -70,10 +71,8 @@ class AccountCache {
   /// Removes the local copy of the account's tasks: the task file, its backup
   /// of the previous version, the dated backups, and the sync bookkeeping.
   Future<void> clear() async {
+    await _store.deleteEverything();
     final files = <File>[
-      _store.file,
-      AtomicFile(_store.file).backupFile,
-      AtomicFile(_store.file).tempFile,
       _state.file,
       AtomicFile(_state.file).backupFile,
     ];
@@ -84,12 +83,6 @@ class AccountCache {
         // A file that will not delete is not a reason to stop clearing the
         // rest, and the next launch will try again.
       }
-    }
-    final backups = _store.backupDir;
-    try {
-      if (await backups.exists()) await backups.delete(recursive: true);
-    } on FileSystemException {
-      // Same as above.
     }
   }
 }

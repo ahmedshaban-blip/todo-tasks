@@ -8,13 +8,14 @@ import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/models/task_codec.dart';
 
 import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/task_snapshot_store.dart';
 
 
 export 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 
 part 'task_store_backups.dart';
 
-class TaskStore {
+class TaskStore implements TaskSnapshotStore {
   TaskStore({
     required this.dataDir,
     required this.clock,
@@ -33,6 +34,7 @@ class TaskStore {
 
   Directory get exportsDir => Directory(p.join(dataDir.path, 'exports'));
 
+  @override
   Future<StoreLoadResult> load() async {
     for (final candidate in <File>[file, backupOfPrevious]) {
       final loaded = await _tryRead(candidate);
@@ -63,6 +65,7 @@ class TaskStore {
     }
   }
 
+  @override
   Future<void> save(List<Task> tasks) async {
     await dataDir.create(recursive: true);
     await AtomicFile(file).write(TaskCodec.encode(tasks, savedAt: clock.now()));
@@ -73,6 +76,29 @@ class TaskStore {
   /// Removes the whole local copy: the task file, the previous version kept
   /// beside it, and the dated backups. Signing out promises exactly this, so
   /// it must delete the files rather than write an empty list over them.
+  @override
+  Future<void> deleteEverything() async {
+    final files = <File>[
+      file,
+      AtomicFile(file).backupFile,
+      AtomicFile(file).tempFile,
+    ];
+    for (final target in files) {
+      try {
+        if (await target.exists()) await target.delete();
+      } on FileSystemException {
+        // A file that will not delete is not a reason to stop clearing the
+        // rest, and the next launch will try again.
+      }
+    }
+    try {
+      if (await backupDir.exists()) await backupDir.delete(recursive: true);
+    } on FileSystemException {
+      // Same as above.
+    }
+  }
+
+  @override
   Future<void> clearAll() async {
     for (final target in <File>[file, backupOfPrevious]) {
       try {

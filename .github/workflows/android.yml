@@ -60,6 +60,13 @@ jobs:
       - name: Test
         run: flutter test
 
+      # The dependency rules the architecture brief lays down, enforced rather
+      # than described: domain imports nothing from Flutter, data or
+      # presentation; core, theme and shared import no feature; a feature
+      # reaches another only through a *_public.dart contract.
+      - name: Check the architecture rules
+        run: dart run tool/check_architecture.dart
+
       # A release APK has to be signed by the same key every time or Android
       # refuses to install the next one over the last. So the keystore is made
       # once by you and stored in two repository secrets; this step only writes

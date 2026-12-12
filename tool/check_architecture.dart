@@ -64,6 +64,7 @@ void main() {
       for (final import in _importsOf(file)) {
         for (final other in features) {
           if (other == feature) continue;
+          if (import.endsWith('_public.dart')) continue;
           if (import.contains('features/$other/data/') ||
               import.contains('features/$other/presentation/')) {
             problems.add(
