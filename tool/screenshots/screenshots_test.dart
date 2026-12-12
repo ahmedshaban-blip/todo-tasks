@@ -7,7 +7,7 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/app_theme.dart';
 import 'package:todo_tasks/theme/tokens/app_typography.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
-import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
 import 'package:todo_tasks/features/shell/presentation/command_palette.dart';

@@ -6,7 +6,7 @@ import 'package:todo_tasks/features/shell/presentation/cubit/command_palette_cub
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_add_button_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/features/shell/presentation/cubit/sidebar_item_cubit.dart';
-import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_view.dart';

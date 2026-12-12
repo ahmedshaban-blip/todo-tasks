@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/theme/app_theme.dart';

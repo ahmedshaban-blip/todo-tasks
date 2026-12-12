@@ -5,12 +5,12 @@ import 'package:path/path.dart' as p;
 import 'package:todo_tasks/core/storage/atomic_file.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/task_codec.dart';
+import 'package:todo_tasks/features/tasks/data/models/task_codec.dart';
 
-import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 
 
-export 'package:todo_tasks/features/tasks/data/task_store_models.dart';
+export 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 
 part 'task_store_backups.dart';
 

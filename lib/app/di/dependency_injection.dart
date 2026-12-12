@@ -21,8 +21,8 @@ import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
-import 'package:todo_tasks/features/tasks/data/task_repository.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 
 /// The one container the application registers into.

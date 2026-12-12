@@ -7,7 +7,7 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/storage/app_paths.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 /// The platform's answer to "where may this app write?". On Android that is
 /// the only answer there is: no HOME, no XDG, no writable working directory.

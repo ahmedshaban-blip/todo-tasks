@@ -5,10 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/task_codec.dart';
+import 'package:todo_tasks/features/tasks/data/models/task_codec.dart';
 import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 part 'task_repository_mutations.dart';
 part 'task_repository_bulk.dart';

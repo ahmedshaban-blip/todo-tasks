@@ -13,8 +13,8 @@ import 'package:todo_tasks/features/sync/data/token_store.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/task_repository.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 /// A clock the tests can move, so "newer" is never a matter of luck.

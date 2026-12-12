@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_backup_section.dart';

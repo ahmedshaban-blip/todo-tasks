@@ -13,7 +13,7 @@ import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit_edits.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_state.dart';
-import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/app/di/app_scope.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
@@ -30,7 +30,7 @@ import 'package:todo_tasks/features/shell/presentation/shortcuts/physical_shortc
 import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
-import 'package:todo_tasks/features/tasks/presentation/pages/task_list_page.dart';
+import 'package:todo_tasks/features/tasks/presentation/screens/task_list_page.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/shared/widgets/feedback/empty_state.dart';
 import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';

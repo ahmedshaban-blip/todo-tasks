@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/core/services/clock.dart';
-import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
 import 'package:todo_tasks/core/services/file_dialogs.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
