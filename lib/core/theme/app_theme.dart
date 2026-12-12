@@ -96,6 +96,17 @@ class AppTheme {
         textStyle: textTheme.bodySmall?.copyWith(color: colors.textPrimary),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       ),
+      // Text and outline buttons are quiet by default: the brand ink, not the
+      // coral, which is kept for the one primary action on a screen.
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: colors.accent),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: colors.accent,
+          side: BorderSide(color: colors.border),
+        ),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: colors.surface,
         surfaceTintColor: Colors.transparent,

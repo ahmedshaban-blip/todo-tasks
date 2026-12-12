@@ -10,6 +10,9 @@ import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
+import 'package:todo_tasks/features/shell/presentation/command_palette.dart';
+import 'package:todo_tasks/features/shell/presentation/shortcuts_dialog.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_dialog.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 import '../../test/helpers.dart';
@@ -106,6 +109,7 @@ void main() {
   });
 
   settingsShots();
+  dialogShots();
 
   for (final mode in _modes) {
     for (final locale in _locales) {
@@ -191,6 +195,156 @@ void settingsShots() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('goldens/$name.png'),
+      );
+    });
+  }
+}
+
+/// The three surfaces that share the dialog frame but were never rendered:
+/// the task editor, the command palette and the shortcuts sheet.
+void dialogShots() {
+  for (final mode in _modes) {
+    final brightness =
+        mode == ThemeMode.dark ? Brightness.dark : Brightness.light;
+
+    testWidgets('screenshot brand_editor_${mode.name}', (
+      WidgetTester tester,
+    ) async {
+      tester.view.physicalSize = const Size(824, 1830);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.build(brightness: brightness, arabic: false),
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(
+            body: TaskEditorDialog(
+              today: DateTime(2026, 12, 8),
+              task: makeTask(
+                id: 'e1',
+                title: 'Prepare the screenshots',
+                notes: 'Light and dark, Arabic and English.',
+                scheduled: DateTime(2026, 12, 8),
+                due: DateTime(2026, 12, 9),
+                priority: TaskPriority.high,
+                tags: <String>['release'],
+                checklist: const <ChecklistItem>[
+                  ChecklistItem(id: 'c1', text: 'Phone frames', done: true),
+                  ChecklistItem(id: 'c2', text: 'Store copy', done: false),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/brand_editor_${mode.name}.png'),
+      );
+    });
+
+    testWidgets('screenshot brand_palette_${mode.name}', (
+      WidgetTester tester,
+    ) async {
+      tester.view.physicalSize = const Size(824, 1830);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.build(brightness: brightness, arabic: false),
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  onPressed: () => showCommandPalette(
+                    context,
+                    commands: <PaletteCommand>[
+                      const PaletteCommand(
+                        id: 'new',
+                        label: 'New task',
+                        icon: Icons.add_task,
+                        shortcut: 'Ctrl+N',
+                      ),
+                      const PaletteCommand(
+                        id: 'today',
+                        label: 'Go to Today',
+                        icon: Icons.today_outlined,
+                      ),
+                      const PaletteCommand(
+                        id: 'theme',
+                        label: 'Toggle theme',
+                        icon: Icons.contrast,
+                      ),
+                    ],
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/brand_palette_${mode.name}.png'),
+      );
+    });
+
+    testWidgets('screenshot brand_shortcuts_${mode.name}', (
+      WidgetTester tester,
+    ) async {
+      tester.view.physicalSize = const Size(824, 1830);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.build(brightness: brightness, arabic: false),
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  onPressed: () => showShortcutsDialog(context),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/brand_shortcuts_${mode.name}.png'),
       );
     });
   }
