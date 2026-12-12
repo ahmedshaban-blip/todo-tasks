@@ -1,6 +1,5 @@
+import 'dart:async';
 import 'dart:math';
-
-import 'package:flutter/foundation.dart';
 
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/utils/date_x.dart';
@@ -23,7 +22,7 @@ class _UndoEntry {
 
 /// The single source of truth for tasks. Every change goes through one commit
 /// path, which keeps an undo snapshot, notifies the UI, and writes to disk.
-class TaskRepository extends ChangeNotifier implements TasksRepository {
+class TaskRepository implements TasksRepository {
   TaskRepository({
     required TaskStore store,
     required Clock clock,
@@ -34,8 +33,12 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
         _random = random ?? Random(),
         _maxUndo = maxUndo;
 
+  /// One broadcast stream: every listener hears every change, and a listener
+  /// that arrives late is told the current list by reading [tasks].
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
   @override
-  Listenable get changes => this;
+  Stream<void> get changes => _changes.stream;
 
   final TaskStore _store;
   final Clock _clock;
@@ -90,7 +93,7 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
         : 'Recovered your tasks from a backup file after the main data file '
             'could not be read.';
     _reindexSortOrder();
-    notifyListeners();
+    _changes.add(null);
     // A backup a day, kept in the data folder, so a bad edit is never final.
     await _store.ensureDailyBackup(_tasks);
   }
@@ -182,7 +185,7 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
     _undo.add(_UndoEntry(_tasks));
     if (_undo.length > _maxUndo) _undo.removeAt(0);
     _tasks = next;
-    notifyListeners();
+    _changes.add(null);
     await _persist();
   }
 
@@ -212,7 +215,7 @@ class TaskRepository extends ChangeNotifier implements TasksRepository {
     return true;
   }
 
-  void _notify() => notifyListeners();
+  void _notify() => _changes.add(null);
 
   Future<void> _persist() => _actPersist(this);
 

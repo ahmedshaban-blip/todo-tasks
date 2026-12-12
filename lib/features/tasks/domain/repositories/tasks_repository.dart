@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 
@@ -7,11 +5,11 @@ import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 ///
 /// The screens depend on this, not on the class that reads the file, so the
 /// way tasks are stored can change without a widget knowing. [changes] is how
-/// a listener hears that something moved; the file-backed implementation is a
-/// [ChangeNotifier] and hands itself over.
+/// a listener hears that something moved. A plain Dart stream, so the contract
+/// and everything that implements it stay free of Flutter.
 abstract class TasksRepository {
   /// Fires whenever the task list changes.
-  Listenable get changes;
+  Stream<void> get changes;
 
   List<Task> get tasks;
 

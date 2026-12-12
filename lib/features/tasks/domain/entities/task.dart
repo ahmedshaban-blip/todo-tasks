@@ -1,4 +1,6 @@
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
+
+import 'package:todo_tasks/core/utils/list_equals.dart';
 
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';

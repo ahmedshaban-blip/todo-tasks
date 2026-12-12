@@ -15,6 +15,9 @@ dependencies:
   material_ui: ^1.1.0
   intl: ^0.20.2
   path: ^1.9.0
+  # Annotations only, and pure Dart: the domain entities use @immutable
+  # without importing Flutter to get it.
+  meta: ^1.16.0
   # The app's own writable folder on Android and iOS, where the environment
   # variables a desktop has do not exist. See lib/data/app_paths.dart.
   path_provider: ^2.1.6

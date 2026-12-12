@@ -121,7 +121,7 @@ class SyncController extends ChangeNotifier {
         ? const SyncStatus(phase: SyncPhase.idle)
         : const SyncStatus();
     _session.addListener(_onSessionChanged);
-    _repository.addListener(_onRepositoryChanged);
+    _repositoryChanges = _repository.changes.listen((_) => _onRepositoryChanged());
   }
 
   final CloudApi _api;
@@ -131,6 +131,7 @@ class SyncController extends ChangeNotifier {
   final AccountCache _cache;
   final Clock _clock;
   final SyncEngine _engine;
+  StreamSubscription<void>? _repositoryChanges;
 
   SyncStatus _status = const SyncStatus();
   Future<void>? _running;
@@ -160,7 +161,7 @@ class SyncController extends ChangeNotifier {
   void dispose() {
     stop();
     _session.removeListener(_onSessionChanged);
-    _repository.removeListener(_onRepositoryChanged);
+    _repositoryChanges?.cancel();
     super.dispose();
   }
 

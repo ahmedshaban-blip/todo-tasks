@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
@@ -13,11 +15,13 @@ import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_state.dart';
 /// six getters.
 class TasksCubit extends Cubit<TasksState> {
   TasksCubit(this.repository) : super(const TasksLoading()) {
-    repository.changes.addListener(_refresh);
+    _changes = repository.changes.listen((_) => _refresh());
     _refresh();
   }
 
   final TasksRepository repository;
+
+  late final StreamSubscription<void> _changes;
 
   /// The current rows. Empty until the first state arrives, which is what the
   /// loading state means.
@@ -72,7 +76,6 @@ class TasksCubit extends Cubit<TasksState> {
 
   @override
   Future<void> close() {
-    repository.changes.removeListener(_refresh);
-    return super.close();
+    return _changes.cancel().then((_) => super.close());
   }
 }
