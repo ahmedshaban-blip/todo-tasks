@@ -52,7 +52,7 @@ Future<void> _actToggleTheme(_ShellActions a) async {
   }
 
 Future<void> _actOpenPalette(_ShellActions a) async {
-    final id = await showCommandPalette(
+    final id = await AppRouter.commandPalette(
       a._context,
       commands: a._dialogs.paletteCommands(),
     );

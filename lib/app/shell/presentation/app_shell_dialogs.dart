@@ -53,7 +53,7 @@ class _ShellDialogs {
   }
 
   Future<TaskDraft?> openEditor({Task? task, DateTime? scheduledDay}) {
-    return showTaskEditor(
+    return AppRouter.taskEditor(
       _context,
       today: _repo.today,
       task: task,
@@ -63,7 +63,7 @@ class _ShellDialogs {
 
   Future<void> openSettings() {
     final scope = AppScope.of(_context);
-    return showSettingsDialog(
+    return AppRouter.settings(
       _context,
       settings: _shell._settings,
       dataDir: _shell._store.dataDir.path,
@@ -84,12 +84,11 @@ class _ShellDialogs {
   Future<void> openSignIn() async {
     final cloud = AppScope.of(_context).cloud;
     if (cloud == null) return;
-    final signedIn = await Navigator.of(_context).push<bool>(
-      MaterialPageRoute<bool>(
-        builder: (_) => SignInPage(
-          gateway: cloud.auth,
-          settings: _shell._settings,
-        ),
+    final signedIn = await AppRouter.signIn(
+      _context,
+      page: SignInPage(
+        gateway: cloud.auth,
+        settings: _shell._settings,
       ),
     );
     if (signedIn == true && cloud.session.user != null) {
@@ -133,7 +132,7 @@ class _ShellDialogs {
     toast(conflicts > 0 ? _l10n.syncConflicts(conflicts) : _l10n.syncSynced);
   }
 
-  Future<void> showShortcuts() => showShortcutsDialog(_context);
+  Future<void> showShortcuts() => AppRouter.shortcuts(_context);
 
   Future<bool> confirmDelete(Task task) {
     return showConfirmDialog(
