@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key, required this.locale, required this.onChange});
@@ -40,7 +41,7 @@ class LanguageButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: colors.background,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: AppRadius.smallRadius,
           border: Border.all(color: colors.border),
         ),
         child: Row(

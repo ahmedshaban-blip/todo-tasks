@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// Tags as chips with an inline add field.
 
@@ -54,7 +55,7 @@ class _TagEditorState extends State<TagEditor> {
                     padding: const EdgeInsetsDirectional.fromSTEB(8, 3, 4, 3),
                     decoration: BoxDecoration(
                       color: colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: AppRadius.pillRadius,
                       border: Border.all(color: colors.border),
                     ),
                     child: Row(

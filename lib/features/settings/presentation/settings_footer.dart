@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/core/constants/app_info.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// The version and the close button at the foot of Settings.
 class SettingsFooter extends StatelessWidget {
@@ -32,7 +33,7 @@ class SettingsFooter extends StatelessWidget {
         side: BorderSide(color: colors.border),
         backgroundColor: colors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: AppRadius.controlRadius,
         ),
       ),
       onPressed: () => Navigator.of(context).pop(),

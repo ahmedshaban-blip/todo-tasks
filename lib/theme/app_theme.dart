@@ -7,6 +7,7 @@ import 'package:todo_tasks/theme/components/input_theme.dart';
 import 'package:todo_tasks/theme/components/scrollbar_theme.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/theme/tokens/app_typography.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// Assembles the light and dark themes from the tokens and the component
 /// themes. Every component theme reads a token, so a widget that forgets to
@@ -20,7 +21,7 @@ class AppTheme {
   }) {
     final colors = AppColorTokens.of(brightness);
     final textTheme = AppTypography.textTheme(colors: colors, arabic: arabic);
-    final radius = BorderRadius.circular(16);
+    final radius = AppRadius.cardRadius;
 
     final scheme = ColorScheme.fromSeed(
       seedColor: colors.accent,

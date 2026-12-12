@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// A day heading in Upcoming, Completed and Archived. It doubles as the drop
 /// target for dragging a task onto another day.
@@ -51,7 +52,7 @@ class _DayHeaderState extends State<DayHeader> {
       padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
       decoration: BoxDecoration(
         color: hovered ? colors.infoSubtle : Colors.transparent,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.smallRadius,
         border: Border.all(
           color: hovered ? colors.info : Colors.transparent,
         ),

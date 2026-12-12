@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 
 /// Shared chrome for the app's dialogs: a title row, a scrolling body, and an
 /// optional footer of buttons. Using one frame keeps every dialog mirrored and
@@ -34,7 +36,7 @@ class DialogFrame extends StatelessWidget {
     // height cap has to leave room for that lift, and the body already
     // scrolls, so a focused field is never covered.
     final media = MediaQuery.of(context);
-    final compact = media.size.width < 720;
+    final compact = media.size.width < AppSizes.compactBreakpoint;
     final inset = compact ? 10.0 : 24.0;
     final maxHeight =
         (media.size.height - media.viewInsets.bottom - inset * 2)
@@ -45,7 +47,7 @@ class DialogFrame extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.all(inset),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppRadius.cardRadius,
         side: BorderSide(color: colors.border),
       ),
       child: ConstrainedBox(

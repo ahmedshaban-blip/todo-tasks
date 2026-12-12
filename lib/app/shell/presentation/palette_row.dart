@@ -4,6 +4,7 @@ import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
 import 'package:todo_tasks/app/shell/presentation/palette_command.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// One line of the palette.
 class PaletteRow extends StatelessWidget {
@@ -34,7 +35,7 @@ class PaletteRow extends StatelessWidget {
           padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
           decoration: BoxDecoration(
             color: selected ? colors.selected : Colors.transparent,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: AppRadius.smallRadius,
           ),
           child: Row(
             children: <Widget>[

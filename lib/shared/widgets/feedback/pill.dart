@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 
 /// A small label with an icon, used for dates, statuses and counts on a row.
@@ -30,7 +31,7 @@ class Pill extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: AppRadius.pillRadius,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

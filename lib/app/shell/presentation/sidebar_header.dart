@@ -4,6 +4,7 @@ import 'package:todo_tasks/core/constants/app_info.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// The app's name and its one line, at the top of the sidebar.
 class SidebarHeader extends StatelessWidget {
@@ -20,7 +21,7 @@ class SidebarHeader extends StatelessWidget {
   child: Row(
     children: <Widget>[
       ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.smallRadius,
         child: Image.asset(
           'assets/icon/app_icon.png',
           width: 30,

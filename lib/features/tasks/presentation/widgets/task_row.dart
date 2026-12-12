@@ -11,6 +11,8 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/task_drag_feedbac
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_menu.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_meta.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 
 class TaskRow extends StatefulWidget {
   const TaskRow({
@@ -58,7 +60,7 @@ class _TaskRowState extends State<TaskRow> {
     final colors = context.colors;
     // A narrow window is a phone, so the row is driven by a finger: targets
     // grow and the actions stop depending on hover to be discoverable.
-    final touch = MediaQuery.sizeOf(context).width < 720;
+    final touch = MediaQuery.sizeOf(context).width < AppSizes.compactBreakpoint;
     final task = widget.task;
     final late = TaskQueries.daysLate(task, widget.today);
     final finished = task.isFinished;
@@ -85,7 +87,7 @@ class _TaskRowState extends State<TaskRow> {
                 : hovered
                     ? colors.hover
                     : colors.surface,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: AppRadius.cardRadius,
             border: Border.all(
               color: widget.selected
                   ? colors.focusRing.withValues(alpha: 0.65)

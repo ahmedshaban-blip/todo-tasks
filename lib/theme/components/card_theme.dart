@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 CardThemeData buildCardTheme(AppColorTokens colors, BorderRadius radius) {
   return CardThemeData(
@@ -32,6 +33,6 @@ ListTileThemeData buildListTileTheme(AppColorTokens colors) {
   return ListTileThemeData(
     iconColor: colors.textSecondary,
     textColor: colors.textPrimary,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    shape: RoundedRectangleBorder(borderRadius: AppRadius.controlRadius),
   );
 }

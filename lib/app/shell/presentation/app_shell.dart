@@ -40,6 +40,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.d
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
 import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
+import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 
 part 'app_shell_parts.dart';
 
@@ -90,7 +91,7 @@ class _AppShellState extends State<AppShell> {
   /// Below this width the window is a phone, not a desktop: the sidebar goes
   /// into a drawer and the header stacks, because the fixed column and the
   /// task list cannot share the width any more.
-  static const double compactWidth = 720;
+  static const double compactWidth = AppSizes.compactBreakpoint;
 
   late final _ShellDialogs _dialogs = _ShellDialogs(this);
   late final _ShellActions _actions = _ShellActions(this, _dialogs);

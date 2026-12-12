@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 class TaskDragFeedback extends StatelessWidget {
   const TaskDragFeedback({super.key, required this.title});
@@ -16,7 +17,7 @@ class TaskDragFeedback extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.smallRadius,
         border: Border.all(color: colors.accent),
         boxShadow: <BoxShadow>[
           BoxShadow(color: colors.shadow, blurRadius: 16, offset: const Offset(0, 6)),

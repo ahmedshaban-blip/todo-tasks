@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 class SettingsSection extends StatelessWidget {
   const SettingsSection({super.key, required this.label, required this.child});
@@ -29,7 +30,7 @@ class SettingsSection extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: AppRadius.cardRadius,
               border: Border.all(color: colors.border),
             ),
             child: child,

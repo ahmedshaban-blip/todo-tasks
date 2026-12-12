@@ -6,6 +6,7 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_pills.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// The one-line add field. It reads the date, priority and tags as you type and
 /// shows what it understood, so the guess is visible before it is saved.
@@ -70,7 +71,7 @@ class _QuickAddFieldState extends State<QuickAddField> {
             padding: const EdgeInsetsDirectional.fromSTEB(6, 2, 10, 2),
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: AppRadius.cardRadius,
               border: Border.all(color: colors.border),
             ),
             child: Column(

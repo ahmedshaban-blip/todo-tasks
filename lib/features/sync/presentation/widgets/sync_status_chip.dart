@@ -5,6 +5,7 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// The one place the app says whether the cloud has this computer's tasks.
 ///
@@ -61,14 +62,14 @@ class SyncStatusChip extends StatelessWidget {
       waitDuration: const Duration(milliseconds: 400),
       child: Material(
         color: background,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: AppRadius.pillRadius,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: AppRadius.pillRadius,
           child: Container(
             padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 9, 4),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: AppRadius.pillRadius,
               border: Border.all(color: foreground.withValues(alpha: 0.3)),
             ),
             child: Row(
