@@ -5,6 +5,24 @@ day-by-day list of what you have to do, works offline, and speaks Arabic and
 English properly. One codebase: the phone app has the same name, the same icon,
 the same account and the same tasks as the Windows one.
 
+## How it is built
+
+Feature-based Clean Architecture: `lib/features/<feature>/{data,domain,presentation}`,
+with `app/` for the composition root, the router and the shell, `core/` for
+infrastructure, `theme/` for the design system and `shared/` for the widgets
+that cross features. Cubit is the only state management, `get_it` builds the
+object graph, `go_router` holds the one route the app has, and the dependency
+rules are checked by `dart run tool/check_architecture.dart` in CI.
+
+- `docs/ARCHITECTURE.md` — the layers, the dependency rules and where a new
+  piece of code belongs.
+- `docs/FEATURE_DEVELOPMENT_GUIDE.md` — how to add a feature, step by step.
+- `docs/DESIGN_SYSTEM.md` — the palette, the type, the tokens and the rules.
+- `docs/ARCHITECTURE_AUDIT.md`, `docs/MIGRATION_PLAN.md`,
+  `docs/MIGRATION_REPORT.md` — what the refactor started from, how it was
+  planned, and what it changed.
+- `AGENTS.md` — the rules for anyone, human or agent, working on the code.
+
 ## What it does
 
 - **Five views** in the sidebar, each with a live count: Today, Upcoming,
