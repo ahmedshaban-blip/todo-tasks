@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/widgets/field_label.dart';
 
 /// The title and the notes, the two things a task is.
 class TaskEditorFields extends StatelessWidget {
@@ -26,36 +27,33 @@ class TaskEditorFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-TextField(
-  controller: title,
-  autofocus: true,
-  // A long title wraps here instead of scrolling out of sight.
-  minLines: 1,
-  maxLines: 4,
-  textInputAction: TextInputAction.done,
-  onSubmitted: (_) => onSubmitted(),
-  onChanged: (_) {
-    onTitleChanged();
-  },
-  style: textTheme.bodyLarge,
-  decoration: InputDecoration(
-    labelText: l10n.taskTitle,
-    hintText: l10n.titleHint,
-    errorText: error,
-  ),
-),
-const SizedBox(height: 12),
-TextField(
-  controller: notes,
-  minLines: 3,
-  maxLines: 8,
-  style: textTheme.bodyMedium,
-  decoration: InputDecoration(
-    labelText: l10n.taskNotes,
-    hintText: l10n.notesHint,
-    alignLabelWithHint: true,
-  ),
-),
+        FieldLabel(text: l10n.taskTitle),
+        TextField(
+          controller: title,
+          autofocus: true,
+          // A long title wraps here instead of scrolling out of sight.
+          minLines: 1,
+          maxLines: 4,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => onSubmitted(),
+          onChanged: (_) {
+            onTitleChanged();
+          },
+          style: textTheme.bodyLarge,
+          decoration: InputDecoration(
+            hintText: l10n.titleHint,
+            errorText: error,
+          ),
+        ),
+        const SizedBox(height: 12),
+        FieldLabel(text: l10n.taskNotes),
+        TextField(
+          controller: notes,
+          minLines: 3,
+          maxLines: 8,
+          style: textTheme.bodyMedium,
+          decoration: InputDecoration(hintText: l10n.notesHint),
+        ),
       ],
     );
   }
