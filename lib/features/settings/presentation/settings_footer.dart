@@ -23,10 +23,17 @@ class SettingsFooter extends StatelessWidget {
       l10n.version(AppInfo.version),
       style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
     ),
-    FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: colors.primary,
-        foregroundColor: colors.onPrimary,
+    // Closing is not the primary action of this sheet: restore and back up
+    // are. So it is a quiet outline in the brand ink, and the coral stays on
+    // the one action that changes something.
+    OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: colors.accent,
+        side: BorderSide(color: colors.border),
+        backgroundColor: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
       onPressed: () => Navigator.of(context).pop(),
       child: Text(l10n.close),
