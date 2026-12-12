@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_dialog.dart';
 import 'package:todo_tasks/features/shell/presentation/sidebar.dart';
 import 'package:todo_tasks/features/shell/presentation/sidebar_parts.dart';

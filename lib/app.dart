@@ -2,13 +2,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/data/task_repository.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/di/app_scope.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/app/di/app_scope.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
-import 'package:todo_tasks/core/theme/app_theme.dart';
-import 'package:todo_tasks/core/platform/file_dialogs.dart';
+import 'package:todo_tasks/theme/app_theme.dart';
+import 'package:todo_tasks/core/services/file_dialogs.dart';
 import 'package:todo_tasks/features/shell/presentation/app_shell.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 

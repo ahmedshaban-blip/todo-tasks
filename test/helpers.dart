@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_repository.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
-import 'package:todo_tasks/core/platform/file_dialogs.dart';
+import 'package:todo_tasks/core/services/file_dialogs.dart';
 
 /// Records what the app would have asked the operating system to do.
 class FakeFileDialogs implements FileDialogs {

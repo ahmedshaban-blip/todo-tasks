@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 
 /// IBM Plex Sans Arabic for both languages: it covers Latin and Arabic in one
 /// family, so mixed rows do not swap typefaces mid-line. Arabic gets a taller

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/arabic_text.dart';
+import 'package:todo_tasks/core/utils/arabic_text.dart';
 
 /// Text whose bidi base direction comes from the content, while its alignment
 /// follows the interface.

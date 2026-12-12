@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 
 class EditorPicker<T> extends StatelessWidget {
   const EditorPicker({super.key, 

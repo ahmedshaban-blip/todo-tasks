@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/day_header.dart';

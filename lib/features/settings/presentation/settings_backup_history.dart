@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/date_x.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
 
 /// The three backups before the newest one, each with its own restore link.

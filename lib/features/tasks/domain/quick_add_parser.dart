@@ -1,5 +1,5 @@
-import 'package:todo_tasks/core/arabic_text.dart';
-import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/core/utils/arabic_text.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 part 'quick_add_dates.dart';

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/sync/data/http_transport.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 

@@ -1,7 +1,7 @@
-import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
 
 /// Date wording for the interface: relative words where they read better than a
 /// date, and a spelled-out date everywhere else. No numeric-only dates, so a

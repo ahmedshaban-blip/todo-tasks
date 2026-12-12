@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 import 'package:todo_tasks/features/sync/data/token_store.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 
 class TaskDragFeedback extends StatelessWidget {
   const TaskDragFeedback({super.key, required this.title});

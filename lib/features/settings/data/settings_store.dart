@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'package:todo_tasks/core/atomic_file.dart';
+import 'package:todo_tasks/core/storage/atomic_file.dart';
 
 /// Small JSON file next to the task data: interface language, theme, and the
 /// auto-archive rule.

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_repository.dart';
 import 'package:todo_tasks/features/sync/data/account_cache.dart';

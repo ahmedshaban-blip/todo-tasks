@@ -25,6 +25,15 @@ dependencies:
   # not live in the JSON data file, which is copied, exported and backed up.
   # Android: Android Keystore, RSA-OAEP wrapped AES-GCM.
   flutter_secure_storage: ^11.2.0
+  # Routing and dependency injection, as the architecture brief specifies:
+  # one shell route in app/router, and the composition root registered in
+  # app/di. The app is a single screen with modal surfaces, so the router has
+  # one route; the dialogs stay dialogs.
+  go_router: ^16.2.4
+  get_it: ^9.2.0
+  # The HTTP client for core/network. One API, one client, timeouts and
+  # interceptors in one place.
+  dio: ^5.9.0
 
 dev_dependencies:
   flutter_test:

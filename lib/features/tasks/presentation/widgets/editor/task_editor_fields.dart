@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/widgets/field_label.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/shared/widgets/inputs/field_label.dart';
 
 /// The title and the notes, the two things a task is.
 class TaskEditorFields extends StatelessWidget {

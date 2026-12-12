@@ -6,9 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_card.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_header.dart';

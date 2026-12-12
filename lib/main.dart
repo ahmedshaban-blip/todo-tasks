@@ -12,13 +12,13 @@ import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/sync/data/sync_state.dart';
 import 'package:todo_tasks/features/sync/data/token_store.dart';
-import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/core/platform/app_paths.dart';
+import 'package:todo_tasks/core/services/clock.dart';
+import 'package:todo_tasks/core/storage/app_paths.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/data/task_repository.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
-import 'package:todo_tasks/core/platform/file_dialogs.dart';
+import 'package:todo_tasks/core/services/file_dialogs.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

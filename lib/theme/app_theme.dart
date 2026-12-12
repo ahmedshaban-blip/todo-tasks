@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/core/theme/app_typography.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_typography.dart';
 
 /// Builds the light and dark themes from the palette tokens. Every component
 /// theme here reads a token, so a widget that forgets to read one still lands

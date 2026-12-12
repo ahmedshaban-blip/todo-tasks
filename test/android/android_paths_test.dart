@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
-import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/core/platform/app_paths.dart';
+import 'package:todo_tasks/core/services/clock.dart';
+import 'package:todo_tasks/core/storage/app_paths.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_store.dart';
 

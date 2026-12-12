@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_drag_feedback.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_menu.dart';

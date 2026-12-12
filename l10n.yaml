@@ -1,6 +1,7 @@
-arb-dir: lib/core/l10n
+# The generator writes next to the ARB files, which is where the committed
+# output lives, so a checkout builds without running gen-l10n first.
+arb-dir: lib/core/localization
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations
-output-dir: lib/core/l10n
 nullable-getter: false

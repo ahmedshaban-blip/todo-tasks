@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'package:todo_tasks/core/atomic_file.dart';
+import 'package:todo_tasks/core/storage/atomic_file.dart';
 
 /// What the app remembers about the last sync, kept in its own file next to the
 /// tasks so it is never confused with task data.

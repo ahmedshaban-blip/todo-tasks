@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/theme/app_theme.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/theme/app_theme.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/day_header.dart';
 
 void main() {

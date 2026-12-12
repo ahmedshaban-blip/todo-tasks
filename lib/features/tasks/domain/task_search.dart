@@ -1,4 +1,4 @@
-import 'package:todo_tasks/core/arabic_text.dart';
+import 'package:todo_tasks/core/utils/arabic_text.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 /// Finding a task by what was typed, across both alphabets.

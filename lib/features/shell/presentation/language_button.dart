@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 
 class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key, required this.locale, required this.onChange});

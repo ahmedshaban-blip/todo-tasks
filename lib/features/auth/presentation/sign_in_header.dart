@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/app_info.dart';
+import 'package:todo_tasks/core/constants/app_info.dart';
 
 /// The app's icon and name above the sign-in card.
 class SignInHeader extends StatelessWidget {

@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/day_header_cubit.dart';
 
 /// A day heading in Upcoming, Completed and Archived. It doubles as the drop

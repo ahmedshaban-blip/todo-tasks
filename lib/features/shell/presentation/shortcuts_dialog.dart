@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
-import 'package:todo_tasks/core/widgets/key_cap.dart';
-import 'package:todo_tasks/core/widgets/dialog_frame.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
+import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
 
 /// The full key map, so the shortcuts are discoverable instead of folklore.
 Future<void> showShortcutsDialog(BuildContext context) {

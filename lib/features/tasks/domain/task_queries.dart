@@ -1,4 +1,4 @@
-import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 /// The five places a task can be seen, matching the sidebar.

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/widgets/bidi_text.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 
 class SignInNotice extends StatelessWidget {
   const SignInNotice({super.key, 

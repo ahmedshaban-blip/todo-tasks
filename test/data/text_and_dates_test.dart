@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/core/arabic_text.dart';
-import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/core/utils/arabic_text.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 
 void main() {
   group('ArabicText.normalize', () {

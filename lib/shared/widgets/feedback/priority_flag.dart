@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/theme/app_colors.dart';
-import 'package:todo_tasks/core/widgets/pill.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/shared/widgets/feedback/pill.dart';
 
 /// A small label with an icon, used for dates, statuses and counts on a row.
 class PriorityFlag extends StatelessWidget {

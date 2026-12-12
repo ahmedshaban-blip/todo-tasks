@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/app_info.dart';
-import 'package:todo_tasks/core/l10n/l10n.dart';
-import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/constants/app_info.dart';
+import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/theme/tokens/app_colors.dart';
 
 /// The version and the close button at the foot of Settings.
 class SettingsFooter extends StatelessWidget {

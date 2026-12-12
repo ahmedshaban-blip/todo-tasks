@@ -10,7 +10,7 @@ import 'package:todo_tasks/features/sync/data/models.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/sync/data/sync_state.dart';
 import 'package:todo_tasks/features/sync/data/token_store.dart';
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_repository.dart';

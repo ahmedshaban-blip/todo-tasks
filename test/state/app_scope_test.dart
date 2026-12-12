@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/core/clock.dart';
-import 'package:todo_tasks/core/di/app_scope.dart';
+import 'package:todo_tasks/core/services/clock.dart';
+import 'package:todo_tasks/app/di/app_scope.dart';
 
 import '../helpers.dart';
 

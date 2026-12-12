@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:todo_tasks/core/date_x.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task_status.dart';
 

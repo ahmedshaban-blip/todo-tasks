@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import 'package:todo_tasks/core/atomic_file.dart';
-import 'package:todo_tasks/core/clock.dart';
+import 'package:todo_tasks/core/storage/atomic_file.dart';
+import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/task_codec.dart';
 
