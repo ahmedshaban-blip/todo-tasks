@@ -27,7 +27,7 @@ class TaskEditorFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        FieldLabel(text: l10n.taskTitle),
+        FieldLabel(l10n.taskTitle),
         TextField(
           key: const Key('task-editor-title'),
           controller: title,
@@ -47,7 +47,7 @@ class TaskEditorFields extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        FieldLabel(text: l10n.taskNotes),
+        FieldLabel(l10n.taskNotes),
         TextField(
           key: const Key('task-editor-notes'),
           controller: notes,

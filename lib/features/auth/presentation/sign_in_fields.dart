@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/core/theme/app_colors.dart';
 import 'package:todo_tasks/core/widgets/bidi_text.dart';
-import 'package:todo_tasks/features/auth/presentation/sign_in_field_label.dart';
+import 'package:todo_tasks/core/widgets/field_label.dart';
 
 /// The email and password fields, with the eye that shows the password.
 class SignInFields extends StatelessWidget {
@@ -40,7 +40,7 @@ class SignInFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-SignInFieldLabel(l10n.emailLabel),
+FieldLabel(l10n.emailLabel),
 const SizedBox(height: 6),
 TextField(
   controller: email,
@@ -60,7 +60,7 @@ TextField(
   ),
 ),
 const SizedBox(height: 16),
-SignInFieldLabel(l10n.passwordLabel),
+FieldLabel(l10n.passwordLabel),
 const SizedBox(height: 6),
 TextField(
   controller: password,

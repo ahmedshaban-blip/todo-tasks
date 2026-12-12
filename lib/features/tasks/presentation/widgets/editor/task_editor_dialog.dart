@@ -6,7 +6,7 @@ import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/core/l10n/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
 import 'package:todo_tasks/core/widgets/dialog_frame.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/field_label.dart';
+import 'package:todo_tasks/core/widgets/field_label.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/checklist_editor.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_fields.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_scheduling.dart';

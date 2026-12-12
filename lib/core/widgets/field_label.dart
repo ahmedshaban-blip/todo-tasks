@@ -1,15 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/theme/app_colors.dart';
+import 'package:todo_tasks/core/widgets/bidi_text.dart';
 
-/// A caption that sits above a text field.
+/// The caption above a field, or above a group of them.
 ///
 /// A field's own label floats into the border gap, and on the hairline border
 /// that gap is nearly invisible, so the label reads differently depending on
 /// whether the field has focus. A caption never moves: the same place on every
 /// field, focused or not, single line or multi line.
 class FieldLabel extends StatelessWidget {
-  const FieldLabel({super.key, required this.text});
+  const FieldLabel(this.text, {super.key});
 
   final String text;
 
@@ -18,8 +19,8 @@ class FieldLabel extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 2, bottom: 6),
-      child: Text(
+      padding: const EdgeInsetsDirectional.only(bottom: 6),
+      child: BidiText(
         text,
         style: textTheme.bodySmall?.copyWith(
           color: colors.textSecondary,
