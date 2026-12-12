@@ -89,11 +89,68 @@ class AppTheme {
       tooltipTheme: TooltipThemeData(
         waitDuration: const Duration(milliseconds: 450),
         decoration: BoxDecoration(
-          color: colors.primary,
+          color: colors.surfaceRaised,
           borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: colors.border),
         ),
-        textStyle: textTheme.bodySmall?.copyWith(color: colors.onPrimary),
+        textStyle: textTheme.bodySmall?.copyWith(color: colors.textPrimary),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: colors.border),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: colors.surface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: radius.topLeft),
+          side: BorderSide(color: colors.border),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: colors.border),
+        ),
+      ),
+      drawerTheme: DrawerThemeData(
+        backgroundColor: colors.background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: const RoundedRectangleBorder(),
+        endShape: const RoundedRectangleBorder(),
+      ),
+      dividerTheme: DividerThemeData(
+        color: colors.border,
+        thickness: 1,
+        space: 1,
+      ),
+      listTileTheme: ListTileThemeData(
+        iconColor: colors.textSecondary,
+        textColor: colors.textPrimary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: colors.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: colors.border),
+        ),
+        headerBackgroundColor: colors.accent,
+        headerForegroundColor: colors.onAccent,
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: colors.surfaceRaised,
@@ -105,28 +162,31 @@ class AppTheme {
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: colors.primary,
+        backgroundColor: colors.surfaceRaised,
         contentTextStyle:
-            textTheme.bodyMedium?.copyWith(color: colors.onPrimary),
-        actionTextColor: colors.focusRing,
+            textTheme.bodyMedium?.copyWith(color: colors.textPrimary),
+        actionTextColor: colors.accent,
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         insetPadding: const EdgeInsets.all(16),
-        shape: RoundedRectangleBorder(borderRadius: radius),
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: colors.border),
+        ),
       ),
       checkboxTheme: CheckboxThemeData(
         side: BorderSide(color: colors.borderStrong, width: 1.4),
-        fillColor: WidgetStatePropertyAll<Color>(colors.primary),
-        checkColor: WidgetStatePropertyAll<Color>(colors.onPrimary),
+        fillColor: WidgetStatePropertyAll<Color>(colors.accent),
+        checkColor: WidgetStatePropertyAll<Color>(colors.onAccent),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
-          if (states.contains(WidgetState.selected)) return colors.onPrimary;
+          if (states.contains(WidgetState.selected)) return colors.onAccent;
           return colors.textMuted;
         }),
         trackColor: WidgetStateProperty.resolveWith<Color>((states) {
-          if (states.contains(WidgetState.selected)) return colors.primary;
+          if (states.contains(WidgetState.selected)) return colors.accent;
           return colors.borderStrong;
         }),
         trackOutlineColor: const WidgetStatePropertyAll<Color>(

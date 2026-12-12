@@ -41,11 +41,11 @@ class DialogFrame extends StatelessWidget {
             .clamp(220.0, 680.0);
 
     return Dialog(
-      backgroundColor: colors.surface,
+      backgroundColor: colors.background,
       surfaceTintColor: Colors.transparent,
       insetPadding: EdgeInsets.all(inset),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: colors.border),
       ),
       child: ConstrainedBox(

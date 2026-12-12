@@ -24,7 +24,16 @@ class SettingsSection extends StatelessWidget {
                 ?.copyWith(color: colors.textMuted, letterSpacing: 0.4),
           ),
           const SizedBox(height: 8),
-          child,
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: colors.border),
+            ),
+            child: child,
+          ),
         ],
       ),
     );

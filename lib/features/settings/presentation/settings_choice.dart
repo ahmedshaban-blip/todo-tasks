@@ -25,11 +25,11 @@ class SettingsChoice extends StatelessWidget {
       onSelected: (_) => onTap(),
       showCheckmark: false,
       labelStyle: textTheme.labelMedium?.copyWith(
-        color: selected ? colors.onPrimary : colors.textSecondary,
+        color: selected ? colors.onAccent : colors.textSecondary,
       ),
-      selectedColor: colors.primary,
-      backgroundColor: colors.background,
-      side: BorderSide(color: selected ? colors.primary : colors.border),
+      selectedColor: colors.accent,
+      backgroundColor: colors.surfaceSubtle,
+      side: BorderSide(color: selected ? colors.accent : colors.border),
     );
   }
 }

@@ -3,7 +3,13 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:todo_tasks/core/l10n/l10n.dart';
+import 'package:todo_tasks/core/theme/app_theme.dart';
 import 'package:todo_tasks/core/theme/app_typography.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/tasks/data/task_store_models.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 import '../../test/helpers.dart';
@@ -99,6 +105,8 @@ void main() {
     }
   });
 
+  settingsShots();
+
   for (final mode in _modes) {
     for (final locale in _locales) {
       final name = _name(mode, locale);
@@ -117,5 +125,73 @@ void main() {
         );
       });
     }
+  }
+}
+
+/// The settings sheet, on its own: the user's report was that it was still on
+/// the old design, so it gets its own picture rather than being trusted.
+void settingsShots() {
+  for (final mode in _modes) {
+    final name = 'brand_settings_${mode.name}';
+    testWidgets('screenshot $name', (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(824, 1830);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      final settings = AppSettings(
+        store: SettingsStore(dataDir: '/tmp/todo_tasks_screenshots'),
+        themeMode: mode,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.build(
+            brightness: mode == ThemeMode.dark
+                ? Brightness.dark
+                : Brightness.light,
+            arabic: false,
+          ),
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  onPressed: () => showSettingsDialog(
+                    context,
+                    settings: settings,
+                    dataDir: '/data/user/0/com.ahmedshaban.todotasks/files',
+                    loadBackups: () async => <BackupInfo>[
+                      BackupInfo(
+                        path: '/data/backups/todo_tasks-2026-12-08-1945.json',
+                        createdAt: DateTime(2026, 12, 8, 19, 45),
+                        taskCount: 10,
+                        sizeBytes: 4821,
+                      ),
+                    ],
+                    onBackupNow: () async {},
+                    onRestore: (String path) async {},
+                    onExport: () async {},
+                    onImport: () async {},
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('goldens/$name.png'),
+      );
+    });
   }
 }
