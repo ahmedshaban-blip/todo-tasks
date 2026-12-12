@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
 import 'package:todo_tasks/app/shell/presentation/palette_command.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// One line of the palette.
 class PaletteRow extends StatelessWidget {

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// A yes or no question, styled like the rest of the app instead of the platform
 /// dialog, so it mirrors correctly in Arabic.

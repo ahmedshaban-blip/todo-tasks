@@ -4,9 +4,9 @@ import 'package:todo_tasks/app/shell/presentation/sidebar_icon_action.dart';
 
 import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 class SidebarAccount extends StatelessWidget {
   const SidebarAccount({

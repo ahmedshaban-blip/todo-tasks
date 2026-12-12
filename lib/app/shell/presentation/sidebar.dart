@@ -4,10 +4,10 @@ import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/core/constants/app_info.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar_header.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar_parts.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar_views.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The desktop sidebar: the five views with live counts, the add button, and the
 /// language and theme switches. It mirrors to the right edge in Arabic because

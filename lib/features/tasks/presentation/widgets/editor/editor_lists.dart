@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// Tags as chips with an inline add field.
 

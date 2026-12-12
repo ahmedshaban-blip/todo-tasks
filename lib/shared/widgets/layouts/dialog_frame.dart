@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// Shared chrome for the app's dialogs: a title row, a scrolling body, and an
 /// optional footer of buttons. Using one frame keeps every dialog mirrored and

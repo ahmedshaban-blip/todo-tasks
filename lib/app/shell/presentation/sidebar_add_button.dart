@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/app/shell/presentation/cubit/sidebar_add_button_cubit.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 class SidebarAddButton extends StatefulWidget {
   const SidebarAddButton({super.key, required this.onPressed});

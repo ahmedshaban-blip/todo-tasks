@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/quick_add_preview_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_pills.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The one-line add field. It reads the date, priority and tags as you type and
 /// shows what it understood, so the guess is visible before it is saved.

@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/feedback/pill.dart';
 import 'package:todo_tasks/shared/widgets/feedback/priority_flag.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The pills under the quick-add field: what the line is about to create.
 /// Nothing is shown while the line is empty or says nothing usable.

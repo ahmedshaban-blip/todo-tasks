@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The round control that marks a task done, in progress, cancelled, or not
 /// started. It is the one place a task's state can be changed with one click.

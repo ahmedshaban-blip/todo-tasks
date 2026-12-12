@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_backup_history.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_section.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The backups: the newest one, a restore for it and the three before it, and
 /// the two file actions that leave the app's own data alone.

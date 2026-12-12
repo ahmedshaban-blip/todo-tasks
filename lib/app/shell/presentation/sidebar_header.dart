@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/constants/app_info.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The app's name and its one line, at the top of the sidebar.
 class SidebarHeader extends StatelessWidget {

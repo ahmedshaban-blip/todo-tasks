@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_fields.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_notice.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// The card: what the page is for, the two fields, and the two buttons.
 class SignInCard extends StatelessWidget {

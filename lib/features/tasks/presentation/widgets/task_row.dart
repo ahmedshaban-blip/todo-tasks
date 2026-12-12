@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
@@ -13,6 +12,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_meta.dar
 import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 class TaskRow extends StatefulWidget {
   const TaskRow({

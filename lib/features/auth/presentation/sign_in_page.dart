@@ -9,10 +9,10 @@ import 'package:todo_tasks/features/auth/domain/usecases/sign_in.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_error_text.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_card.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_header.dart';
 import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// Signing in, and making an account, in the app's own window rather than a
 /// browser: same palette, same type, mirrored with the interface language.

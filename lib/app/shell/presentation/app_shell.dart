@@ -20,7 +20,6 @@ import 'package:todo_tasks/app/di/app_scope.dart';
 import 'package:todo_tasks/app/router/app_router.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/app_settings_flutter.dart';
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
 import 'package:todo_tasks/app/shell/presentation/command_palette.dart';
@@ -39,6 +38,7 @@ import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.d
 import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
 import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 part 'app_shell_parts.dart';
 

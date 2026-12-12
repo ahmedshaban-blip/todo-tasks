@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 /// A small label with an icon, used for dates, statuses and counts on a row.
 class CountBadge extends StatelessWidget {
