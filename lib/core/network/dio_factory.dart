@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import 'package:todo_tasks/core/network/interceptors/auth_interceptor.dart';
 import 'package:todo_tasks/core/network/interceptors/logging_interceptor.dart';
 
 /// The app's HTTP client, configured once.
@@ -13,7 +14,11 @@ class DioFactory {
   /// The timeout the app has always used for a cloud call.
   static const Duration defaultTimeout = Duration(seconds: 20);
 
-  static Dio build({Duration timeout = defaultTimeout, bool log = false}) {
+  static Dio build({
+    Duration timeout = defaultTimeout,
+    bool log = false,
+    Future<String?> Function()? accessToken,
+  }) {
     final dio = Dio(
       BaseOptions(
         connectTimeout: timeout,
@@ -26,6 +31,9 @@ class DioFactory {
         headers: const <String, Object>{'accept': 'application/json'},
       ),
     );
+    if (accessToken != null) {
+      dio.interceptors.add(AuthInterceptor(accessToken: accessToken));
+    }
     if (log) dio.interceptors.add(const LoggingInterceptor());
     return dio;
   }

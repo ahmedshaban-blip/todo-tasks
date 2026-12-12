@@ -3,6 +3,11 @@ import 'dart:io';
 
 import 'package:get_it/get_it.dart';
 
+import 'package:dio/dio.dart';
+
+import 'package:todo_tasks/core/network/api_client.dart';
+import 'package:todo_tasks/core/network/dio_factory.dart';
+import 'package:todo_tasks/core/network/network_info.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/services/file_dialogs.dart';
 import 'package:todo_tasks/core/storage/app_paths.dart';
@@ -92,17 +97,30 @@ Future<AppBootstrap> configureDependencies() async {
     ..registerLazySingleton<AccountCache>(
       () => AccountCache(store: getIt(), state: getIt()),
     )
+    ..registerLazySingleton<NetworkInfo>(IoNetworkInfo.new)
+    // One client for the whole app: the timeout, the token and the logging all
+    // come from here, and the token is read from the same store the API layer
+    // uses, through the session that owns it.
+    ..registerLazySingleton<Dio>(
+      () => DioFactory.build(
+        accessToken: () async => getIt<TokenStore>().read().then(
+              (session) => session?.tokens.accessToken,
+            ),
+      ),
+    )
     ..registerLazySingleton<HttpCloudApi>(
       () => HttpCloudApi(
         baseUrl: () => CloudConfig.tryParse(getIt<AppSettings>().workerUrl) ??
             Uri(),
         clock: getIt(),
+        transport: DioHttpTransport(dio: getIt<Dio>()),
       ),
     )
+    ..registerLazySingleton<TokenStore>(SecureTokenStore.new)
     ..registerLazySingleton<CloudSession>(
       () => CloudSession(
         api: getIt(),
-        tokens: SecureTokenStore(),
+        tokens: getIt<TokenStore>(),
         clock: getIt(),
       ),
     )
