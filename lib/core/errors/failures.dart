@@ -69,8 +69,9 @@ Failure failureFrom(Object error) {
   if (error is RequestTimeoutException) return TimeoutFailure(error.message);
   if (error is NetworkException) return NetworkFailure(error.message);
   if (error is CacheException) return CacheFailure(error.message);
-  if (error is ServerException)
+  if (error is ServerException) {
     return ServerFailure(error.status, error.message);
+  }
   if (error is AppException) return UnexpectedFailure(error.message);
   return const UnexpectedFailure();
 }
