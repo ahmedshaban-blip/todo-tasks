@@ -115,14 +115,16 @@ depends on something that is no longer there.
 | `dart run tool/check_architecture.dart` | "Architecture rules hold." |
 | `dart format --set-exit-if-changed lib test tool` | clean |
 | Screenshot goldens | byte-identical through every structural phase; the only intended change was the version string in the settings footer |
-| `flutter build apk --release` (CI) | **not verified for this state**: GitHub Actions stopped starting jobs on this repository at 12:29 (jobs fail in 1-2s with no runner and no log; the repo's Actions minutes or spending limit is the likely cause). The last green CI build was 1.0.5+6 at commit 2b5dcb4. |
+| `flutter build apk --release` (CI, Android run 48989692052) | verified on commit 79ec541: analyze clean, 337 tests passed, architecture rules hold, APK built |
+| `flutter build windows --release` (CI, run 48989692010) | verified on commit 79ec541: analyze clean, 337 tests passed, the Windows exe and the installer built |
+| Runner-only failure found and fixed | the Windows workflow had `continue-on-error: true` on its test step, hiding two tests that assert POSIX paths and fail on a Windows runner; both now normalise the separator and the step gates the build again (2c0e681, 79ec541) |
 | `flutter build` locally | not possible: no Android SDK on the build machine, and the Windows target is not available on Linux |
 
 ## Known limitations
 
-1. **The build is not verified for the final state.** Everything up to and
-   including Phase 2 is verified by a green CI build; Phases 3 to 7 are
-   verified by analysis, tests and goldens only, because CI cannot start a job.
+1. **The build is verified on both targets** as of commit 79ec541 (Android run
+   48989692052, Windows run 48989692010), including the test step that used to
+   be allowed to fail on Windows.
 2. **Signing is still the CI debug key.** The repository workflow supports a
    release keystore through `ANDROID_KEYSTORE_BASE64` and
    `ANDROID_KEYSTORE_PASSWORD`, but the secrets are not set, so each build is
