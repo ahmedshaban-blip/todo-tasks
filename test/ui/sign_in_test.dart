@@ -50,7 +50,7 @@ void main() {
 
     await tester.pumpWidget(
       wrap(
-        SignInPage(cloud: h.services, settings: h.settings),
+        SignInPage(gateway: h.services.auth, settings: h.settings),
         locale: const Locale('ar'),
       ),
     );
@@ -78,7 +78,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -102,7 +102,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester, email: 'nobody@example.com');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -118,7 +118,7 @@ void main() {
     addTearDown(h.dispose);
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester, password: 'short');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -141,7 +141,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -166,7 +166,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -189,7 +189,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
@@ -208,7 +208,7 @@ void main() {
     addTearDown(h.dispose);
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await tester.tap(find.text('No account yet? Create one'));
     await tester.pumpAndSettle();
@@ -231,7 +231,7 @@ void main() {
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<bool>(
                     builder: (_) =>
-                        SignInPage(cloud: h.services, settings: h.settings),
+                        SignInPage(gateway: h.services.auth, settings: h.settings),
                   ),
                 ),
                 child: const Text('Open'),
@@ -403,7 +403,7 @@ void main() {
     expect(h.settings.hasWorkerUrl, isTrue);
 
     await tester.pumpWidget(
-      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+      wrap(SignInPage(gateway: h.services.auth, settings: h.settings)),
     );
     await tester.pumpAndSettle();
 

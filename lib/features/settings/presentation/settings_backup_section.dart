@@ -7,7 +7,7 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_backup_history.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_section.dart';
-import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
 
 
 /// The backups: the newest one, a restore for it and the three before it, and

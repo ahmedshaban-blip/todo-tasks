@@ -1,24 +1,10 @@
+export 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
 
-import 'package:path/path.dart' as p;
+
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 
-class BackupInfo {
-  const BackupInfo({
-    required this.path,
-    required this.createdAt,
-    required this.taskCount,
-    required this.sizeBytes,
-  });
-
-  final String path;
-  final DateTime createdAt;
-  final int taskCount;
-  final int sizeBytes;
-
-  String get fileName => p.basename(path);
-}
 
 class StoreLoadResult {
   const StoreLoadResult({required this.tasks, this.recoveredFrom});

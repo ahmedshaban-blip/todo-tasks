@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
 
 /// What the settings dialog itself holds while it is open: the backup list it
 /// loaded, and whether the worker URL field was saved or rejected.

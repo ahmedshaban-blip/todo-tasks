@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
 import 'package:todo_tasks/features/sync/data/account_cache.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
@@ -105,7 +105,7 @@ class SyncController extends ChangeNotifier {
   SyncController({
     required CloudApi api,
     required CloudSession session,
-    required TaskRepository repository,
+    required TasksRepository repository,
     required SyncStateStore stateStore,
     required AccountCache cache,
     Clock clock = const Clock(),
@@ -126,7 +126,7 @@ class SyncController extends ChangeNotifier {
 
   final CloudApi _api;
   final CloudSession _session;
-  final TaskRepository _repository;
+  final TasksRepository _repository;
   final SyncStateStore _stateStore;
   final AccountCache _cache;
   final Clock _clock;

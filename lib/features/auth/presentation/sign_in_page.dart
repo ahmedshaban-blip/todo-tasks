@@ -4,12 +4,12 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/app/di/cloud_services.dart';
-import 'package:todo_tasks/features/sync/domain/entities/models.dart';
+import 'package:todo_tasks/features/auth/domain/repositories/auth_gateway.dart';
+import 'package:todo_tasks/features/auth/domain/usecases/sign_in.dart';
+import 'package:todo_tasks/features/auth/presentation/sign_in_error_text.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
-import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_card.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_header.dart';
 import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
@@ -22,12 +22,12 @@ import 'package:todo_tasks/features/auth/presentation/cubit/sign_in_cubit.dart';
 class SignInPage extends StatefulWidget {
   const SignInPage({
     super.key,
-    required this.cloud,
+    required this.gateway,
     required this.settings,
     this.startWithRegistration = false,
   });
 
-  final CloudServices cloud;
+  final AuthGateway gateway;
   final AppSettings settings;
   final bool startWithRegistration;
 
@@ -63,34 +63,32 @@ class _SignInPageState extends State<SignInPage> {
     final email = _email.text.trim();
     final password = _password.text;
 
-    // The same rules the server applies, checked here so a typo does not need
-    // a round trip to be told about. The server is still the one that decides.
-    if (!email.contains('@') || !email.contains('.')) {
-      _cubit.failed(l10n.emailLooksWrong);
-      return;
-    }
-    if (password.length < 8) {
-      _cubit.failed(l10n.passwordTooShort);
-      return;
+    // The same rules the server applies, checked here first so a typo does not
+    // need a round trip to be told about. The server is still the one that
+    // decides.
+    switch (SignIn.validate(email: email, password: password)) {
+      case SignInProblem.emailLooksWrong:
+        _cubit.failed(l10n.emailLooksWrong);
+        return;
+      case SignInProblem.passwordTooShort:
+        _cubit.failed(l10n.passwordTooShort);
+        return;
+      case null:
+        break;
     }
 
     _cubit.started();
-
-    try {
-      if (_cubit.state.registering) {
-        await widget.cloud.sync.register(email: email, password: password);
-      } else {
-        await widget.cloud.sync.signIn(email: email, password: password);
-      }
-      if (!mounted) return;
+    final outcome = await SignIn(widget.gateway)(
+      email: email,
+      password: password,
+      registering: _cubit.state.registering,
+    );
+    if (!mounted) return;
+    if (outcome.isOk) {
       Navigator.of(context).pop(true);
-    } on CloudException catch (error) {
-      if (!mounted) return;
-      _cubit.stopped(cloudErrorText(l10n, error));
-    } on Object catch (error) {
-      if (!mounted) return;
-      _cubit.stopped(l10n.authUnknownError('$error'));
+      return;
     }
+    _cubit.stopped(signInErrorText(l10n, outcome.failure!));
   }
 
   void _switchMode() {
@@ -105,7 +103,7 @@ class _SignInPageState extends State<SignInPage> {
         builder: (context, page) {
           final colors = context.colors;
           final l10n = context.l10n;
-          final storageError = widget.cloud.session.storageError;
+          final storageError = widget.gateway.storageError;
 
           return Scaffold(
             backgroundColor: colors.background,

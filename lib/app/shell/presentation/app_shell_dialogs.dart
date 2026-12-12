@@ -87,7 +87,7 @@ class _ShellDialogs {
     final signedIn = await Navigator.of(_context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) => SignInPage(
-          cloud: cloud,
+          gateway: cloud.auth,
           settings: _shell._settings,
         ),
       ),
