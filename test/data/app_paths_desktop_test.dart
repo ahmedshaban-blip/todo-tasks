@@ -4,6 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:todo_tasks/core/storage/app_paths.dart';
 
+/// One separator, so a test that simulates another platform reads the same on
+/// a Windows runner as on a Linux one.
+String slashes(String path) => path.replaceAll(r'\\', '/');
+
 void main() {
   group('the folder each desktop platform uses', () {
     test('Windows keeps the tasks under LOCALAPPDATA', () async {
@@ -44,7 +48,7 @@ void main() {
         environment: <String, String>{'HOME': '/Users/ahmed'},
       );
       expect(
-        paths.dataDir,
+        slashes(paths.dataDir),
         '/Users/ahmed/Library/Application Support/${AppPaths.folderName}',
       );
     });

@@ -28,6 +28,10 @@ class FakePathProvider extends PathProviderPlatform
   }
 }
 
+/// One separator, so a test that simulates another platform reads the same on
+/// a Windows runner as on a Linux one.
+String slashes(String path) => path.replaceAll(r'\\', '/');
+
 void main() {
   late PathProviderPlatform originalProvider;
 
@@ -186,13 +190,13 @@ void main() {
         platform: AppPlatform.linux,
         environment: desktopEnvironment,
       );
-      expect(xdg.dataDir, p.join('/home/ahmed/.local/share', 'todo_tasks'));
+      expect(slashes(xdg.dataDir), '/home/ahmed/.local/share/todo_tasks');
 
       final home = await AppPaths.resolve(
         platform: AppPlatform.linux,
         environment: const <String, String>{'HOME': '/home/ahmed'},
       );
-      expect(home.dataDir, p.join('/home/ahmed/.local/share', 'todo_tasks'));
+      expect(slashes(home.dataDir), '/home/ahmed/.local/share/todo_tasks');
     });
 
     test('no desktop path asks the platform for anything', () async {
