@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/core/constants/app_info.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';

@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:todo_tasks/core/storage/atomic_file.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 
 /// Ties the local task file to one account.
 ///

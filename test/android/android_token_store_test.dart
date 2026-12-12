@@ -6,14 +6,15 @@ import 'package:flutter_secure_storage_platform_interface/flutter_secure_storage
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
-import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/datasources/token_store.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 import '../cloud/fakes.dart';
+import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 
 /// Stands in for the native side of `flutter_secure_storage`: on Android that
 /// is the Android Keystore, which a unit test cannot open. Everything above it

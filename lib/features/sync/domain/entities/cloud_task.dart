@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 

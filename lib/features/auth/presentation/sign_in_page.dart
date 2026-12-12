@@ -4,8 +4,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';

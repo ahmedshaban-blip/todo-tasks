@@ -1,4 +1,4 @@
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';

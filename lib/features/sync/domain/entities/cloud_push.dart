@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
+import 'package:meta/meta.dart';
 
-import 'package:todo_tasks/features/sync/data/cloud_task.dart';
+import 'package:todo_tasks/features/sync/domain/entities/cloud_task.dart';
 
 @immutable
 class PushItemResult {

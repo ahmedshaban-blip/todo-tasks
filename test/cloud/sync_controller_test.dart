@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 

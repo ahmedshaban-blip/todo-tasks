@@ -99,7 +99,7 @@ class _ShellContent extends StatelessWidget {
 Widget? _compactSyncChip(_ShellDialogs dialogs, CloudServices? cloud) {
   if (cloud == null) return null;
   return ListenableBuilder(
-    listenable: Listenable.merge(<Listenable>[cloud.session, cloud.sync]),
+    listenable: cloud.listenable,
     builder: (context, _) {
       if (cloud.session.user == null) return const SizedBox.shrink();
       return SyncStatusChip(

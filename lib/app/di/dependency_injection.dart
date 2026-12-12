@@ -15,15 +15,16 @@ import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/sync/data/account_cache.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
-import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/features/sync/data/datasources/token_store.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
+import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
+import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
 
 /// The one container the application registers into.
 final GetIt getIt = GetIt.instance;

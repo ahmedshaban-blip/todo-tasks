@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
-import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
+import 'package:todo_tasks/features/sync/data/datasources/token_store.dart';
 
 import 'fakes.dart';
+import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
 
 /// The token half of the cloud: when a token is refreshed, what happens when
 /// the server refuses, and what is kept on this computer afterwards.

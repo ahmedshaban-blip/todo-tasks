@@ -2,12 +2,13 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_tasks/features/sync/data/account_cache.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 import 'fakes.dart';
+import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 
 /// The local task file belongs to one account. These are the rules that keep
 /// one account's rows away from another account, and keep a signed-out app from

@@ -4,11 +4,11 @@ import 'dart:io';
 
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/network/api_client.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 
-import 'package:todo_tasks/features/sync/data/cloud_api.dart';
+import 'package:todo_tasks/features/sync/domain/repositories/cloud_gateway.dart';
 
-export 'package:todo_tasks/features/sync/data/cloud_api.dart';
+export 'package:todo_tasks/features/sync/domain/repositories/cloud_gateway.dart';
 
 part 'api_helpers.dart';
 

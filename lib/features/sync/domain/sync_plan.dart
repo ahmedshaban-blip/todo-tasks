@@ -1,5 +1,5 @@
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/domain/entities/sync_state.dart';
 
 /// What one step of a sync changed, and the bookkeeping that goes with it.
 

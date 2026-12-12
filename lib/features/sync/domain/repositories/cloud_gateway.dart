@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 
 /// What the app needs from the sync server, as the screens and the sync
 /// controller use it.

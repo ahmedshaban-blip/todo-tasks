@@ -4,7 +4,7 @@ import 'package:todo_tasks/app/di/dependency_injection.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';

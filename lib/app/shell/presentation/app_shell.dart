@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/services/clock.dart';
 import 'package:todo_tasks/core/utils/date_x.dart';
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/features/tasks/domain/quick_add_parser.dart';
 import 'package:todo_tasks/features/tasks/domain/usecases/quick_add_task.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';

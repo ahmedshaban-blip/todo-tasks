@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
@@ -26,7 +26,7 @@ class SettingsAccountPanel extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[cloud.session, cloud.sync]),
+      listenable: cloud.listenable,
       builder: (context, _) {
         final user = cloud.session.user;
         if (user == null) {

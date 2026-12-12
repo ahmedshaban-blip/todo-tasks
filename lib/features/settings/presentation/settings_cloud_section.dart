@@ -6,7 +6,7 @@ import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_account_panel.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_section.dart';
-import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/app/di/cloud_services.dart';
 
 /// The worker address and the account: the half of Settings that needs a
 /// network.

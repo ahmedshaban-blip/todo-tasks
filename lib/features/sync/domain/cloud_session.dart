@@ -1,9 +1,8 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:todo_tasks/core/services/clock.dart';
-import 'package:todo_tasks/features/sync/data/api.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
-import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/core/utils/listeners.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
+import 'package:todo_tasks/features/sync/domain/repositories/cloud_gateway.dart';
+import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
 
 /// Who is signed in, and how a request gets a token that still works.
 ///
@@ -11,7 +10,7 @@ import 'package:todo_tasks/features/sync/data/token_store.dart';
 /// it refreshes a stale token first, and if the server rejects a token anyway
 /// it refreshes once and tries again. A refused refresh ends the session
 /// instead of retrying forever, because only a new sign-in can fix that.
-class CloudSession extends ChangeNotifier {
+class CloudSession with Listeners {
   CloudSession({
     required CloudApi api,
     required TokenStore tokens,

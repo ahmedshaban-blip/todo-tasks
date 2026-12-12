@@ -8,9 +8,9 @@ import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart
 import 'package:todo_tasks/features/sync/data/account_cache.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
-import 'package:todo_tasks/features/sync/data/models.dart';
+import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 import 'package:todo_tasks/features/sync/domain/sync_engine.dart';
-import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 
 part 'sync_run.dart';
 part 'sync_account.dart';

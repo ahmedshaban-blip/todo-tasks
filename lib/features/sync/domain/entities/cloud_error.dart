@@ -1,5 +1,5 @@
 
-import 'package:todo_tasks/features/sync/data/cloud_task.dart';
+import 'package:todo_tasks/features/sync/domain/entities/cloud_task.dart';
 
 enum CloudErrorKind {
   /// No answer at all: no network, a refused connection, a timeout.
