@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/core/network/api_client.dart';
+import 'package:todo_tasks/core/network/dio_factory.dart';
 
 void main() {
   late HttpServer server;
@@ -39,7 +40,7 @@ void main() {
   });
 
   test('a POST carries the body, the headers and the answer back', () async {
-    final transport = IoHttpTransport();
+    final transport = DioHttpTransport();
     final reply = await transport.send(
       method: 'POST',
       url: base.resolve('/v1/tasks'),
@@ -60,7 +61,7 @@ void main() {
   });
 
   test('a GET sends no body', () async {
-    final reply = await IoHttpTransport().send(
+    final reply = await DioHttpTransport().send(
       method: 'GET',
       url: base.resolve('/v1/tasks'),
       headers: <String, String>{'accept': 'application/json'},
@@ -73,7 +74,7 @@ void main() {
   test('an error status is handed back, not thrown', () async {
     replyStatus = 401;
     replyBody = '{"error":"unauthorized"}';
-    final reply = await IoHttpTransport().send(
+    final reply = await DioHttpTransport().send(
       method: 'POST',
       url: base.resolve('/v1/session'),
       headers: const <String, String>{},
@@ -85,7 +86,7 @@ void main() {
   test('an empty answer is an empty string', () async {
     replyStatus = 204;
     replyBody = '';
-    final reply = await IoHttpTransport().send(
+    final reply = await DioHttpTransport().send(
       method: 'DELETE',
       url: base.resolve('/v1/tasks/1'),
       headers: const <String, String>{},
@@ -95,8 +96,12 @@ void main() {
   });
 
   test('the transport has a default timeout', () {
-    expect(IoHttpTransport().timeout, const Duration(seconds: 20));
-    expect(IoHttpTransport(timeout: const Duration(seconds: 3)).timeout,
-        const Duration(seconds: 3));
+    expect(DioHttpTransport().timeout, DioFactory.defaultTimeout);
+    expect(DioFactory.defaultTimeout, const Duration(seconds: 20));
+    expect(
+      DioHttpTransport(dio: DioFactory.build(timeout: const Duration(seconds: 3)))
+          .timeout,
+      const Duration(seconds: 3),
+    );
   });
 }

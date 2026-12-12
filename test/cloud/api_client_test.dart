@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
-import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/core/network/api_client.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 
 import 'fakes.dart';

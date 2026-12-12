@@ -5,7 +5,7 @@ import 'package:todo_tasks/features/sync/data/account_cache.dart';
 import 'package:todo_tasks/features/sync/data/api.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
-import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/core/network/api_client.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/sync/data/sync_state.dart';

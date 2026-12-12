@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:todo_tasks/core/services/clock.dart';
-import 'package:todo_tasks/features/sync/data/http_transport.dart';
+import 'package:todo_tasks/core/network/api_client.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
 
 import 'package:todo_tasks/features/sync/data/cloud_api.dart';
@@ -22,7 +22,7 @@ class HttpCloudApi implements CloudApi {
     required this.baseUrl,
     HttpTransport? transport,
     Clock clock = const Clock(),
-  })  : _transport = transport ?? IoHttpTransport(),
+  })  : _transport = transport ?? DioHttpTransport(),
         _clock = clock;
 
   final Uri Function() baseUrl;

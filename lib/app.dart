@@ -7,7 +7,8 @@ import 'package:todo_tasks/app/di/dependency_injection.dart';
 import 'package:todo_tasks/app/router/app_router.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
-import 'package:todo_tasks/theme/app_theme.dart';
+import 'package:todo_tasks/theme/dark_theme.dart';
+import 'package:todo_tasks/theme/light_theme.dart';
 
 class TodoTasksApp extends StatefulWidget {
   const TodoTasksApp({super.key, required this.dependencies});
@@ -42,14 +43,8 @@ class _TodoTasksAppState extends State<TodoTasksApp> {
             return MaterialApp.router(
               title: 'Todo Tasks',
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.build(
-                brightness: Brightness.light,
-                arabic: arabic,
-              ),
-              darkTheme: AppTheme.build(
-                brightness: Brightness.dark,
-                arabic: arabic,
-              ),
+              theme: lightTheme(arabic: arabic),
+              darkTheme: darkTheme(arabic: arabic),
               themeMode: settings.themeMode,
               locale: locale,
               supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
