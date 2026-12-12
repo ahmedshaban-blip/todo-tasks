@@ -40,6 +40,9 @@ jobs:
       - name: Test
         run: flutter test
 
+      - name: Check the architecture rules
+        run: dart run tool/check_architecture.dart
+
       - name: Build the release
         run: flutter build windows --release
 
