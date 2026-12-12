@@ -6,7 +6,7 @@ import 'package:todo_tasks/core/storage/app_paths.dart';
 
 /// One separator, so a test that simulates another platform reads the same on
 /// a Windows runner as on a Linux one.
-String slashes(String path) => path.replaceAll(r'\\', '/');
+String slashes(String path) => path.replaceAll('\\', '/');
 
 void main() {
   group('the folder each desktop platform uses', () {
