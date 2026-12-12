@@ -109,14 +109,14 @@ Future<AppBootstrap> configureDependencies() async {
     ..registerLazySingleton<Dio>(
       () => DioFactory.build(
         accessToken: () async => getIt<TokenStore>().read().then(
-              (session) => session?.tokens.accessToken,
-            ),
+          (session) => session?.tokens.accessToken,
+        ),
       ),
     )
     ..registerLazySingleton<HttpCloudApi>(
       () => HttpCloudApi(
-        baseUrl: () => CloudConfig.tryParse(getIt<AppSettings>().workerUrl) ??
-            Uri(),
+        baseUrl: () =>
+            CloudConfig.tryParse(getIt<AppSettings>().workerUrl) ?? Uri(),
         clock: getIt(),
         transport: DioHttpTransport(dio: getIt<Dio>()),
       ),

@@ -52,13 +52,15 @@ void main() {
       for (final import in _importsOf(file)) {
         if (import.startsWith('package:')) {
           problems.add('${file.path}: domain imports a package ($import)');
-        } else if (import.contains('/data/') || import.contains('/presentation/')) {
+        } else if (import.contains('/data/') ||
+            import.contains('/presentation/')) {
           problems.add('${file.path}: domain imports $import');
         }
       }
     }
     for (final file in _dartFiles('lib/features/$feature')) {
-      if (!file.path.contains('/data/') && !file.path.contains('/presentation/')) {
+      if (!file.path.contains('/data/') &&
+          !file.path.contains('/presentation/')) {
         continue;
       }
       for (final import in _importsOf(file)) {

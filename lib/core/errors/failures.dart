@@ -19,7 +19,7 @@ final class NetworkFailure extends Failure {
 /// The server answered, and the answer was a failure.
 final class ServerFailure extends Failure {
   const ServerFailure(this.status, [String? message])
-      : super(message ?? 'The server could not complete that.');
+    : super(message ?? 'The server could not complete that.');
 
   final int status;
 }
@@ -63,11 +63,14 @@ Failure failureFrom(Object error) {
   if (error is AuthorizationException) {
     return AuthorizationFailure(error.message);
   }
-  if (error is ValidationException) return ValidationFailure(error.message);
+  if (error is ValidationException) {
+    return ValidationFailure(error.message);
+  }
   if (error is RequestTimeoutException) return TimeoutFailure(error.message);
   if (error is NetworkException) return NetworkFailure(error.message);
   if (error is CacheException) return CacheFailure(error.message);
-  if (error is ServerException) return ServerFailure(error.status, error.message);
+  if (error is ServerException)
+    return ServerFailure(error.status, error.message);
   if (error is AppException) return UnexpectedFailure(error.message);
   return const UnexpectedFailure();
 }

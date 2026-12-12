@@ -13,6 +13,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../helpers.dart';
+
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 void main() {
@@ -52,12 +53,12 @@ void main() {
   );
 
   List<Task> seed() => <Task>[
-        lateTask,
-        todayTask,
-        tomorrowTask,
-        doneTask,
-        archivedTask,
-      ];
+    lateTask,
+    todayTask,
+    tomorrowTask,
+    doneTask,
+    archivedTask,
+  ];
 
   setUp(() async {
     harness = await createHarness(tasks: seed());
@@ -80,8 +81,9 @@ void main() {
   SidebarItem navItem(WidgetTester tester, String label) =>
       tester.widget<SidebarItem>(find.widgetWithText(SidebarItem, label));
 
-  testWidgets('the sidebar lists the five views with live counts',
-      (tester) async {
+  testWidgets('the sidebar lists the five views with live counts', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     for (final label in <String>[
@@ -91,8 +93,11 @@ void main() {
       'Overdue',
       'Archived',
     ]) {
-      expect(find.widgetWithText(SidebarItem, label), findsOneWidget,
-          reason: '$label should be in the sidebar');
+      expect(
+        find.widgetWithText(SidebarItem, label),
+        findsOneWidget,
+        reason: '$label should be in the sidebar',
+      );
     }
 
     // Today holds the late task and the one planned for today.
@@ -131,16 +136,18 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
-    final added = harness.repo.tasks
-        .firstWhere((Task task) => task.title == 'Book the flight');
+    final added = harness.repo.tasks.firstWhere(
+      (Task task) => task.title == 'Book the flight',
+    );
     expect(added.scheduledDate, DateTime(2026, 12, 8));
     expect(added.tags, <String>['travel']);
     expect(added.priority, TaskPriority.high);
     expect(find.widgetWithText(TaskRow, 'Book the flight'), findsOneWidget);
   });
 
-  testWidgets('the round control completes a task and the counts follow',
-      (tester) async {
+  testWidgets('the round control completes a task and the counts follow', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     final row = find.widgetWithText(TaskRow, 'Review the deck');
@@ -185,8 +192,9 @@ void main() {
     expect(find.widgetWithText(TaskRow, 'Review the deck'), findsOneWidget);
   });
 
-  testWidgets('the shell mirrors in Arabic and stays put in English',
-      (tester) async {
+  testWidgets('the shell mirrors in Arabic and stays put in English', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     final ltrSidebar = tester.getTopLeft(find.byType(Sidebar)).dx;
@@ -208,21 +216,26 @@ void main() {
     await tester.runAsync(arabic.dispose);
   });
 
-  testWidgets('a task keeps its own direction in either language',
-      (tester) async {
-    await tester.runAsync(() => harness.repo.add(
-          title: 'Write the release notes',
-          scheduledDate: DateTime(2026, 12, 8),
-        ));
-    await tester.runAsync(() => harness.repo.add(
-          title: 'اكتب ملاحظات الإصدار',
-          scheduledDate: DateTime(2026, 12, 8),
-        ));
+  testWidgets('a task keeps its own direction in either language', (
+    tester,
+  ) async {
+    await tester.runAsync(
+      () => harness.repo.add(
+        title: 'Write the release notes',
+        scheduledDate: DateTime(2026, 12, 8),
+      ),
+    );
+    await tester.runAsync(
+      () => harness.repo.add(
+        title: 'اكتب ملاحظات الإصدار',
+        scheduledDate: DateTime(2026, 12, 8),
+      ),
+    );
     await pumpApp(tester);
 
     Text textOf(String value) => tester.widget<Text>(
-          find.descendant(of: find.byType(TaskRow), matching: find.text(value)),
-        );
+      find.descendant(of: find.byType(TaskRow), matching: find.text(value)),
+    );
 
     expect(textOf('Write the release notes').textDirection, TextDirection.ltr);
     expect(textOf('اكتب ملاحظات الإصدار').textDirection, TextDirection.rtl);
@@ -230,14 +243,18 @@ void main() {
     final arabic = (await tester.runAsync(
       () => createHarness(tasks: seed(), language: AppLanguage.arabic),
     ))!;
-    await tester.runAsync(() => arabic.repo.add(
-          title: 'Write the release notes',
-          scheduledDate: DateTime(2026, 12, 8),
-        ));
-    await tester.runAsync(() => arabic.repo.add(
-          title: 'اكتب ملاحظات الإصدار',
-          scheduledDate: DateTime(2026, 12, 8),
-        ));
+    await tester.runAsync(
+      () => arabic.repo.add(
+        title: 'Write the release notes',
+        scheduledDate: DateTime(2026, 12, 8),
+      ),
+    );
+    await tester.runAsync(
+      () => arabic.repo.add(
+        title: 'اكتب ملاحظات الإصدار',
+        scheduledDate: DateTime(2026, 12, 8),
+      ),
+    );
 
     await tester.pumpWidget(const SizedBox());
     await pumpApp(tester, withHarness: arabic);
@@ -285,8 +302,9 @@ void main() {
     expect(navItem(tester, 'Overdue').selected, isTrue);
   });
 
-  testWidgets('the add button opens the editor and saves what is typed',
-      (tester) async {
+  testWidgets('the add button opens the editor and saves what is typed', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.widgetWithText(SidebarAddButton, 'Add task'));
@@ -302,8 +320,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(TaskEditorDialog), findsNothing);
-    final saved = harness.repo.tasks
-        .firstWhere((Task task) => task.title == 'Plan the week');
+    final saved = harness.repo.tasks.firstWhere(
+      (Task task) => task.title == 'Plan the week',
+    );
     expect(saved.scheduledDate, DateTime(2026, 12, 8));
     expect(find.widgetWithText(TaskRow, 'Plan the week'), findsOneWidget);
   });
@@ -321,25 +340,28 @@ void main() {
     expect(harness.repo.tasks.length, 5);
   });
 
-  testWidgets('a fresh start shows what an earlier session saved',
-      (tester) async {
+  testWidgets('a fresh start shows what an earlier session saved', (
+    tester,
+  ) async {
     // The harness writes these to disk first, then the app loads them the way
     // it would on a cold start. Real file work cannot finish inside a widget
     // test's clock, so it is set up outside it; the write-then-read round trip
     // itself is covered by test/data/task_repository_test.dart.
     final saved = (await tester.runAsync(
-      () => createHarness(tasks: <Task>[
-        makeTask(
-          id: 'saved',
-          title: 'Saved before the restart',
-          scheduled: DateTime(2026, 12, 8),
-        ),
-        makeTask(
-          id: 'saved-ar',
-          title: 'محفوظة من قبل',
-          scheduled: DateTime(2026, 12, 8),
-        ),
-      ]),
+      () => createHarness(
+        tasks: <Task>[
+          makeTask(
+            id: 'saved',
+            title: 'Saved before the restart',
+            scheduled: DateTime(2026, 12, 8),
+          ),
+          makeTask(
+            id: 'saved-ar',
+            title: 'محفوظة من قبل',
+            scheduled: DateTime(2026, 12, 8),
+          ),
+        ],
+      ),
     ))!;
 
     await pumpApp(tester, withHarness: saved);
@@ -354,12 +376,15 @@ void main() {
     await tester.runAsync(saved.dispose);
   });
 
-  testWidgets('a long mixed-script title wraps without overflowing',
-      (tester) async {
-    const title = 'اكتب التقرير السنوي عن مشروع Instinct Desktop 2026 '
+  testWidgets('a long mixed-script title wraps without overflowing', (
+    tester,
+  ) async {
+    const title =
+        'اكتب التقرير السنوي عن مشروع Instinct Desktop 2026 '
         'وأرسله إلى الفريق قبل نهاية الأسبوع مع الملاحظات';
     await tester.runAsync(
-      () => harness.repo.add(title: title, scheduledDate: DateTime(2026, 12, 8)),
+      () =>
+          harness.repo.add(title: title, scheduledDate: DateTime(2026, 12, 8)),
     );
     await pumpApp(tester);
 
@@ -367,8 +392,9 @@ void main() {
     expect(find.widgetWithText(TaskRow, title), findsOneWidget);
   });
 
-  testWidgets('the overdue view offers one click to move everything to today',
-      (tester) async {
+  testWidgets('the overdue view offers one click to move everything to today', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.widgetWithText(SidebarItem, 'Overdue'));
@@ -380,11 +406,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(harness.repo.byId('late')!.dueDate, DateTime(2026, 12, 8));
-    expect(TaskQueries.forView(
-      TaskView.overdue,
-      harness.repo.tasks,
-      harness.repo.today,
-    ), isEmpty);
+    expect(
+      TaskQueries.forView(
+        TaskView.overdue,
+        harness.repo.tasks,
+        harness.repo.today,
+      ),
+      isEmpty,
+    );
   });
 
   testWidgets('a click opens the task and shows all of it', (tester) async {
@@ -392,11 +421,13 @@ void main() {
         'Review the whole quarterly plan with the finance team, then send the corrected numbers to everyone before the deadline on Friday';
     const longNotes =
         'The figures in the first draft were taken before the refunds were booked, so every line needs checking against the ledger.';
-    await tester.runAsync(() => harness.repo.add(
-          title: longTitle,
-          notes: longNotes,
-          scheduledDate: DateTime(2026, 12, 8),
-        ));
+    await tester.runAsync(
+      () => harness.repo.add(
+        title: longTitle,
+        notes: longNotes,
+        scheduledDate: DateTime(2026, 12, 8),
+      ),
+    );
     await pumpApp(tester);
 
     await tester.tap(find.widgetWithText(TaskRow, longTitle));
@@ -405,9 +436,9 @@ void main() {
     expect(find.byType(TaskEditorDialog), findsOneWidget);
     // The whole title and the whole note are readable, not clipped to one line.
     Finder inDialog(String text) => find.descendant(
-          of: find.byType(TaskEditorDialog),
-          matching: find.text(text),
-        );
+      of: find.byType(TaskEditorDialog),
+      matching: find.text(text),
+    );
     expect(inDialog(longTitle), findsOneWidget);
     expect(inDialog(longNotes), findsOneWidget);
     final titleField = tester.widget<TextField>(
@@ -429,8 +460,9 @@ void main() {
     expect(harness.repo.byId('today')!.status, TaskStatus.done);
   });
 
-  testWidgets('hovering the add button keeps its label readable',
-      (tester) async {
+  testWidgets('hovering the add button keeps its label readable', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     final button = find.byType(SidebarAddButton);
@@ -468,8 +500,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the notification leaves on its own after four seconds',
-      (tester) async {
+  testWidgets('the notification leaves on its own after four seconds', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await markDone(tester, 'Review the deck');
 

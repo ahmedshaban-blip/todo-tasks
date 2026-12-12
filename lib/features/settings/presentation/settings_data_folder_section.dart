@@ -16,11 +16,11 @@ class SettingsDataFolderSection extends StatelessWidget {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
     return SettingsSection(
-  label: l10n.dataFolder(dataDir),
-  child: SelectableText(
-    dataDir,
-    style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
-  ),
-);
+      label: l10n.dataFolder(dataDir),
+      child: SelectableText(
+        dataDir,
+        style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+      ),
+    );
   }
 }

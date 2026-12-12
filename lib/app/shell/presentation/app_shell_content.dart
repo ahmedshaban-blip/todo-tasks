@@ -28,67 +28,72 @@ class _ShellContent extends StatelessWidget {
     final groups = _groupsFor(shell, visible);
     final selectedId = _effectiveSelection(shell, visible);
     return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            _Header(
-              title: shell._searching
-                  ? l10n.searchResultsFor(shell._query.trim())
-                  : DateLabels.view(shell._view, l10n),
-              subtitle: l10n.tasksCount(visible.length),
-              searchController: shell._searchController,
-              searchFocus: shell._searchFocus,
-              onSearchChanged: onSearchChanged,
-              onClearSearch: onClearSearch,
-              trailing: _bulkActionFor(
-                searching: shell._searching,
-                view: shell._view,
-                counts: repo.counts,
-                l10n: l10n,
-                onMoveAllOverdue: shell._actions.moveAllOverdueToToday,
-                onArchiveAllCompleted: shell._actions.archiveAllCompleted,
-              ),
-              syncChip: compact ? _compactSyncChip(shell._dialogs, cloud) : null,
-              compact: compact,
-              onOpenMenu: compact
-                  ? () => shell._scaffoldKey.currentState?.openDrawer()
-                  : null,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        _Header(
+          title: shell._searching
+              ? l10n.searchResultsFor(shell._query.trim())
+              : DateLabels.view(shell._view, l10n),
+          subtitle: l10n.tasksCount(visible.length),
+          searchController: shell._searchController,
+          searchFocus: shell._searchFocus,
+          onSearchChanged: onSearchChanged,
+          onClearSearch: onClearSearch,
+          trailing: _bulkActionFor(
+            searching: shell._searching,
+            view: shell._view,
+            counts: repo.counts,
+            l10n: l10n,
+            onMoveAllOverdue: shell._actions.moveAllOverdueToToday,
+            onArchiveAllCompleted: shell._actions.archiveAllCompleted,
+          ),
+          syncChip: compact ? _compactSyncChip(shell._dialogs, cloud) : null,
+          compact: compact,
+          onOpenMenu: compact
+              ? () => shell._scaffoldKey.currentState?.openDrawer()
+              : null,
+        ),
+        if (shell._showsQuickAdd)
+          QuickAddField(
+            today: repo.today,
+            focusNode: shell._quickAddFocus,
+            onSubmit: shell._actions.quickAdd,
+          ),
+        Expanded(
+          child: TaskListPage(
+            key: shell._listKey,
+            groups: groups,
+            today: repo.today,
+            selectedId: selectedId,
+            emptyState: _emptyStateFor(
+              searching: shell._searching,
+              view: shell._view,
+              l10n: l10n,
             ),
-            if (shell._showsQuickAdd)
-              QuickAddField(
-                today: repo.today,
-                focusNode: shell._quickAddFocus,
-                onSubmit: shell._actions.quickAdd,
-              ),
-            Expanded(
-              child: TaskListPage(
-                key: shell._listKey,
-                groups: groups,
-                today: repo.today,
-                selectedId: selectedId,
-                emptyState: _emptyStateFor(
-                  searching: shell._searching,
-                  view: shell._view,
-                  l10n: l10n,
-                ),
-                controller: shell._scrollController,
-                showHeaders: !shell._searching &&
-                    shell._view != TaskView.today &&
-                    shell._view != TaskView.overdue,
-                draggable: !compact &&
-                    !shell._searching &&
-                    shell._view == TaskView.upcoming,
-                onDropOnDay: !compact && shell._view == TaskView.upcoming && !shell._searching
-                    ? (day, taskId) => shell._actions.moveTaskToDay(taskId, day)
-                    : null,
-                onSelect: onSelect,
-                onOpen: shell._actions.openEditor,
-                onToggleDone: onToggleDone,
-                onAction: shell._actions.handleAction,
-              ),
-            ),
-            if (!compact) _StatusBar(taskCount: visible.length),
-          ],
-        );
+            controller: shell._scrollController,
+            showHeaders:
+                !shell._searching &&
+                shell._view != TaskView.today &&
+                shell._view != TaskView.overdue,
+            draggable:
+                !compact &&
+                !shell._searching &&
+                shell._view == TaskView.upcoming,
+            onDropOnDay:
+                !compact &&
+                    shell._view == TaskView.upcoming &&
+                    !shell._searching
+                ? (day, taskId) => shell._actions.moveTaskToDay(taskId, day)
+                : null,
+            onSelect: onSelect,
+            onOpen: shell._actions.openEditor,
+            onToggleDone: onToggleDone,
+            onAction: shell._actions.handleAction,
+          ),
+        ),
+        if (!compact) _StatusBar(taskCount: visible.length),
+      ],
+    );
   }
 }
 
@@ -114,7 +119,8 @@ List<Task> _visibleTasks(_AppShellState shell) => shell._searching
     ? TaskQueries.search(shell._repo.tasks, shell._query)
     : TaskQueries.forView(shell._view, shell._repo.tasks, shell._repo.today);
 
-List<TaskGroup> _groupsFor(_AppShellState shell, List<Task> visible) => shell._searching
+List<TaskGroup> _groupsFor(_AppShellState shell, List<Task> visible) =>
+    shell._searching
     ? <TaskGroup>[TaskGroup(day: null, tasks: visible)]
     : TaskQueries.group(shell._view, visible, shell._repo.today);
 

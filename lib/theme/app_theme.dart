@@ -23,20 +23,21 @@ class AppTheme {
     final textTheme = AppTypography.textTheme(colors: colors, arabic: arabic);
     final radius = AppRadius.cardRadius;
 
-    final scheme = ColorScheme.fromSeed(
-      seedColor: colors.accent,
-      brightness: brightness,
-    ).copyWith(
-      primary: colors.primary,
-      onPrimary: colors.onPrimary,
-      secondary: colors.accent,
-      onSecondary: colors.onAccent,
-      surface: colors.surface,
-      onSurface: colors.textPrimary,
-      error: colors.error,
-      onError: colors.onPrimary,
-      outline: colors.borderStrong,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: colors.accent,
+          brightness: brightness,
+        ).copyWith(
+          primary: colors.primary,
+          onPrimary: colors.onPrimary,
+          secondary: colors.accent,
+          onSecondary: colors.onAccent,
+          surface: colors.surface,
+          onSurface: colors.textPrimary,
+          error: colors.error,
+          onError: colors.onPrimary,
+          outline: colors.borderStrong,
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -58,8 +59,11 @@ class AppTheme {
       extensions: <ThemeExtension<dynamic>>[colors],
       visualDensity: VisualDensity.standard,
       iconTheme: IconThemeData(color: colors.textSecondary, size: 20),
-      inputDecorationTheme:
-          buildInputDecorationTheme(colors, textTheme, radius),
+      inputDecorationTheme: buildInputDecorationTheme(
+        colors,
+        textTheme,
+        radius,
+      ),
       textSelectionTheme: buildTextSelectionTheme(colors),
       checkboxTheme: buildCheckboxTheme(colors),
       switchTheme: buildSwitchTheme(colors),

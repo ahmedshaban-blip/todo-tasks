@@ -63,9 +63,7 @@ class _TagEditorState extends State<TagEditor> {
                       children: <Widget>[
                         Text(
                           '#$tag',
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
+                          style: Theme.of(context).textTheme.labelMedium
                               ?.copyWith(color: colors.textSecondary),
                         ),
                         const SizedBox(width: 2),

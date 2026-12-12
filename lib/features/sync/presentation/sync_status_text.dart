@@ -31,7 +31,9 @@ String syncStatusDetail(
       SyncFailure.offline => l10n.authOffline,
       SyncFailure.sessionEnded => l10n.authSessionEnded,
       SyncFailure.notConfigured => l10n.authNotConfigured,
-      _ => l10n.syncFailedBecause(detail == null || detail.isEmpty ? '?' : detail),
+      _ => l10n.syncFailedBecause(
+        detail == null || detail.isEmpty ? '?' : detail,
+      ),
     };
   }
   if (status.phase == SyncPhase.idle) {
@@ -64,16 +66,16 @@ String cloudErrorText(AppLocalizations l10n, CloudException error) {
     'token_expired' ||
     'invalid_token' ||
     'missing_token' ||
-    'signed_out' =>
-      l10n.authSessionEnded,
+    'signed_out' => l10n.authSessionEnded,
     'server_misconfigured' => l10n.authServerMisconfigured,
     'not_configured' => l10n.authNotConfigured,
     _ => switch (error.kind) {
-        CloudErrorKind.offline => l10n.authOffline,
-        CloudErrorKind.server => error.status == null
+      CloudErrorKind.offline => l10n.authOffline,
+      CloudErrorKind.server =>
+        error.status == null
             ? l10n.authUnknownError(error.message)
             : l10n.authServerError('${error.status}'),
-        _ => l10n.authUnknownError(error.message),
-      },
+      _ => l10n.authUnknownError(error.message),
+    },
   };
 }

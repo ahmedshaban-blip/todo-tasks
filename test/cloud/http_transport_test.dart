@@ -54,8 +54,10 @@ void main() {
     expect(seenMethod, 'POST');
     expect(seenBody, '{"title":"من الموبايل"}');
     expect(seenHeaders['authorization'], 'Bearer token');
-    expect(seenHeaders['content-length'],
-        utf8.encode('{"title":"من الموبايل"}').length.toString());
+    expect(
+      seenHeaders['content-length'],
+      utf8.encode('{"title":"من الموبايل"}').length.toString(),
+    );
     expect(reply.status, 200);
     expect(reply.body, '{"ok":true}');
   });
@@ -99,8 +101,9 @@ void main() {
     expect(DioHttpTransport().timeout, DioFactory.defaultTimeout);
     expect(DioFactory.defaultTimeout, const Duration(seconds: 20));
     expect(
-      DioHttpTransport(dio: DioFactory.build(timeout: const Duration(seconds: 3)))
-          .timeout,
+      DioHttpTransport(
+        dio: DioFactory.build(timeout: const Duration(seconds: 3)),
+      ).timeout,
       const Duration(seconds: 3),
     );
   });

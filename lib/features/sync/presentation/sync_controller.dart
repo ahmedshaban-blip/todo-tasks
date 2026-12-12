@@ -73,8 +73,7 @@ class SyncStatus {
 
   bool get isBusy => phase == SyncPhase.syncing;
 
-  bool get hasProblem =>
-      phase == SyncPhase.offline || phase == SyncPhase.error;
+  bool get hasProblem => phase == SyncPhase.offline || phase == SyncPhase.error;
 
   SyncStatus copyWith({
     SyncPhase? phase,
@@ -110,18 +109,20 @@ class SyncController extends ChangeNotifier {
     required AccountCache cache,
     Clock clock = const Clock(),
     SyncEngine engine = const SyncEngine(),
-  })  : _api = api,
-        _session = session,
-        _repository = repository,
-        _stateStore = stateStore,
-        _cache = cache,
-        _clock = clock,
-        _engine = engine {
+  }) : _api = api,
+       _session = session,
+       _repository = repository,
+       _stateStore = stateStore,
+       _cache = cache,
+       _clock = clock,
+       _engine = engine {
     _status = _session.isSignedIn
         ? const SyncStatus(phase: SyncPhase.idle)
         : const SyncStatus();
     _session.addListener(_onSessionChanged);
-    _repositoryChanges = _repository.changes.listen((_) => _onRepositoryChanged());
+    _repositoryChanges = _repository.changes.listen(
+      (_) => _onRepositoryChanged(),
+    );
   }
 
   final CloudApi _api;
@@ -174,12 +175,11 @@ class SyncController extends ChangeNotifier {
   Future<void> _adoptAndSync() => _actAdoptAndSync(this);
 
   /// Signs in, then binds the local copy to the account and syncs once.
-  Future<void> signIn({required String email, required String password}) => _actSignIn(this, email, password);
+  Future<void> signIn({required String email, required String password}) =>
+      _actSignIn(this, email, password);
 
-  Future<void> register({
-    required String email,
-    required String password,
-  }) => _actRegister(this, email, password);
+  Future<void> register({required String email, required String password}) =>
+      _actRegister(this, email, password);
 
   /// Signs out and removes the local copy, which is what the confirmation says
   /// it will do.
@@ -204,7 +204,8 @@ class SyncController extends ChangeNotifier {
 
   Future<void> _run() => _actRun(this);
 
-  SyncStatus _statusFromException(CloudException error, {int conflicts = 0}) => _actStatusFromException(this, error, conflicts);
+  SyncStatus _statusFromException(CloudException error, {int conflicts = 0}) =>
+      _actStatusFromException(this, error, conflicts);
 
   Future<void> _applyPlan(SyncPlan plan) => _actApplyPlan(this, plan);
 

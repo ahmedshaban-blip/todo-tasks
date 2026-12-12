@@ -14,17 +14,16 @@ extension TasksCubitEdits on TasksCubit {
     TaskPriority priority = TaskPriority.none,
     List<String> tags = const <String>[],
     List<ChecklistItem> checklist = const <ChecklistItem>[],
-  }) =>
-      repository.add(
-        title: title,
-        notes: notes,
-        scheduledDate: scheduledDate,
-        dueDate: dueDate,
-        status: status,
-        priority: priority,
-        tags: tags,
-        checklist: checklist,
-      );
+  }) => repository.add(
+    title: title,
+    notes: notes,
+    scheduledDate: scheduledDate,
+    dueDate: dueDate,
+    status: status,
+    priority: priority,
+    tags: tags,
+    checklist: checklist,
+  );
 
   Future<void> update(Task task) => repository.update(task);
 

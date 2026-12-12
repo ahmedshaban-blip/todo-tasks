@@ -70,7 +70,9 @@ void main() {
     archived,
   ];
 
-  List<String> ids(List<Task> tasks) => <String>[for (final task in tasks) task.id];
+  List<String> ids(List<Task> tasks) => <String>[
+    for (final task in tasks) task.id,
+  ];
 
   group('views', () {
     test('today holds what is scheduled or due today, and what is late', () {
@@ -171,7 +173,11 @@ void main() {
 
   test('priority decides the order inside a day', () {
     final low = makeTask(id: 'low', priority: TaskPriority.low, sortIndex: 1);
-    final high = makeTask(id: 'high', priority: TaskPriority.high, sortIndex: 9);
+    final high = makeTask(
+      id: 'high',
+      priority: TaskPriority.high,
+      sortIndex: 9,
+    );
     final none = makeTask(id: 'none', sortIndex: 2);
     final sorted = <Task>[low, high, none]..sort(TaskQueries.compare);
     expect(ids(sorted), <String>['high', 'low', 'none']);

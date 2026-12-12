@@ -54,114 +54,118 @@ class _TaskRowState extends State<TaskRow> {
     return BlocProvider<TaskRowCubit>.value(
       value: _hoveringCubit,
       child: BlocBuilder<TaskRowCubit, bool>(
-      builder: (context, hovering) {
-        final hovered = hovering;
+        builder: (context, hovering) {
+          final hovered = hovering;
 
-    final colors = context.colors;
-    // A narrow window is a phone, so the row is driven by a finger: targets
-    // grow and the actions stop depending on hover to be discoverable.
-    final touch = MediaQuery.sizeOf(context).width < AppSizes.compactBreakpoint;
-    final task = widget.task;
-    final late = TaskQueries.daysLate(task, widget.today);
-    final finished = task.isFinished;
+          final colors = context.colors;
+          // A narrow window is a phone, so the row is driven by a finger: targets
+          // grow and the actions stop depending on hover to be discoverable.
+          final touch =
+              MediaQuery.sizeOf(context).width < AppSizes.compactBreakpoint;
+          final task = widget.task;
+          final late = TaskQueries.daysLate(task, widget.today);
+          final finished = task.isFinished;
 
-    final row = MouseRegion(
-      onEnter: (_) => _hoveringCubit.enter(),
-      onExit: (_) => _hoveringCubit.leave(),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        // One click opens the task: a long title and its notes are then shown
-        // in full instead of being read off a narrow row.
-        onTap: () {
-          widget.onSelect();
-          widget.onOpen();
-        },
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 120),
-          margin: const EdgeInsetsDirectional.only(bottom: 4),
-          padding: const EdgeInsetsDirectional.fromSTEB(8, 10, 8, 10),
-          decoration: BoxDecoration(
-            color: widget.selected
-                ? colors.selected
-                : hovered
-                    ? colors.hover
-                    : colors.surface,
-            borderRadius: AppRadius.cardRadius,
-            border: Border.all(
-              color: widget.selected
-                  ? colors.focusRing.withValues(alpha: 0.65)
-                  : hovered
-                      ? colors.border
-                      : Colors.transparent,
-              width: widget.selected ? 1.4 : 1,
-            ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              StatusCircle(
-                task: task,
-                isOverdue: late > 0,
-                hitSize: touch ? 44 : null,
-                onTap: () {
-                  widget.onSelect();
-                  widget.onToggleDone();
-                },
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Column(
+          final row = MouseRegion(
+            onEnter: (_) => _hoveringCubit.enter(),
+            onExit: (_) => _hoveringCubit.leave(),
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              // One click opens the task: a long title and its notes are then shown
+              // in full instead of being read off a narrow row.
+              onTap: () {
+                widget.onSelect();
+                widget.onOpen();
+              },
+              behavior: HitTestBehavior.opaque,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 120),
+                margin: const EdgeInsetsDirectional.only(bottom: 4),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 10, 8, 10),
+                decoration: BoxDecoration(
+                  color: widget.selected
+                      ? colors.selected
+                      : hovered
+                      ? colors.hover
+                      : colors.surface,
+                  borderRadius: AppRadius.cardRadius,
+                  border: Border.all(
+                    color: widget.selected
+                        ? colors.focusRing.withValues(alpha: 0.65)
+                        : hovered
+                        ? colors.border
+                        : Colors.transparent,
+                    width: widget.selected ? 1.4 : 1,
+                  ),
+                ),
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    BidiText(
-                      task.title,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: finished
-                                ? colors.textMuted
-                                : colors.textPrimary,
-                            decoration: finished
-                                ? TextDecoration.lineThrough
-                                : TextDecoration.none,
-                            decorationColor: colors.textMuted,
-                          ),
+                    StatusCircle(
+                      task: task,
+                      isOverdue: late > 0,
+                      hitSize: touch ? 44 : null,
+                      onTap: () {
+                        widget.onSelect();
+                        widget.onToggleDone();
+                      },
                     ),
-                    if (task.notes.trim().isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(top: 3),
-                        child: BidiText(
-                          task.notes.trim().replaceAll('\n', ' '),
-                          maxLines: 1,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(color: colors.textMuted),
-                        ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          BidiText(
+                            task.title,
+                            style: Theme.of(context).textTheme.bodyLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: finished
+                                      ? colors.textMuted
+                                      : colors.textPrimary,
+                                  decoration: finished
+                                      ? TextDecoration.lineThrough
+                                      : TextDecoration.none,
+                                  decorationColor: colors.textMuted,
+                                ),
+                          ),
+                          if (task.notes.trim().isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(top: 3),
+                              child: BidiText(
+                                task.notes.trim().replaceAll('\n', ' '),
+                                maxLines: 1,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: colors.textMuted),
+                              ),
+                            ),
+                          TaskRowMeta(task: task, today: widget.today),
+                        ],
                       ),
-                    TaskRowMeta(task: task, today: widget.today),
+                    ),
+                    const SizedBox(width: 6),
+                    TaskRowMenu(
+                      task: task,
+                      onAction: widget.onAction,
+                      touch: touch,
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(width: 6),
-              TaskRowMenu(task: task, onAction: widget.onAction, touch: touch),
-            ],
-          ),
-        ),
-      ),
-    );
+            ),
+          );
 
-    if (!widget.draggable) return row;
+          if (!widget.draggable) return row;
 
-    return Draggable<String>(
-      data: task.id,
-      feedback: Material(
-        color: Colors.transparent,
-        child: TaskDragFeedback(title: task.title),
-      ),
-      childWhenDragging: Opacity(opacity: 0.35, child: row),
-      child: row,
-    );
+          return Draggable<String>(
+            data: task.id,
+            feedback: Material(
+              color: Colors.transparent,
+              child: TaskDragFeedback(title: task.title),
+            ),
+            childWhenDragging: Opacity(opacity: 0.35, child: row),
+            child: row,
+          );
         },
       ),
     );

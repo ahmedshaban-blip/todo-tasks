@@ -5,7 +5,11 @@ import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 class LanguageButton extends StatelessWidget {
-  const LanguageButton({super.key, required this.locale, required this.onChange});
+  const LanguageButton({
+    super.key,
+    required this.locale,
+    required this.onChange,
+  });
 
   final Locale? locale;
   final ValueChanged<Locale?> onChange;
@@ -24,10 +28,7 @@ class LanguageButton extends StatelessWidget {
       tooltip: l10n.language,
       onSelected: onChange,
       itemBuilder: (context) => <PopupMenuEntry<Locale?>>[
-        PopupMenuItem<Locale?>(
-          value: null,
-          child: Text(l10n.themeSystem),
-        ),
+        PopupMenuItem<Locale?>(value: null, child: Text(l10n.themeSystem)),
         const PopupMenuItem<Locale?>(
           value: Locale('en'),
           child: Text('English'),
@@ -54,9 +55,7 @@ class LanguageButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall
+                style: Theme.of(context).textTheme.labelSmall
                     ?.copyWith(color: colors.textSecondary),
               ),
             ),

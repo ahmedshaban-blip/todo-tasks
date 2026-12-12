@@ -123,9 +123,9 @@ void main() {
     });
 
     test('the default export lands in the exports folder', () async {
-      final file = await store.exportToDefaultLocation(
-        <Task>[makeTask(id: 'a')],
-      );
+      final file = await store.exportToDefaultLocation(<Task>[
+        makeTask(id: 'a'),
+      ]);
       expect(file.path, contains('exports'));
       expect(await file.exists(), isTrue);
     });

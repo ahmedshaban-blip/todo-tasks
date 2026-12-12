@@ -46,113 +46,98 @@ class SignInCard extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
-    
-    
+
     final errorText = error;
-    
-    
-    
-    
-    
-    
+
     Future<void> submit() async => onSubmit();
     final void Function() switchMode = onSwitchMode;
 
     return Container(
-  padding: const EdgeInsetsDirectional.fromSTEB(24, 22, 24, 22),
-  decoration: BoxDecoration(
-    color: colors.surface,
-    borderRadius: BorderRadius.circular(14),
-    border: Border.all(color: colors.border),
-  ),
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: <Widget>[
-      BidiText(
-        registering ? l10n.registerTitle : l10n.signInTitle,
-        style: textTheme.headlineSmall,
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 22, 24, 22),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: colors.border),
       ),
-      const SizedBox(height: 6),
-      BidiText(
-        registering
-            ? l10n.registerSubtitle
-            : l10n.signInSubtitle,
-        softWrap: true,
-        style: textTheme.bodySmall
-            ?.copyWith(color: colors.textSecondary),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          BidiText(
+            registering ? l10n.registerTitle : l10n.signInTitle,
+            style: textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 6),
+          BidiText(
+            registering ? l10n.registerSubtitle : l10n.signInSubtitle,
+            softWrap: true,
+            style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+          ),
+          const SizedBox(height: 20),
+          if (workerMissing) ...<Widget>[
+            SignInNotice(
+              icon: Icons.settings_ethernet,
+              message: l10n.authNotConfigured,
+              color: colors.warning,
+              background: colors.warningSubtle,
+            ),
+            const SizedBox(height: 14),
+          ],
+          if (storageError != null) ...<Widget>[
+            SignInNotice(
+              icon: Icons.lock_outline,
+              message: l10n.syncStorageUnavailable,
+              color: colors.warning,
+              background: colors.warningSubtle,
+            ),
+            const SizedBox(height: 14),
+          ],
+          if (errorText != null) ...<Widget>[
+            SignInNotice(
+              icon: Icons.error_outline_rounded,
+              message: errorText,
+              color: colors.error,
+              background: colors.errorSubtle,
+            ),
+            const SizedBox(height: 14),
+          ],
+          SignInFields(
+            busy: busy,
+            email: email,
+            password: password,
+            emailFocus: emailFocus,
+            passwordFocus: passwordFocus,
+            showPassword: showPassword,
+            onSubmit: submit,
+            onTogglePassword: onTogglePassword,
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+            ),
+            onPressed: busy ? null : () => unawaited(submit()),
+            child: busy
+                ? SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: colors.onPrimary,
+                    ),
+                  )
+                : Text(registering ? l10n.registerAction : l10n.signInAction),
+          ),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: busy ? null : switchMode,
+            child: Text(
+              registering ? l10n.switchToSignIn : l10n.switchToRegister,
+            ),
+          ),
+        ],
       ),
-      const SizedBox(height: 20),
-      if (workerMissing) ...<Widget>[
-        SignInNotice(
-          icon: Icons.settings_ethernet,
-          message: l10n.authNotConfigured,
-          color: colors.warning,
-          background: colors.warningSubtle,
-        ),
-        const SizedBox(height: 14),
-      ],
-      if (storageError != null) ...<Widget>[
-        SignInNotice(
-          icon: Icons.lock_outline,
-          message: l10n.syncStorageUnavailable,
-          color: colors.warning,
-          background: colors.warningSubtle,
-        ),
-        const SizedBox(height: 14),
-      ],
-      if (errorText != null) ...<Widget>[
-        SignInNotice(
-          icon: Icons.error_outline_rounded,
-          message: errorText,
-          color: colors.error,
-          background: colors.errorSubtle,
-        ),
-        const SizedBox(height: 14),
-      ],
-      SignInFields(
-        busy: busy,
-        email: email,
-        password: password,
-        emailFocus: emailFocus,
-        passwordFocus: passwordFocus,
-        showPassword: showPassword,
-        onSubmit: submit,
-        onTogglePassword: onTogglePassword,
-      ),
-      const SizedBox(height: 20),
-      FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: colors.primary,
-          foregroundColor: colors.onPrimary,
-          padding: const EdgeInsets.symmetric(vertical: 14),
-        ),
-        onPressed: busy ? null : () => unawaited(submit()),
-        child: busy
-            ? SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: colors.onPrimary,
-                ),
-              )
-            : Text(
-                registering
-                    ? l10n.registerAction
-                    : l10n.signInAction,
-              ),
-      ),
-      const SizedBox(height: 6),
-      TextButton(
-        onPressed: busy ? null : switchMode,
-        child: Text(
-          registering
-              ? l10n.switchToSignIn
-              : l10n.switchToRegister,
-        ),
-      ),
-    ],
-  ),
-);
+    );
   }
 }

@@ -17,8 +17,10 @@ void main() {
     });
 
     test('in three days', () {
-      expect(parse('review the deck in 3 days').scheduledDate,
-          DateTime(2026, 12, 11));
+      expect(
+        parse('review the deck in 3 days').scheduledDate,
+        DateTime(2026, 12, 11),
+      );
     });
 
     test('next week and next month', () {
@@ -34,10 +36,14 @@ void main() {
     });
 
     test('an explicit date', () {
-      expect(parse('pay rent 2026-12-20').scheduledDate,
-          DateTime(2026, 12, 20));
-      expect(parse('pay rent 20 December').scheduledDate,
-          DateTime(2026, 12, 20));
+      expect(
+        parse('pay rent 2026-12-20').scheduledDate,
+        DateTime(2026, 12, 20),
+      );
+      expect(
+        parse('pay rent 20 December').scheduledDate,
+        DateTime(2026, 12, 20),
+      );
       expect(parse('pay rent dec 20').scheduledDate, DateTime(2026, 12, 20));
     });
 
@@ -62,8 +68,10 @@ void main() {
     });
 
     test('بعد بكرة', () {
-      expect(parse('سلم التقرير بعد بكرة').scheduledDate,
-          DateTime(2026, 12, 10));
+      expect(
+        parse('سلم التقرير بعد بكرة').scheduledDate,
+        DateTime(2026, 12, 10),
+      );
     });
 
     test('بعد ٣ أيام with Arabic-Indic digits', () {
@@ -73,15 +81,21 @@ void main() {
     });
 
     test('بعد 3 ايام with ASCII digits', () {
-      expect(parse('اشتري لبن بعد 3 ايام').scheduledDate,
-          DateTime(2026, 12, 11));
+      expect(
+        parse('اشتري لبن بعد 3 ايام').scheduledDate,
+        DateTime(2026, 12, 11),
+      );
     });
 
     test('الأسبوع الجاي and الشهر الجاي', () {
-      expect(parse('راجع الخطة الأسبوع الجاي').scheduledDate,
-          DateTime(2026, 12, 15));
-      expect(parse('راجع الخطة الشهر الجاي').scheduledDate,
-          DateTime(2027, 1, 7));
+      expect(
+        parse('راجع الخطة الأسبوع الجاي').scheduledDate,
+        DateTime(2026, 12, 15),
+      );
+      expect(
+        parse('راجع الخطة الشهر الجاي').scheduledDate,
+        DateTime(2027, 1, 7),
+      );
     });
 
     test('weekday names', () {
@@ -92,8 +106,10 @@ void main() {
 
     test('an explicit Arabic date', () {
       expect(parse('تقرير 15 ديسمبر').scheduledDate, DateTime(2026, 12, 15));
-      expect(parse('تقرير 15 ديسمبر 2027').scheduledDate,
-          DateTime(2027, 12, 15));
+      expect(
+        parse('تقرير 15 ديسمبر 2027').scheduledDate,
+        DateTime(2027, 12, 15),
+      );
     });
 
     test('a due date written with مستحق', () {

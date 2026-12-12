@@ -8,10 +8,26 @@ class ArabicText {
   /// Arabic-Indic and Eastern Arabic-Indic digits to ASCII, so a number typed
   /// on an Arabic keyboard matches the same number typed on a Latin one.
   static const Map<String, String> _digitMap = <String, String>{
-    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
-    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
-    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
-    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+    '٠': '0',
+    '١': '1',
+    '٢': '2',
+    '٣': '3',
+    '٤': '4',
+    '٥': '5',
+    '٦': '6',
+    '٧': '7',
+    '٨': '8',
+    '٩': '9',
+    '۰': '0',
+    '۱': '1',
+    '۲': '2',
+    '۳': '3',
+    '۴': '4',
+    '۵': '5',
+    '۶': '6',
+    '۷': '7',
+    '۸': '8',
+    '۹': '9',
   };
 
   static String toLatinDigits(String input) {
@@ -24,8 +40,9 @@ class ArabicText {
     return buffer.toString();
   }
 
-  static final RegExp _tashkeel =
-      RegExp('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+  static final RegExp _tashkeel = RegExp(
+    '[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]',
+  );
   static final RegExp _alef = RegExp('[أإآٱ]');
   static final RegExp _spaces = RegExp(r'\s+');
 

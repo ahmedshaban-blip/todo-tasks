@@ -41,7 +41,6 @@ class PushItemResult {
 }
 
 @immutable
-
 class PushResult {
   const PushResult({required this.results, this.serverTime});
 

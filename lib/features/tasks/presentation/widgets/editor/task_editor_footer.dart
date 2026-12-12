@@ -14,22 +14,22 @@ class TaskEditorFooter extends StatelessWidget {
     final colors = context.colors;
     final l10n = context.l10n;
     return Row(
-  children: <Widget>[
-    const Spacer(),
-    TextButton(
-      onPressed: () => Navigator.of(context).pop(),
-      child: Text(l10n.cancel),
-    ),
-    const SizedBox(width: 8),
-    FilledButton(
-      style: FilledButton.styleFrom(
-        backgroundColor: colors.primary,
-        foregroundColor: colors.onPrimary,
-      ),
-      onPressed: onSave,
-      child: Text(l10n.save),
-    ),
-  ],
-);
+      children: <Widget>[
+        const Spacer(),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        const SizedBox(width: 8),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: colors.primary,
+            foregroundColor: colors.onPrimary,
+          ),
+          onPressed: onSave,
+          child: Text(l10n.save),
+        ),
+      ],
+    );
   }
 }

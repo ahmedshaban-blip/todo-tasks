@@ -17,39 +17,41 @@ class SidebarHeader extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-  padding: const EdgeInsetsDirectional.fromSTEB(18, 20, 18, 16),
-  child: Row(
-    children: <Widget>[
-      ClipRRect(
-        borderRadius: AppRadius.smallRadius,
-        child: Image.asset(
-          'assets/icon/app_icon.png',
-          width: 30,
-          height: 30,
-          filterQuality: FilterQuality.medium,
-        ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              AppInfo.name,
-              style: textTheme.titleMedium
-                  ?.copyWith(color: colors.textPrimary),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 20, 18, 16),
+      child: Row(
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: AppRadius.smallRadius,
+            child: Image.asset(
+              'assets/icon/app_icon.png',
+              width: 30,
+              height: 30,
+              filterQuality: FilterQuality.medium,
             ),
-            BidiText(
-              l10n.appTagline,
-              maxLines: 1,
-              style: textTheme.labelSmall
-                  ?.copyWith(color: colors.textMuted),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  AppInfo.name,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                ),
+                BidiText(
+                  l10n.appTagline,
+                  maxLines: 1,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    ],
-  ),
-);
+    );
   }
 }

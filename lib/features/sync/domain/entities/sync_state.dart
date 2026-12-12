@@ -53,13 +53,13 @@ class SyncState {
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'ownerUserId': ownerUserId,
-        'ownerEmail': ownerEmail,
-        'cursor': cursor,
-        'syncedUpdatedAt': syncedUpdatedAt,
-        'knownIds': knownIds.toList()..sort(),
-        'lastSyncedAt': lastSyncedAt?.toUtc().toIso8601String(),
-      };
+    'ownerUserId': ownerUserId,
+    'ownerEmail': ownerEmail,
+    'cursor': cursor,
+    'syncedUpdatedAt': syncedUpdatedAt,
+    'knownIds': knownIds.toList()..sort(),
+    'lastSyncedAt': lastSyncedAt?.toUtc().toIso8601String(),
+  };
 
   factory SyncState.fromJson(Map<String, Object?> json) {
     final stamps = <String, int>{};

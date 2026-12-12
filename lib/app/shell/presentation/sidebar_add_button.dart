@@ -28,67 +28,71 @@ class _SidebarAddButtonState extends State<SidebarAddButton> {
     return BlocProvider<SidebarAddButtonCubit>.value(
       value: _cubit,
       child: BlocBuilder<SidebarAddButtonCubit, SidebarAddButtonState>(
-      builder: (context, state) {
+        builder: (context, state) {
+          final colors = context.colors;
+          final l10n = context.l10n;
+          // The fill comes from the palette's own primary pair, so the label keeps
+          // its contrast on hover and while pressed. No overlay is painted on top:
+          // an overlay is what made the label unreadable before.
+          final Color fill;
+          if (state.pressed) {
+            fill = Color.alphaBlend(colors.pressedOverlay, colors.primaryHover);
+          } else if (state.hovering) {
+            fill = colors.primaryHover;
+          } else {
+            fill = colors.primary;
+          }
 
-
-    final colors = context.colors;
-    final l10n = context.l10n;
-    // The fill comes from the palette's own primary pair, so the label keeps
-    // its contrast on hover and while pressed. No overlay is painted on top:
-    // an overlay is what made the label unreadable before.
-    final Color fill;
-    if (state.pressed) {
-      fill = Color.alphaBlend(colors.pressedOverlay, colors.primaryHover);
-    } else if (state.hovering) {
-      fill = colors.primaryHover;
-    } else {
-      fill = colors.primary;
-    }
-
-    return Tooltip(
-      message: '${l10n.newTask} - Ctrl+N',
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        onEnter: (_) => _cubit.enter(),
-        onExit: (_) => _cubit.leave(),
-        child: Material(
-          color: fill,
-          borderRadius: BorderRadius.circular(10),
-          child: InkWell(
-            onTap: widget.onPressed,
-            onHighlightChanged: _cubit.press,
-            hoverColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            splashColor: Colors.transparent,
-            borderRadius: BorderRadius.circular(10),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-              child: Row(
-                children: <Widget>[
-                  Icon(Icons.add_rounded, size: 18, color: colors.onPrimary),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.addTask,
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
-                          ?.copyWith(color: colors.onPrimary),
+          return Tooltip(
+            message: '${l10n.newTask} - Ctrl+N',
+            child: MouseRegion(
+              cursor: SystemMouseCursors.click,
+              onEnter: (_) => _cubit.enter(),
+              onExit: (_) => _cubit.leave(),
+              child: Material(
+                color: fill,
+                borderRadius: BorderRadius.circular(10),
+                child: InkWell(
+                  onTap: widget.onPressed,
+                  onHighlightChanged: _cubit.press,
+                  hoverColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  splashColor: Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        Icon(
+                          Icons.add_rounded,
+                          size: 18,
+                          color: colors.onPrimary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.addTask,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: colors.onPrimary),
+                          ),
+                        ),
+                        Text(
+                          'Ctrl+N',
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: colors.onPrimary.withValues(alpha: 0.75),
+                              ),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    'Ctrl+N',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: colors.onPrimary.withValues(alpha: 0.75),
-                        ),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
+          );
         },
       ),
     );

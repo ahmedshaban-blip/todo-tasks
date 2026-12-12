@@ -28,60 +28,60 @@ class SettingsBackupHistory extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-// Older backups keep a restore link of their own, so an earlier
-// state is still reachable without a new primary action.
-for (final backup in backups.skip(1).take(3))
-  Padding(
-    padding: const EdgeInsetsDirectional.only(top: 4),
-    child: LayoutBuilder(
-      builder: (context, constraints) {
-        final when = Row(
-          children: <Widget>[
-            Icon(Icons.history,
-                size: 14, color: colors.textMuted),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                '${DateNames.fullDate(backup.createdAt, arabic: context.isArabicInterface)}'
-                ' · ${_time(backup.createdAt)} · '
-                '${l10n.tasksCount(backup.taskCount)}',
-                style: textTheme.bodySmall
-                    ?.copyWith(color: colors.textSecondary),
-              ),
+        // Older backups keep a restore link of their own, so an earlier
+        // state is still reachable without a new primary action.
+        for (final backup in backups.skip(1).take(3))
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 4),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final when = Row(
+                  children: <Widget>[
+                    Icon(Icons.history, size: 14, color: colors.textMuted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        '${DateNames.fullDate(backup.createdAt, arabic: context.isArabicInterface)}'
+                        ' · ${_time(backup.createdAt)} · '
+                        '${l10n.tasksCount(backup.taskCount)}',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+                final restore = TextButton(
+                  onPressed: () async {
+                    await onRestore(backup.path);
+                    await onChanged();
+                  },
+                  child: Text(l10n.restoreBackup),
+                );
+                // On a phone the date and the restore link cannot share
+                // a line without one of them being pushed past the
+                // edge, so the link gets its own line under the date.
+                if (constraints.maxWidth < 480) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      when,
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: restore,
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  children: <Widget>[
+                    Expanded(child: when),
+                    restore,
+                  ],
+                );
+              },
             ),
-          ],
-        );
-        final restore = TextButton(
-          onPressed: () async {
-            await onRestore(backup.path);
-            await onChanged();
-          },
-          child: Text(l10n.restoreBackup),
-        );
-        // On a phone the date and the restore link cannot share
-        // a line without one of them being pushed past the
-        // edge, so the link gets its own line under the date.
-        if (constraints.maxWidth < 480) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              when,
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: restore,
-              ),
-            ],
-          );
-        }
-        return Row(
-          children: <Widget>[
-            Expanded(child: when),
-            restore,
-          ],
-        );
-      },
-    ),
-  ),
+          ),
       ],
     );
   }

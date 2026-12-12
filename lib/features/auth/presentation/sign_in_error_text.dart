@@ -16,16 +16,16 @@ String signInErrorText(AppLocalizations l10n, SignInFailure failure) {
     'token_expired' ||
     'invalid_token' ||
     'missing_token' ||
-    'signed_out' =>
-      l10n.authSessionEnded,
+    'signed_out' => l10n.authSessionEnded,
     'server_misconfigured' => l10n.authServerMisconfigured,
     'not_configured' => l10n.authNotConfigured,
     _ => switch (failure.kind) {
-        SignInFailureKind.offline => l10n.authOffline,
-        SignInFailureKind.server => failure.status == null
+      SignInFailureKind.offline => l10n.authOffline,
+      SignInFailureKind.server =>
+        failure.status == null
             ? l10n.authUnknownError(failure.message)
             : l10n.authServerError('${failure.status}'),
-        _ => l10n.authUnknownError(failure.message),
-      },
+      _ => l10n.authUnknownError(failure.message),
+    },
   };
 }

@@ -14,10 +14,10 @@ enum AppLanguage {
   final String code;
 
   static AppLanguage fromCode(Object? raw) => switch (raw) {
-        'ar' => arabic,
-        'en' => english,
-        _ => system,
-      };
+    'ar' => arabic,
+    'en' => english,
+    _ => system,
+  };
 }
 
 /// The theme choice, in the domain's own words: Flutter's `ThemeMode` is a
@@ -28,10 +28,10 @@ enum AppThemeMode {
   dark;
 
   static AppThemeMode fromName(Object? raw) => switch (raw) {
-        'light' => light,
-        'dark' => dark,
-        _ => system,
-      };
+    'light' => light,
+    'dark' => dark,
+    _ => system,
+  };
 }
 
 /// User preferences: interface language, theme, the auto-archive rule, and the
@@ -44,12 +44,12 @@ class AppSettings with Listeners {
     bool autoArchiveEnabled = true,
     int autoArchiveDays = 30,
     String workerUrl = CloudConfig.defaultWorkerUrl,
-  })  : _store = store,
-        _language = language,
-        _themeMode = themeMode,
-        _autoArchiveEnabled = autoArchiveEnabled,
-        _autoArchiveDays = autoArchiveDays,
-        _workerUrl = workerUrl;
+  }) : _store = store,
+       _language = language,
+       _themeMode = themeMode,
+       _autoArchiveEnabled = autoArchiveEnabled,
+       _autoArchiveDays = autoArchiveDays,
+       _workerUrl = workerUrl;
 
   final SettingsRepository _store;
 
@@ -91,7 +91,8 @@ class AppSettings with Listeners {
       autoArchiveDays: values['autoArchiveDays'] is num
           ? (values['autoArchiveDays']! as num).toInt().clamp(1, 365)
           : 30,
-      workerUrl: values['workerUrl'] is String &&
+      workerUrl:
+          values['workerUrl'] is String &&
               (values['workerUrl']! as String).trim().isNotEmpty
           ? values['workerUrl']! as String
           : CloudConfig.defaultWorkerUrl,

@@ -96,8 +96,7 @@ class AppRouter {
   /// The sign-in screen, pushed as a page rather than shown as a dialog: it is
   /// the one place the app asks for a password, and it gets the room.
   static Future<bool?> signIn(BuildContext context, {required Widget page}) {
-    return Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(builder: (_) => page),
-    );
+    return Navigator.of(context)
+        .push<bool>(MaterialPageRoute<bool>(builder: (_) => page));
   }
 }

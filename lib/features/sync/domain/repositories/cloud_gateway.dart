@@ -1,10 +1,14 @@
 import 'dart:async';
+
 import 'package:todo_tasks/features/sync/domain/entities/models.dart';
 
 /// What the app needs from the sync server, as the screens and the sync
 /// controller use it.
 abstract class CloudApi {
-  Future<AuthResult> register({required String email, required String password});
+  Future<AuthResult> register({
+    required String email,
+    required String password,
+  });
 
   Future<AuthResult> login({required String email, required String password});
 

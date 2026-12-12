@@ -86,10 +86,7 @@ class _ShellDialogs {
     if (cloud == null) return;
     final signedIn = await AppRouter.signIn(
       _context,
-      page: SignInPage(
-        gateway: cloud.auth,
-        settings: _shell._settings,
-      ),
+      page: SignInPage(gateway: cloud.auth, settings: _shell._settings),
     );
     if (signedIn == true && cloud.session.user != null) {
       toast(_l10n.signInSucceeded(cloud.session.user!.email));
@@ -163,7 +160,8 @@ class _ShellDialogs {
 
   Future<void> importTasks() => _actImportTasks(this);
 
-  Future<_ImportMode?> _askImportMode(int count) => _actAskImportMode(this, count);
+  Future<_ImportMode?> _askImportMode(int count) =>
+      _actAskImportMode(this, count);
 
   List<PaletteCommand> paletteCommands() => _actPaletteCommands(this);
 

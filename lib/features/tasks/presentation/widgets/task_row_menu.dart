@@ -6,7 +6,8 @@ import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 
 class TaskRowMenu extends StatelessWidget {
-  const TaskRowMenu({super.key, 
+  const TaskRowMenu({
+    super.key,
     required this.task,
     required this.onAction,
     this.touch = false,
@@ -36,9 +37,7 @@ class TaskRowMenu extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               label,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
+              style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: color ?? colors.textPrimary),
             ),
           ],
@@ -62,29 +61,60 @@ class TaskRowMenu extends StatelessWidget {
           item(TaskAction.edit, Icons.edit_outlined, l10n.edit),
           if (!task.isArchived) ...<PopupMenuEntry<TaskAction>>[
             if (task.status != TaskStatus.inProgress)
-              item(TaskAction.startProgress, Icons.timelapse_rounded,
-                  l10n.markInProgress),
+              item(
+                TaskAction.startProgress,
+                Icons.timelapse_rounded,
+                l10n.markInProgress,
+              ),
             if (task.status != TaskStatus.done)
-              item(TaskAction.markDone, Icons.check_circle_outline, l10n.markDone),
+              item(
+                TaskAction.markDone,
+                Icons.check_circle_outline,
+                l10n.markDone,
+              ),
             if (task.status != TaskStatus.cancelled)
-              item(TaskAction.markCancelled, Icons.block_rounded,
-                  l10n.markCancelled),
+              item(
+                TaskAction.markCancelled,
+                Icons.block_rounded,
+                l10n.markCancelled,
+              ),
             if (task.status != TaskStatus.notStarted)
-              item(TaskAction.markNotStarted, Icons.radio_button_unchecked,
-                  l10n.markNotStarted),
+              item(
+                TaskAction.markNotStarted,
+                Icons.radio_button_unchecked,
+                l10n.markNotStarted,
+              ),
             const PopupMenuDivider(),
-            item(TaskAction.moveToToday, Icons.today_outlined, l10n.moveToToday),
-            item(TaskAction.moveToTomorrow, Icons.event_available_outlined,
-                l10n.moveToTomorrow),
-            item(TaskAction.pickDate, Icons.calendar_month_outlined,
-                l10n.pickDate),
+            item(
+              TaskAction.moveToToday,
+              Icons.today_outlined,
+              l10n.moveToToday,
+            ),
+            item(
+              TaskAction.moveToTomorrow,
+              Icons.event_available_outlined,
+              l10n.moveToTomorrow,
+            ),
+            item(
+              TaskAction.pickDate,
+              Icons.calendar_month_outlined,
+              l10n.pickDate,
+            ),
             const PopupMenuDivider(),
             item(TaskAction.archive, Icons.archive_outlined, l10n.archive),
           ],
           if (task.isArchived)
-            item(TaskAction.unarchive, Icons.unarchive_outlined, l10n.unarchive),
-          item(TaskAction.delete, Icons.delete_outline, l10n.delete,
-              color: colors.error),
+            item(
+              TaskAction.unarchive,
+              Icons.unarchive_outlined,
+              l10n.unarchive,
+            ),
+          item(
+            TaskAction.delete,
+            Icons.delete_outline,
+            l10n.delete,
+            color: colors.error,
+          ),
         ],
       ),
     );

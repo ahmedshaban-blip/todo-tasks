@@ -22,8 +22,8 @@ class HttpCloudApi implements CloudApi {
     required this.baseUrl,
     HttpTransport? transport,
     Clock clock = const Clock(),
-  })  : _transport = transport ?? DioHttpTransport(),
-        _clock = clock;
+  }) : _transport = transport ?? DioHttpTransport(),
+       _clock = clock;
 
   final Uri Function() baseUrl;
   final HttpTransport _transport;
@@ -36,7 +36,10 @@ class HttpCloudApi implements CloudApi {
     required String email,
     required String password,
   }) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'POST',
       '/api/auth/register',
       body: <String, Object?>{'email': email, 'password': password},
@@ -49,7 +52,10 @@ class HttpCloudApi implements CloudApi {
     required String email,
     required String password,
   }) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'POST',
       '/api/auth/login',
       body: <String, Object?>{'email': email, 'password': password},
@@ -59,7 +65,10 @@ class HttpCloudApi implements CloudApi {
 
   @override
   Future<AuthResult> refresh({required String refreshToken}) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'POST',
       '/api/auth/refresh',
       body: <String, Object?>{'refreshToken': refreshToken},
@@ -69,7 +78,10 @@ class HttpCloudApi implements CloudApi {
 
   @override
   Future<void> logout({required String refreshToken}) async {
-    await _sendHttp(_transport, baseUrl, _clock, 
+    await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'POST',
       '/api/auth/logout',
       body: <String, Object?>{'refreshToken': refreshToken},
@@ -82,14 +94,14 @@ class HttpCloudApi implements CloudApi {
     int cursor = 0,
     int limit = 200,
   }) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'GET',
       '/api/tasks',
       accessToken: accessToken,
-      query: <String, String>{
-        'cursor': '$cursor',
-        'limit': '$limit',
-      },
+      query: <String, String>{'cursor': '$cursor', 'limit': '$limit'},
     );
     final raw = body['tasks'];
     if (raw is! List) {
@@ -115,7 +127,10 @@ class HttpCloudApi implements CloudApi {
     required String accessToken,
     required List<CloudTask> tasks,
   }) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'POST',
       '/api/sync',
       accessToken: accessToken,
@@ -134,7 +149,8 @@ class HttpCloudApi implements CloudApi {
     return PushResult(
       results: <PushItemResult>[
         for (final entry in raw)
-          if (entry is Map) PushItemResult.fromJson(entry.cast<String, Object?>()),
+          if (entry is Map)
+            PushItemResult.fromJson(entry.cast<String, Object?>()),
       ],
       serverTime: DateTime.tryParse((body['serverTime'] as String?) ?? ''),
     );
@@ -145,7 +161,10 @@ class HttpCloudApi implements CloudApi {
     required String accessToken,
     required String id,
   }) async {
-    final body = await _sendHttp(_transport, baseUrl, _clock, 
+    final body = await _sendHttp(
+      _transport,
+      baseUrl,
+      _clock,
       'DELETE',
       '/api/tasks/${Uri.encodeComponent(id)}',
       accessToken: accessToken,
@@ -161,16 +180,11 @@ class HttpCloudApi implements CloudApi {
     return _parseTask(raw.cast<String, Object?>());
   }
 
-
-
-
-
   static CloudException _offline() => const CloudException(
-        kind: CloudErrorKind.offline,
-        code: 'offline',
-        message: 'No connection to the server.',
-      );
-
+    kind: CloudErrorKind.offline,
+    code: 'offline',
+    message: 'No connection to the server.',
+  );
 
   static CloudErrorKind _kindFor(int status) {
     if (status == 401 || status == 403) return CloudErrorKind.unauthorized;

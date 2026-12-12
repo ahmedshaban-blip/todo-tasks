@@ -66,8 +66,7 @@ SnackBarThemeData buildSnackBarTheme(
 ) {
   return SnackBarThemeData(
     backgroundColor: colors.surfaceRaised,
-    contentTextStyle:
-        textTheme.bodyMedium?.copyWith(color: colors.textPrimary),
+    contentTextStyle: textTheme.bodyMedium?.copyWith(color: colors.textPrimary),
     actionTextColor: colors.accent,
     behavior: SnackBarBehavior.floating,
     elevation: 0,

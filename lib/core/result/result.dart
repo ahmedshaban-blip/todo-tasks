@@ -10,33 +10,32 @@ sealed class Result<T> {
 
   /// The value, or null when this is a failure.
   T? get valueOrNull => switch (this) {
-        Ok<T>(:final value) => value,
-        Err<T>() => null,
-      };
+    Ok<T>(:final value) => value,
+    Err<T>() => null,
+  };
 
   /// The failure, or null when this succeeded.
   Failure? get failureOrNull => switch (this) {
-        Ok<T>() => null,
-        Err<T>(:final failure) => failure,
-      };
+    Ok<T>() => null,
+    Err<T>(:final failure) => failure,
+  };
 
   bool get isOk => this is Ok<T>;
 
   /// Runs [next] on the value, keeps the failure as it is.
   Result<R> map<R>(R Function(T value) next) => switch (this) {
-        Ok<T>(:final value) => Ok<R>(next(value)),
-        Err<T>(:final failure) => Err<R>(failure),
-      };
+    Ok<T>(:final value) => Ok<R>(next(value)),
+    Err<T>(:final failure) => Err<R>(failure),
+  };
 
   /// Collapses both sides into one value.
   R fold<R>({
     required R Function(T value) ok,
     required R Function(Failure failure) err,
-  }) =>
-      switch (this) {
-        Ok<T>(:final value) => ok(value),
-        Err<T>(:final failure) => err(failure),
-      };
+  }) => switch (this) {
+    Ok<T>(:final value) => ok(value),
+    Err<T>(:final failure) => err(failure),
+  };
 }
 
 final class Ok<T> extends Result<T> {

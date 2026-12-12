@@ -14,21 +14,23 @@ void main() {
   final ten = DateTime(2026, 12, 8, 10, 0);
   final eleven = DateTime(2026, 12, 8, 11, 0);
 
-  TaskPage page(List<CloudTask> tasks, {int cursor = 5, bool hasMore = false}) =>
-      TaskPage(tasks: tasks, cursor: cursor, hasMore: hasMore);
+  TaskPage page(
+    List<CloudTask> tasks, {
+    int cursor = 5,
+    bool hasMore = false,
+  }) => TaskPage(tasks: tasks, cursor: cursor, hasMore: hasMore);
 
   SyncState stateWith({
     int cursor = 0,
     Map<String, int> stamps = const <String, int>{},
     Set<String> known = const <String>{},
-  }) =>
-      SyncState(
-        ownerUserId: 'u_ahmed',
-        ownerEmail: 'ahmed@example.com',
-        cursor: cursor,
-        syncedUpdatedAt: stamps,
-        knownIds: known,
-      );
+  }) => SyncState(
+    ownerUserId: 'u_ahmed',
+    ownerEmail: 'ahmed@example.com',
+    cursor: cursor,
+    syncedUpdatedAt: stamps,
+    knownIds: known,
+  );
 
   group('pulling', () {
     test('adds a task the server has and this computer does not', () {
@@ -44,13 +46,14 @@ void main() {
       expect(plan.tasks.single.title, 'From the server');
       expect(plan.added, 1);
       expect(plan.state.knownIds, contains('t1'));
-      expect(plan.state.syncedUpdatedAt['t1'],
-          nine.millisecondsSinceEpoch);
+      expect(plan.state.syncedUpdatedAt['t1'], nine.millisecondsSinceEpoch);
     });
 
     test('keeps the copy edited here when it is the newer one', () {
       final plan = engine.applyPull(
-        local: <Task>[syncedTask(id: 't1', title: 'Edited here', updatedAt: ten)],
+        local: <Task>[
+          syncedTask(id: 't1', title: 'Edited here', updatedAt: ten),
+        ],
         state: stateWith(known: <String>{'t1'}),
         page: page(<CloudTask>[
           remoteTask(syncedTask(id: 't1', title: 'Older', updatedAt: nine)),
@@ -60,8 +63,10 @@ void main() {
       expect(plan.tasks.single.title, 'Edited here');
       expect(plan.updated, 0);
       // Still different from what the server agreed to, so it goes up next.
-      expect(engine.pendingPush(local: plan.tasks, state: plan.state),
-          hasLength(1));
+      expect(
+        engine.pendingPush(local: plan.tasks, state: plan.state),
+        hasLength(1),
+      );
     });
 
     test('takes the server copy when the server is the newer one', () {
@@ -83,7 +88,10 @@ void main() {
         local: <Task>[syncedTask(id: 't1', updatedAt: nine)],
         state: stateWith(known: <String>{'t1'}),
         page: page(<CloudTask>[
-          remoteTask(syncedTask(id: 't1', updatedAt: ten), deletedAt: ten),
+          remoteTask(
+            syncedTask(id: 't1', updatedAt: ten),
+            deletedAt: ten,
+          ),
         ]),
       );
 
@@ -97,7 +105,10 @@ void main() {
         local: <Task>[syncedTask(id: 't1', updatedAt: eleven)],
         state: stateWith(known: <String>{'t1'}),
         page: page(<CloudTask>[
-          remoteTask(syncedTask(id: 't1', updatedAt: ten), deletedAt: ten),
+          remoteTask(
+            syncedTask(id: 't1', updatedAt: ten),
+            deletedAt: ten,
+          ),
         ]),
       );
 
@@ -116,8 +127,10 @@ void main() {
       );
 
       expect(plan.tasks, isEmpty);
-      expect(engine.pendingDeletes(local: plan.tasks, state: plan.state),
-          <String>['t1']);
+      expect(
+        engine.pendingDeletes(local: plan.tasks, state: plan.state),
+        <String>['t1'],
+      );
     });
 
     test('moves the cursor to the page it applied', () {
@@ -167,8 +180,11 @@ void main() {
 
     test('a row edited while the push was in flight is not overwritten', () {
       final sent = syncedTask(id: 't1', title: 'Sent', updatedAt: nine);
-      final editedHere =
-          syncedTask(id: 't1', title: 'Edited after sending', updatedAt: ten);
+      final editedHere = syncedTask(
+        id: 't1',
+        title: 'Edited after sending',
+        updatedAt: ten,
+      );
 
       final plan = engine.applyPush(
         local: <Task>[editedHere],
@@ -178,8 +194,10 @@ void main() {
       );
 
       expect(plan.tasks.single.title, 'Edited after sending');
-      expect(engine.pendingPush(local: plan.tasks, state: plan.state),
-          hasLength(1));
+      expect(
+        engine.pendingPush(local: plan.tasks, state: plan.state),
+        hasLength(1),
+      );
     });
 
     test('a conflict keeps the server copy and counts it', () {
@@ -189,15 +207,17 @@ void main() {
       final plan = engine.applyPush(
         local: <Task>[here],
         state: stateWith(known: <String>{'t1'}),
-        result: PushResult(results: <PushItemResult>[
-          PushItemResult(
-            id: 't1',
-            applied: false,
-            task: remoteTask(there),
-            error: 'conflict',
-            message: 'The server has a newer copy of this task.',
-          ),
-        ]),
+        result: PushResult(
+          results: <PushItemResult>[
+            PushItemResult(
+              id: 't1',
+              applied: false,
+              task: remoteTask(there),
+              error: 'conflict',
+              message: 'The server has a newer copy of this task.',
+            ),
+          ],
+        ),
         pushed: <String, Task>{'t1': here},
       );
 
@@ -212,22 +232,26 @@ void main() {
       final plan = engine.applyPush(
         local: <Task>[here],
         state: stateWith(),
-        result: const PushResult(results: <PushItemResult>[
-          PushItemResult(
-            id: 't1',
-            applied: false,
-            error: 'invalid_title',
-            message: 'A task needs a title.',
-          ),
-        ]),
+        result: const PushResult(
+          results: <PushItemResult>[
+            PushItemResult(
+              id: 't1',
+              applied: false,
+              error: 'invalid_title',
+              message: 'A task needs a title.',
+            ),
+          ],
+        ),
         pushed: <String, Task>{'t1': here},
       );
 
       expect(plan.rejected, <String>['A task needs a title.']);
       expect(plan.conflicts, 0);
       expect(plan.tasks.single.id, 't1');
-      expect(engine.pendingPush(local: plan.tasks, state: plan.state),
-          hasLength(1));
+      expect(
+        engine.pendingPush(local: plan.tasks, state: plan.state),
+        hasLength(1),
+      );
     });
 
     test('a confirmed delete forgets the row', () {
@@ -240,8 +264,10 @@ void main() {
 
       expect(plan.state.knownIds, isEmpty);
       expect(plan.state.syncedUpdatedAt, isEmpty);
-      expect(engine.pendingDeletes(local: const <Task>[], state: plan.state),
-          isEmpty);
+      expect(
+        engine.pendingDeletes(local: const <Task>[], state: plan.state),
+        isEmpty,
+      );
     });
   });
 }

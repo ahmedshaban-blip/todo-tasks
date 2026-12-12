@@ -126,8 +126,6 @@ class AppColorTokens extends ThemeExtension<AppColorTokens>
 
   static AppColorTokens of(Brightness brightness) =>
       brightness == Brightness.dark ? dark : light;
-
-
 }
 
 extension AppColorsContext on BuildContext {

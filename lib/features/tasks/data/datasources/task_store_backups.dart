@@ -3,7 +3,6 @@ part of 'task_store.dart';
 /// The backup and transfer half of the store: the file on disk is the same
 /// one the store owns, so these stay in the same library.
 extension TaskStoreBackups on TaskStore {
-
   /// A dated copy of the current data, kept in `backups/`.
   Future<BackupInfo?> backupNow(List<Task> tasks) async {
     if (tasks.isEmpty) return null;
@@ -54,12 +53,14 @@ extension TaskStoreBackups on TaskStore {
       try {
         final text = await file.readAsString();
         final tasks = TaskCodec.decode(text);
-        infos.add(BackupInfo(
-          path: file.path,
-          createdAt: TaskCodec.savedAt(text) ?? (await file.lastModified()),
-          taskCount: tasks.length,
-          sizeBytes: await file.length(),
-        ));
+        infos.add(
+          BackupInfo(
+            path: file.path,
+            createdAt: TaskCodec.savedAt(text) ?? (await file.lastModified()),
+            taskCount: tasks.length,
+            sizeBytes: await file.length(),
+          ),
+        );
       } on FormatException {
         continue;
       } on FileSystemException {

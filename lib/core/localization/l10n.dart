@@ -9,5 +9,6 @@ extension AppLocalizationsContext on BuildContext {
 
   /// True when the interface is Arabic. Note that this is about the *interface*;
   /// the direction of a task's own text comes from the text itself.
-  bool get isArabicInterface => Localizations.localeOf(this).languageCode == 'ar';
+  bool get isArabicInterface =>
+      Localizations.localeOf(this).languageCode == 'ar';
 }

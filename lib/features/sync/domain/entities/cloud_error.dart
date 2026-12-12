@@ -1,4 +1,3 @@
-
 import 'package:todo_tasks/features/sync/domain/entities/cloud_task.dart';
 
 enum CloudErrorKind {
@@ -48,13 +47,17 @@ class CloudException implements Exception {
   /// A token problem the refresh step can fix. A wrong password is not one.
   bool get isTokenProblem =>
       kind == CloudErrorKind.unauthorized &&
-      const <String>{'missing_token', 'token_expired', 'invalid_token'}
-          .contains(code);
+      const <String>{
+        'missing_token',
+        'token_expired',
+        'invalid_token',
+      }.contains(code);
 
   /// True when the session is over and only a new sign-in helps.
   bool get endsSession =>
       kind == CloudErrorKind.unauthorized && !isTokenProblem;
 
   @override
-  String toString() => 'CloudException($code${status == null ? '' : ', $status'})';
+  String toString() =>
+      'CloudException($code${status == null ? '' : ', $status'})';
 }

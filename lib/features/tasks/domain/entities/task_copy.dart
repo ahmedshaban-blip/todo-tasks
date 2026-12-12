@@ -29,8 +29,9 @@ extension TaskCopy on Task {
       scheduledDate: clearScheduledDate
           ? null
           : DateX.dateOnlyOrNull(scheduledDate ?? this.scheduledDate),
-      dueDate:
-          clearDueDate ? null : DateX.dateOnlyOrNull(dueDate ?? this.dueDate),
+      dueDate: clearDueDate
+          ? null
+          : DateX.dateOnlyOrNull(dueDate ?? this.dueDate),
       status: status ?? this.status,
       priority: priority ?? this.priority,
       tags: tags ?? this.tags,

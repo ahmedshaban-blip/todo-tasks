@@ -40,62 +40,68 @@ class _DayHeaderState extends State<DayHeader> {
     return BlocProvider<DayHeaderCubit>.value(
       value: _hoveringCubit,
       child: BlocBuilder<DayHeaderCubit, bool>(
-      builder: (context, hovering) {
-        final hovered = hovering;
+        builder: (context, hovering) {
+          final hovered = hovering;
 
-    final colors = context.colors;
-    final textTheme = Theme.of(context).textTheme;
+          final colors = context.colors;
+          final textTheme = Theme.of(context).textTheme;
 
-    final content = AnimatedContainer(
-      duration: const Duration(milliseconds: 120),
-      margin: const EdgeInsetsDirectional.only(top: 14, bottom: 8),
-      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
-      decoration: BoxDecoration(
-        color: hovered ? colors.infoSubtle : Colors.transparent,
-        borderRadius: AppRadius.smallRadius,
-        border: Border.all(
-          color: hovered ? colors.info : Colors.transparent,
-        ),
-      ),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: BidiText(
-              widget.label,
-              style: textTheme.labelLarge?.copyWith(
-                color: hovered ? colors.info : colors.textSecondary,
-                letterSpacing: 0.3,
+          final content = AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            margin: const EdgeInsetsDirectional.only(top: 14, bottom: 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
+            decoration: BoxDecoration(
+              color: hovered ? colors.infoSubtle : Colors.transparent,
+              borderRadius: AppRadius.smallRadius,
+              border: Border.all(
+                color: hovered ? colors.info : Colors.transparent,
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            '${widget.count}',
-            style: textTheme.labelMedium?.copyWith(color: colors.textMuted),
-          ),
-          if (widget.showDropHint && hovered) ...<Widget>[
-            const SizedBox(width: 8),
-            Icon(Icons.move_to_inbox_outlined, size: 15, color: colors.info),
-          ],
-        ],
-      ),
-    );
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: BidiText(
+                    widget.label,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: hovered ? colors.info : colors.textSecondary,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  '${widget.count}',
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.textMuted,
+                  ),
+                ),
+                if (widget.showDropHint && hovered) ...<Widget>[
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.move_to_inbox_outlined,
+                    size: 15,
+                    color: colors.info,
+                  ),
+                ],
+              ],
+            ),
+          );
 
-    final handler = widget.onAcceptDrop;
-    if (handler == null) return content;
+          final handler = widget.onAcceptDrop;
+          if (handler == null) return content;
 
-    return DragTarget<String>(
-      onWillAcceptWithDetails: (_) {
-        _hoveringCubit.enter();
-        return true;
-      },
-      onLeave: (_) => _hoveringCubit.leave(),
-      onAcceptWithDetails: (details) {
-        _hoveringCubit.leave();
-        handler(details.data);
-      },
-      builder: (context, candidate, rejected) => content,
-    );
+          return DragTarget<String>(
+            onWillAcceptWithDetails: (_) {
+              _hoveringCubit.enter();
+              return true;
+            },
+            onLeave: (_) => _hoveringCubit.leave(),
+            onAcceptWithDetails: (details) {
+              _hoveringCubit.leave();
+              handler(details.data);
+            },
+            builder: (context, candidate, rejected) => content,
+          );
         },
       ),
     );

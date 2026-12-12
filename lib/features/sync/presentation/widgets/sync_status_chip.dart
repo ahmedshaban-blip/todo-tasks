@@ -24,31 +24,31 @@ class SyncStatusChip extends StatelessWidget {
     final l10n = context.l10n;
     final arabic = context.isArabicInterface;
 
-    final (Color foreground, Color background, IconData icon) =
-        switch (status.phase) {
+    final (
+      Color foreground,
+      Color background,
+      IconData icon,
+    ) = switch (status.phase) {
       SyncPhase.signedOut => (
-          colors.textMuted,
-          colors.background,
-          Icons.cloud_off_outlined,
-        ),
-      SyncPhase.idle => status.lastSyncedAt == null
-          ? (colors.textSecondary, colors.background, Icons.cloud_queue)
-          : (colors.success, colors.successSubtle, Icons.cloud_done_outlined),
-      SyncPhase.syncing => (
-          colors.info,
-          colors.infoSubtle,
-          Icons.sync,
-        ),
+        colors.textMuted,
+        colors.background,
+        Icons.cloud_off_outlined,
+      ),
+      SyncPhase.idle =>
+        status.lastSyncedAt == null
+            ? (colors.textSecondary, colors.background, Icons.cloud_queue)
+            : (colors.success, colors.successSubtle, Icons.cloud_done_outlined),
+      SyncPhase.syncing => (colors.info, colors.infoSubtle, Icons.sync),
       SyncPhase.offline => (
-          colors.warning,
-          colors.warningSubtle,
-          Icons.wifi_off_rounded,
-        ),
+        colors.warning,
+        colors.warningSubtle,
+        Icons.wifi_off_rounded,
+      ),
       SyncPhase.error => (
-          colors.error,
-          colors.errorSubtle,
-          Icons.error_outline_rounded,
-        ),
+        colors.error,
+        colors.errorSubtle,
+        Icons.error_outline_rounded,
+      ),
     };
 
     final label = syncPhaseLabel(l10n, status);
@@ -81,9 +81,7 @@ class SyncStatusChip extends StatelessWidget {
                   child: BidiText(
                     label,
                     maxLines: 1,
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelSmall
+                    style: Theme.of(context).textTheme.labelSmall
                         ?.copyWith(color: foreground),
                   ),
                 ),

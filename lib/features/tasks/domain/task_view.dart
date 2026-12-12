@@ -30,12 +30,12 @@ class ViewCounts {
   final int archived;
 
   int of(TaskView view) => switch (view) {
-        TaskView.today => today,
-        TaskView.upcoming => upcoming,
-        TaskView.completed => completed,
-        TaskView.overdue => overdue,
-        TaskView.archived => archived,
-      };
+    TaskView.today => today,
+    TaskView.upcoming => upcoming,
+    TaskView.completed => completed,
+    TaskView.overdue => overdue,
+    TaskView.archived => archived,
+  };
 
   static const ViewCounts empty = ViewCounts(
     today: 0,

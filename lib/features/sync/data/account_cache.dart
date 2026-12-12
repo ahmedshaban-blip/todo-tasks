@@ -16,9 +16,11 @@ import 'package:todo_tasks/features/tasks/domain/entities/store_load_result.dart
 /// and a migration of the existing one, and it would still have to answer the
 /// same question at sign-out.
 class AccountCache {
-  AccountCache({required TaskSnapshotStore store, required SyncStateStore state})
-      : _store = store,
-        _state = state;
+  AccountCache({
+    required TaskSnapshotStore store,
+    required SyncStateStore state,
+  }) : _store = store,
+       _state = state;
 
   final TaskSnapshotStore _store;
   final SyncStateStore _state;
@@ -49,7 +51,10 @@ class AccountCache {
   /// the first sign-in, and the first sync pushes them up to the new account.
   /// Rows stamped for a different account never change hands; they are removed
   /// first, so a bug in the caller cannot hand one account's tasks to another.
-  Future<SyncState> bindTo({required String userId, required String email}) async {
+  Future<SyncState> bindTo({
+    required String userId,
+    required String email,
+  }) async {
     final current = await _state.load();
     final sameAccount = current.ownerUserId == userId;
     if (!sameAccount && current.ownerUserId != null) {
@@ -59,8 +64,9 @@ class AccountCache {
       ownerUserId: userId,
       ownerEmail: email,
       cursor: sameAccount ? current.cursor : 0,
-      syncedUpdatedAt:
-          sameAccount ? current.syncedUpdatedAt : const <String, int>{},
+      syncedUpdatedAt: sameAccount
+          ? current.syncedUpdatedAt
+          : const <String, int>{},
       knownIds: sameAccount ? current.knownIds : const <String>{},
       lastSyncedAt: sameAccount ? current.lastSyncedAt : null,
     );
@@ -72,10 +78,7 @@ class AccountCache {
   /// of the previous version, the dated backups, and the sync bookkeeping.
   Future<void> clear() async {
     await _store.deleteEverything();
-    final files = <File>[
-      _state.file,
-      AtomicFile(_state.file).backupFile,
-    ];
+    final files = <File>[_state.file, AtomicFile(_state.file).backupFile];
     for (final file in files) {
       try {
         if (await file.exists()) await file.delete();

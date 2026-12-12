@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/core/localization/l10n.dart';
@@ -82,12 +81,18 @@ class SettingsCloudSection extends StatelessWidget {
             const SizedBox(height: 6),
             Row(
               children: <Widget>[
-                Icon(Icons.check_circle_outline, size: 14, color: colors.success),
+                Icon(
+                  Icons.check_circle_outline,
+                  size: 14,
+                  color: colors.success,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: BidiText(
                     l10n.workerUrlSaved,
-                    style: textTheme.labelSmall?.copyWith(color: colors.success),
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colors.success,
+                    ),
                   ),
                 ),
               ],

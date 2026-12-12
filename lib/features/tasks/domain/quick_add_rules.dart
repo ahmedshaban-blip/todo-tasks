@@ -19,8 +19,7 @@ const String _connector = r'(?:(?:on|at|by|for|في|يوم)\s+)?';
 
 /// Wraps a date phrase so it only matches as whole words, and lets an
 /// optional connector ("on", "في", "يوم") be part of the match.
-String _rule(String body) =>
-    '(?<![\\p{L}])$_connector(?:$body)(?![\\p{L}])';
+String _rule(String body) => '(?<![\\p{L}])$_connector(?:$body)(?![\\p{L}])';
 
 final List<_DateRule> _dateRules = <_DateRule>[
   // 2026-12-15
@@ -78,19 +77,25 @@ final List<_DateRule> _dateRules = <_DateRule>[
   ),
   // day after tomorrow / بعد بكرة
   _DateRule(
-    _rule('بعد\\s+بكرة|بعد\\s+بكره|بعد\\s+غد|بعد\\s+غدا|day\\s+after\\s+tomorrow'),
+    _rule(
+      'بعد\\s+بكرة|بعد\\s+بكره|بعد\\s+غد|بعد\\s+غدا|day\\s+after\\s+tomorrow',
+    ),
     (m, today) => DateX.addDays(today, 2),
   ),
   // in 3 days / بعد ٣ أيام
   _DateRule(
-    _rule('بعد\\s+($_d+)\\s*(?:ايام|أيام|يوم|يومين)'
-        '|in\\s+($_d+)\\s+days?|after\\s+($_d+)\\s+days?'),
+    _rule(
+      'بعد\\s+($_d+)\\s*(?:ايام|أيام|يوم|يومين)'
+      '|in\\s+($_d+)\\s+days?|after\\s+($_d+)\\s+days?',
+    ),
     (m, today) => _addDays(today, _firstNumber(m)),
   ),
   // in 3 weeks / بعد ٣ أسابيع
   _DateRule(
-    _rule('بعد\\s+($_d+)\\s*(?:اسابيع|أسابيع|اسبوع|أسبوع)'
-        '|in\\s+($_d+)\\s+weeks?|after\\s+($_d+)\\s+weeks?'),
+    _rule(
+      'بعد\\s+($_d+)\\s*(?:اسابيع|أسابيع|اسبوع|أسبوع)'
+      '|in\\s+($_d+)\\s+weeks?|after\\s+($_d+)\\s+weeks?',
+    ),
     (m, today) => _addDays(today, _firstNumber(m) * 7),
   ),
   // in two weeks / بعد أسبوعين
@@ -100,13 +105,17 @@ final List<_DateRule> _dateRules = <_DateRule>[
   ),
   // next week / الأسبوع الجاي / بعد أسبوع
   _DateRule(
-    _rule('next\\s+week|in\\s+a\\s+week|بعد\\s+اسبوع|بعد\\s+أسبوع'
-        '|الاسبوع\\s+الجاي|الأسبوع\\s+الجاي|الاسبوع\\s+القادم|الأسبوع\\s+القادم'),
+    _rule(
+      'next\\s+week|in\\s+a\\s+week|بعد\\s+اسبوع|بعد\\s+أسبوع'
+      '|الاسبوع\\s+الجاي|الأسبوع\\s+الجاي|الاسبوع\\s+القادم|الأسبوع\\s+القادم',
+    ),
     (m, today) => DateX.addDays(today, 7),
   ),
   // next month / الشهر الجاي
   _DateRule(
-    _rule('next\\s+month|in\\s+a\\s+month|بعد\\s+شهر|الشهر\\s+الجاي|الشهر\\s+القادم'),
+    _rule(
+      'next\\s+month|in\\s+a\\s+month|بعد\\s+شهر|الشهر\\s+الجاي|الشهر\\s+القادم',
+    ),
     (m, today) => DateX.addDays(today, 30),
   ),
   // today / اليوم / النهاردة
@@ -120,20 +129,21 @@ final List<_DateRule> _dateRules = <_DateRule>[
     (m, today) => DateX.addDays(today, 1),
   ),
   // yesterday / أمس
-  _DateRule(
-    _rule('yesterday|امس|أمس'),
-    (m, today) => DateX.addDays(today, -1),
-  ),
+  _DateRule(_rule('yesterday|امس|أمس'), (m, today) => DateX.addDays(today, -1)),
   // English weekdays
   _DateRule(
-    _rule('(monday|mon|tuesday|tue|tues|wednesday|wed|thursday|thu|thur|thurs'
-        '|friday|fri|saturday|sat|sunday|sun)'),
+    _rule(
+      '(monday|mon|tuesday|tue|tues|wednesday|wed|thursday|thu|thur|thurs'
+      '|friday|fri|saturday|sat|sunday|sun)',
+    ),
     (m, today) => _nextWeekday(today, _englishWeekday(m.group(1)!)),
   ),
   // Arabic weekdays
   _DateRule(
-    _rule('(الاثنين|الاتنين|الثلاثاء|التلات|الثلاث|الأربعاء|الاربع|الاربعاء'
-        '|الخميس|الجمعة|الجمعه|السبت|الأحد|الاحد)'),
+    _rule(
+      '(الاثنين|الاتنين|الثلاثاء|التلات|الثلاث|الأربعاء|الاربع|الاربعاء'
+      '|الخميس|الجمعة|الجمعه|السبت|الأحد|الاحد)',
+    ),
     (m, today) => _nextWeekday(today, _arabicWeekday(m.group(1)!)),
   ),
 ];

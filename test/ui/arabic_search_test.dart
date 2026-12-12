@@ -11,14 +11,16 @@ void main() {
   late Task saved;
 
   setUp(() async {
-    harness = await createHarness(tasks: <Task>[
-      makeTask(
-        id: 'arabic-task',
-        title: 'مراجعة التقرير المالي',
-        notes: 'النسخة الأولى من الحسابات',
-        scheduled: DateTime(2026, 12, 8),
-      ),
-    ]);
+    harness = await createHarness(
+      tasks: <Task>[
+        makeTask(
+          id: 'arabic-task',
+          title: 'مراجعة التقرير المالي',
+          notes: 'النسخة الأولى من الحسابات',
+          scheduled: DateTime(2026, 12, 8),
+        ),
+      ],
+    );
     saved = harness.repo.tasks.single;
   });
 

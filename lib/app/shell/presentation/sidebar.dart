@@ -49,7 +49,6 @@ class Sidebar extends StatelessWidget {
   final VoidCallback? onSignOut;
   final VoidCallback? onSyncNow;
 
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -88,7 +87,10 @@ class Sidebar extends StatelessWidget {
               onSelectView: onSelectView,
             ),
           ),
-          if (cloud != null && onSignIn != null && onSignOut != null && onSyncNow != null)
+          if (cloud != null &&
+              onSignIn != null &&
+              onSignOut != null &&
+              onSyncNow != null)
             SidebarAccount(
               cloud: cloud!,
               onSignIn: onSignIn!,

@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 
 class EditorPicker<T> extends StatelessWidget {
-  const EditorPicker({super.key, 
+  const EditorPicker({
+    super.key,
     required this.value,
     required this.items,
     required this.labelOf,
@@ -33,7 +34,11 @@ class EditorPicker<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           dropdownColor: colors.surfaceRaised,
           style: Theme.of(context).textTheme.bodyMedium,
-          icon: Icon(Icons.expand_more_rounded, size: 18, color: colors.textMuted),
+          icon: Icon(
+            Icons.expand_more_rounded,
+            size: 18,
+            color: colors.textMuted,
+          ),
           items: <DropdownMenuItem<T>>[
             for (final item in items)
               DropdownMenuItem<T>(

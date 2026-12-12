@@ -10,7 +10,7 @@ import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart'
 /// and is not readable as text in any file the user or a backup can open.
 class SecureTokenStore implements TokenStore {
   SecureTokenStore({FlutterSecureStorage? storage})
-      : _storage = storage ?? const FlutterSecureStorage();
+    : _storage = storage ?? const FlutterSecureStorage();
 
   /// Versioned, and free of the characters Windows rejects in a credential
   /// target name.

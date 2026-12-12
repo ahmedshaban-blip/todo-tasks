@@ -41,13 +41,12 @@ class QuickAddParser {
     var text = input;
 
     final tags = <String>[];
-    text = text.replaceAllMapped(
-      RegExp(r'#([\p{L}\p{N}_-]+)', unicode: true),
-      (match) {
-        tags.add(match.group(1)!);
-        return ' ';
-      },
-    );
+    text = text.replaceAllMapped(RegExp(r'#([\p{L}\p{N}_-]+)', unicode: true), (
+      match,
+    ) {
+      tags.add(match.group(1)!);
+      return ' ';
+    });
 
     var priority = TaskPriority.none;
     text = text.replaceAllMapped(
@@ -133,6 +132,4 @@ class QuickAddParser {
     }
     return null;
   }
-
-
 }

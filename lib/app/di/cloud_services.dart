@@ -13,10 +13,10 @@ import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 /// every task feature keeps working, and nothing offers to sync.
 class CloudServices {
   CloudServices({required this.session, required this.sync})
-      : listenable = Listenable.merge(<Listenable>[
-          SessionListenable(session),
-          sync,
-        ]);
+    : listenable = Listenable.merge(<Listenable>[
+        SessionListenable(session),
+        sync,
+      ]);
 
   final CloudSession session;
   final SyncController sync;
@@ -25,6 +25,5 @@ class CloudServices {
   final Listenable listenable;
 
   /// The account service, as the auth feature's contract describes it.
-  late final AuthGateway auth =
-      SyncAuthGateway(session: session, sync: sync);
+  late final AuthGateway auth = SyncAuthGateway(session: session, sync: sync);
 }

@@ -48,12 +48,7 @@ DateTime? _makeDateThisYear(String day, String month, DateTime today) {
   return DateX.dateOnly(date);
 }
 
-DateTime? _makeDateNamed(
-  String? year,
-  int month,
-  String day,
-  DateTime today,
-) {
+DateTime? _makeDateNamed(String? year, int month, String day, DateTime today) {
   if (month < 1) return null;
   final d = int.tryParse(ArabicText.toLatinDigits(day));
   if (d == null || d < 1 || d > 31) return null;

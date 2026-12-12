@@ -34,9 +34,11 @@ class _ShellActions {
 
   void toggleDone(Task task) => _actToggleDone(this, task);
 
-  Future<void> handleAction(Task task, TaskAction action) => _actHandleAction(this, task, action);
+  Future<void> handleAction(Task task, TaskAction action) =>
+      _actHandleAction(this, task, action);
 
-  Future<void> moveTaskToDay(String taskId, DateTime day) => _actMoveTaskToDay(this, taskId, day);
+  Future<void> moveTaskToDay(String taskId, DateTime day) =>
+      _actMoveTaskToDay(this, taskId, day);
 
   Future<void> moveAllOverdueToToday() => _actMoveAllOverdueToToday(this);
 
@@ -66,14 +68,6 @@ class _ShellActions {
 
   bool _notTyping() => !_typing;
 
-
-
-
-
-
-
-
-
   Task? _selectedTask() {
     final visible = _visibleTasks(_shell);
     final id = _effectiveSelection(_shell, visible);
@@ -84,29 +78,11 @@ class _ShellActions {
     return null;
   }
 
-
-
-
-
-
-
   DateTime? _defaultScheduledDay() => switch (_shell._view) {
-        TaskView.today => _repo.today,
-        TaskView.upcoming => DateX.addDays(_repo.today, 1),
-        _ => null,
-      };
-
-
-
-
-
-
-
-
-
-
-
-
+    TaskView.today => _repo.today,
+    TaskView.upcoming => DateX.addDays(_repo.today, 1),
+    _ => null,
+  };
 
   /// Runs a change and shows its notification at once.
   ///
@@ -117,8 +93,6 @@ class _ShellActions {
     unawaited(change());
     _dialogs.toast(message, onUndo: () => unawaited(_repo.undo()));
   }
-
-
 
   void _setStatus(Task task, TaskStatus status, String message) {
     _change(() => _repo.setStatus(task.id, status), message);
@@ -146,16 +120,4 @@ class _ShellActions {
     await _repo.delete(task.id);
     _dialogs.toast(_l10n.taskDeleted, onUndo: () => unawaited(_repo.undo()));
   }
-
-
-
-
-
-
-
-
-
-
-
-
 }

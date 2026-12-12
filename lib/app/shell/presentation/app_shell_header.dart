@@ -60,15 +60,15 @@ class _Header extends StatelessWidget {
         prefixIcon: Icon(Icons.search, size: 17, color: colors.textMuted),
         suffixIcon: searchController.text.isEmpty
             ? (compact
-                ? null
-                : Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 8),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      widthFactor: 1,
-                      child: KeyCap(label: 'Ctrl+F'),
-                    ),
-                  ))
+                  ? null
+                  : Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        widthFactor: 1,
+                        child: KeyCap(label: 'Ctrl+F'),
+                      ),
+                    ))
             : IconButton(
                 onPressed: onClearSearch,
                 icon: const Icon(Icons.close_rounded, size: 16),
@@ -92,8 +92,10 @@ class _Header extends StatelessWidget {
                     icon: const Icon(Icons.menu_rounded, size: 22),
                     color: colors.textSecondary,
                     tooltip: l10n.sidebarViews,
-                    constraints:
-                        const BoxConstraints.tightFor(width: 44, height: 44),
+                    constraints: const BoxConstraints.tightFor(
+                      width: 44,
+                      height: 44,
+                    ),
                   ),
                 Expanded(child: titleBlock),
                 if (trailing != null) ...<Widget>[
@@ -122,7 +124,10 @@ class _Header extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(child: titleBlock),
-          if (trailing != null) ...<Widget>[trailing!, const SizedBox(width: 12)],
+          if (trailing != null) ...<Widget>[
+            trailing!,
+            const SizedBox(width: 12),
+          ],
           SizedBox(width: 280, child: search),
         ],
       ),

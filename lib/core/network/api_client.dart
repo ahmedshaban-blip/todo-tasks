@@ -34,7 +34,8 @@ class DioHttpTransport implements HttpTransport {
   final Dio _dio;
 
   /// The timeout this transport was built with.
-  Duration get timeout => _dio.options.connectTimeout ?? DioFactory.defaultTimeout;
+  Duration get timeout =>
+      _dio.options.connectTimeout ?? DioFactory.defaultTimeout;
 
   @override
   Future<HttpReply> send({

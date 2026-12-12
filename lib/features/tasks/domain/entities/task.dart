@@ -71,21 +71,21 @@ class Task {
   DateTime? get placedOn => scheduledDate ?? dueDate;
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'id': id,
-        'title': title,
-        'notes': notes,
-        'scheduledDate': DateX.encode(scheduledDate),
-        'dueDate': DateX.encode(dueDate),
-        'status': status.name,
-        'priority': priority.name,
-        'tags': tags,
-        'checklist': <Object?>[for (final item in checklist) item.toJson()],
-        'createdAt': createdAt.toIso8601String(),
-        'updatedAt': updatedAt.toIso8601String(),
-        'completedAt': completedAt?.toIso8601String(),
-        'archivedAt': archivedAt?.toIso8601String(),
-        'sortIndex': sortIndex,
-      };
+    'id': id,
+    'title': title,
+    'notes': notes,
+    'scheduledDate': DateX.encode(scheduledDate),
+    'dueDate': DateX.encode(dueDate),
+    'status': status.name,
+    'priority': priority.name,
+    'tags': tags,
+    'checklist': <Object?>[for (final item in checklist) item.toJson()],
+    'createdAt': createdAt.toIso8601String(),
+    'updatedAt': updatedAt.toIso8601String(),
+    'completedAt': completedAt?.toIso8601String(),
+    'archivedAt': archivedAt?.toIso8601String(),
+    'sortIndex': sortIndex,
+  };
 
   factory Task.fromJson(Map<String, Object?> json) {
     final id = json['id'];
@@ -102,7 +102,7 @@ class Task {
     final updatedRaw = json['updatedAt'];
     final createdAt =
         DateTime.tryParse(createdRaw is String ? createdRaw : '') ??
-            DateTime.fromMillisecondsSinceEpoch(0);
+        DateTime.fromMillisecondsSinceEpoch(0);
     return Task(
       id: id,
       title: title,
@@ -123,7 +123,8 @@ class Task {
               ChecklistItem.fromJson(item.cast<String, Object?>()),
       ],
       createdAt: createdAt,
-      updatedAt: DateTime.tryParse(updatedRaw is String ? updatedRaw : '') ??
+      updatedAt:
+          DateTime.tryParse(updatedRaw is String ? updatedRaw : '') ??
           createdAt,
       completedAt: DateTime.tryParse((json['completedAt'] as String?) ?? ''),
       archivedAt: DateTime.tryParse((json['archivedAt'] as String?) ?? ''),
@@ -151,21 +152,21 @@ class Task {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        title,
-        notes,
-        scheduledDate,
-        dueDate,
-        status,
-        priority,
-        Object.hashAll(tags),
-        Object.hashAll(checklist),
-        createdAt,
-        updatedAt,
-        completedAt,
-        archivedAt,
-        sortIndex,
-      );
+    id,
+    title,
+    notes,
+    scheduledDate,
+    dueDate,
+    status,
+    priority,
+    Object.hashAll(tags),
+    Object.hashAll(checklist),
+    createdAt,
+    updatedAt,
+    completedAt,
+    archivedAt,
+    sortIndex,
+  );
 
   @override
   String toString() => 'Task($id, "$title", ${status.name})';

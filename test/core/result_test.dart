@@ -23,10 +23,7 @@ void main() {
     });
 
     test('map runs on a value and passes a failure through', () {
-      expect(
-        const Ok<int>(2).map((value) => value * 3).valueOrNull,
-        6,
-      );
+      expect(const Ok<int>(2).map((value) => value * 3).valueOrNull, 6);
       final Err<int> failed = const Err<int>(TimeoutFailure());
       final Result<String> mapped = failed.map((value) => '$value');
       expect(mapped.failureOrNull, isA<TimeoutFailure>());
@@ -48,7 +45,10 @@ void main() {
   group('failureFrom', () {
     test('translates every infrastructure exception', () {
       expect(failureFrom(const NetworkException()), isA<NetworkFailure>());
-      expect(failureFrom(const RequestTimeoutException()), isA<TimeoutFailure>());
+      expect(
+        failureFrom(const RequestTimeoutException()),
+        isA<TimeoutFailure>(),
+      );
       expect(failureFrom(const CacheException()), isA<CacheFailure>());
       expect(
         failureFrom(const AuthenticationException()),
@@ -58,8 +58,14 @@ void main() {
         failureFrom(const AuthorizationException()),
         isA<AuthorizationFailure>(),
       );
-      expect(failureFrom(const ValidationException()), isA<ValidationFailure>());
-      expect(failureFrom(const UnexpectedException()), isA<UnexpectedFailure>());
+      expect(
+        failureFrom(const ValidationException()),
+        isA<ValidationFailure>(),
+      );
+      expect(
+        failureFrom(const UnexpectedException()),
+        isA<UnexpectedFailure>(),
+      );
     });
 
     test('keeps the status code of a server failure', () {

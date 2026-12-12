@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 
 class SignInNotice extends StatelessWidget {
-  const SignInNotice({super.key, 
+  const SignInNotice({
+    super.key,
     required this.icon,
     required this.message,
     required this.color,
@@ -33,9 +34,7 @@ class SignInNotice extends StatelessWidget {
             child: BidiText(
               message,
               softWrap: true,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
+              style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: color),
             ),
           ),

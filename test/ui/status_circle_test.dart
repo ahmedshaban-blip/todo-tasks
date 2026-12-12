@@ -16,25 +16,27 @@ void main() {
     double? hitSize,
     VoidCallback? onTap,
   }) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.build(brightness: Brightness.light, arabic: false),
-      locale: const Locale('en'),
-      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      home: Scaffold(
-        body: Center(
-          child: StatusCircle(
-            task: task,
-            isOverdue: isOverdue,
-            hitSize: hitSize,
-            onTap: onTap ?? () {},
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.build(brightness: Brightness.light, arabic: false),
+        locale: const Locale('en'),
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        home: Scaffold(
+          body: Center(
+            child: StatusCircle(
+              task: task,
+              isOverdue: isOverdue,
+              hitSize: hitSize,
+              onTap: onTap ?? () {},
+            ),
           ),
         ),
       ),
-    ));
+    );
   }
 
   BoxDecoration decorationOf(WidgetTester tester) {
@@ -58,31 +60,38 @@ void main() {
     expect(decorationOf(tester).color, context.colors.success);
   });
 
-  testWidgets('a cancelled task shows a cross in the muted colour',
-      (tester) async {
+  testWidgets('a cancelled task shows a cross in the muted colour', (
+    tester,
+  ) async {
     await pumpCircle(tester, task: makeTask(status: TaskStatus.cancelled));
     expect(find.byIcon(Icons.close), findsOneWidget);
     final context = tester.element(find.byType(StatusCircle));
     expect(borderColor(tester), context.colors.textMuted);
   });
 
-  testWidgets('a task in progress shows a filled dot, not a mark',
-      (tester) async {
+  testWidgets('a task in progress shows a filled dot, not a mark', (
+    tester,
+  ) async {
     await pumpCircle(tester, task: makeTask(status: TaskStatus.inProgress));
     expect(find.byIcon(Icons.check), findsNothing);
     expect(find.byIcon(Icons.close), findsNothing);
     final context = tester.element(find.byType(StatusCircle));
     expect(borderColor(tester), context.colors.warning);
     final circles = tester
-        .widgetList<Container>(find.descendant(
-          of: find.byType(StatusCircle),
-          matching: find.byType(Container),
-        ))
+        .widgetList<Container>(
+          find.descendant(
+            of: find.byType(StatusCircle),
+            matching: find.byType(Container),
+          ),
+        )
         .map((c) => (c.decoration as BoxDecoration?)?.color)
         .whereType<Color>()
         .toList();
-    expect(circles, contains(context.colors.warning),
-        reason: 'the dot itself is the solid warning colour');
+    expect(
+      circles,
+      contains(context.colors.warning),
+      reason: 'the dot itself is the solid warning colour',
+    );
     expect(
       circles.any((c) => c.a == 0.14),
       isTrue,
@@ -105,9 +114,14 @@ void main() {
     expect(borderColor(tester), context.colors.error);
   });
 
-  testWidgets('a finished task keeps its own colour when it is overdue',
-      (tester) async {
-    await pumpCircle(tester, task: makeTask(status: TaskStatus.done), isOverdue: true);
+  testWidgets('a finished task keeps its own colour when it is overdue', (
+    tester,
+  ) async {
+    await pumpCircle(
+      tester,
+      task: makeTask(status: TaskStatus.done),
+      isOverdue: true,
+    );
     final context = tester.element(find.byType(StatusCircle));
     expect(borderColor(tester), context.colors.success);
   });
@@ -121,27 +135,38 @@ void main() {
 
   testWidgets('a phone-sized hit area is honoured', (tester) async {
     await pumpCircle(tester, task: makeTask(), hitSize: 44);
-    final box = tester.widget<SizedBox>(find.descendant(
-      of: find.byType(StatusCircle),
-      matching: find.byType(SizedBox),
-    ).first);
+    final box = tester.widget<SizedBox>(
+      find
+          .descendant(
+            of: find.byType(StatusCircle),
+            matching: find.byType(SizedBox),
+          )
+          .first,
+    );
     expect(box.width, 44);
     expect(box.height, 44);
   });
 
   testWidgets('without a hit area the ring has a small margin', (tester) async {
     await pumpCircle(tester, task: makeTask());
-    final box = tester.widget<SizedBox>(find.descendant(
-      of: find.byType(StatusCircle),
-      matching: find.byType(SizedBox),
-    ).first);
+    final box = tester.widget<SizedBox>(
+      find
+          .descendant(
+            of: find.byType(StatusCircle),
+            matching: find.byType(SizedBox),
+          )
+          .first,
+    );
     expect(box.width, 30);
   });
 
   testWidgets('the circle carries the toggle tooltip', (tester) async {
     await pumpCircle(tester, task: makeTask());
     final tooltip = tester.widget<Tooltip>(
-      find.descendant(of: find.byType(StatusCircle), matching: find.byType(Tooltip)),
+      find.descendant(
+        of: find.byType(StatusCircle),
+        matching: find.byType(Tooltip),
+      ),
     );
     final context = tester.element(find.byType(StatusCircle));
     expect(tooltip.message, context.l10n.tooltipToggleDone);

@@ -25,19 +25,24 @@ class _ShellSidebar extends StatelessWidget {
       onOpenPalette: () => unawaited(shell._actions.openPalette()),
       onToggleTheme: () => unawaited(shell._actions.toggleTheme()),
       onChangeLanguage: (locale) {
-        unawaited(shell._settings.setLanguage(
-          switch (locale?.languageCode) {
+        unawaited(
+          shell._settings.setLanguage(switch (locale?.languageCode) {
             'ar' => AppLanguage.arabic,
             'en' => AppLanguage.english,
             _ => AppLanguage.system,
-          },
-        ));
+          }),
+        );
       },
       cloud: cloud,
-      onSignIn: cloud == null ? null : () => unawaited(shell._dialogs.openSignIn()),
-      onSignOut:
-          cloud == null ? null : () => unawaited(shell._dialogs.confirmSignOut()),
-      onSyncNow: cloud == null ? null : () => unawaited(shell._dialogs.syncNow()),
+      onSignIn: cloud == null
+          ? null
+          : () => unawaited(shell._dialogs.openSignIn()),
+      onSignOut: cloud == null
+          ? null
+          : () => unawaited(shell._dialogs.confirmSignOut()),
+      onSyncNow: cloud == null
+          ? null
+          : () => unawaited(shell._dialogs.syncNow()),
     );
   }
 }

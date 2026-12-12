@@ -32,9 +32,9 @@ Future<void> _loadAppFont() async {
     File(
       '${Platform.environment['FLUTTER_ROOT'] ?? ''}'
       '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-    ).readAsBytes().then((List<int> bytes) => ByteData.sublistView(
-          Uint8List.fromList(bytes),
-        )),
+    ).readAsBytes().then(
+      (List<int> bytes) => ByteData.sublistView(Uint8List.fromList(bytes)),
+    ),
   );
   await icons.load();
   final loader = FontLoader(AppTypography.fontFamily);
@@ -150,7 +150,9 @@ void settingsShots() {
       });
       final settings = AppSettings(
         store: SettingsStore(dataDir: '/tmp/todo_tasks_screenshots'),
-        themeMode: mode == ThemeMode.dark ? AppThemeMode.dark : AppThemeMode.light,
+        themeMode: mode == ThemeMode.dark
+            ? AppThemeMode.dark
+            : AppThemeMode.light,
       );
       await tester.pumpWidget(
         MaterialApp(
@@ -208,8 +210,9 @@ void settingsShots() {
 /// the task editor, the command palette and the shortcuts sheet.
 void dialogShots() {
   for (final mode in _modes) {
-    final brightness =
-        mode == ThemeMode.dark ? Brightness.dark : Brightness.light;
+    final brightness = mode == ThemeMode.dark
+        ? Brightness.dark
+        : Brightness.light;
 
     testWidgets('screenshot brand_editor_${mode.name}', (
       WidgetTester tester,

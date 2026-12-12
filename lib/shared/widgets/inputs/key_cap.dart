@@ -21,9 +21,9 @@ class KeyCap extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: colors.textSecondary,
-              fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            ),
+          color: colors.textSecondary,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+        ),
       ),
     );
   }

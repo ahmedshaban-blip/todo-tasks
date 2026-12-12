@@ -26,34 +26,34 @@ class TasksCubit extends Cubit<TasksState> {
   /// The current rows. Empty until the first state arrives, which is what the
   /// loading state means.
   List<Task> get tasks => switch (state) {
-        TasksReady(:final tasks) => tasks,
-        _ => const <Task>[],
-      };
+    TasksReady(:final tasks) => tasks,
+    _ => const <Task>[],
+  };
 
   DateTime get today => switch (state) {
-        TasksReady(:final today) => today,
-        _ => repository.today,
-      };
+    TasksReady(:final today) => today,
+    _ => repository.today,
+  };
 
   bool get canUndo => switch (state) {
-        TasksReady(:final canUndo) => canUndo,
-        _ => false,
-      };
+    TasksReady(:final canUndo) => canUndo,
+    _ => false,
+  };
 
   ViewCounts get counts => switch (state) {
-        TasksReady(:final counts) => counts,
-        _ => repository.counts,
-      };
+    TasksReady(:final counts) => counts,
+    _ => repository.counts,
+  };
 
   String? get lastError => switch (state) {
-        TasksReady(:final lastError) => lastError,
-        _ => null,
-      };
+    TasksReady(:final lastError) => lastError,
+    _ => null,
+  };
 
   String? get startupNotice => switch (state) {
-        TasksReady(:final startupNotice) => startupNotice,
-        _ => null,
-      };
+    TasksReady(:final startupNotice) => startupNotice,
+    _ => null,
+  };
 
   Task? byId(String id) {
     for (final task in tasks) {
@@ -64,14 +64,16 @@ class TasksCubit extends Cubit<TasksState> {
 
   void _refresh() {
     if (isClosed) return;
-    emit(TasksReady(
-      tasks: repository.tasks,
-      counts: repository.counts,
-      canUndo: repository.canUndo,
-      today: repository.today,
-      lastError: repository.lastError,
-      startupNotice: repository.startupNotice,
-    ));
+    emit(
+      TasksReady(
+        tasks: repository.tasks,
+        counts: repository.counts,
+        canUndo: repository.canUndo,
+        today: repository.today,
+        lastError: repository.lastError,
+        startupNotice: repository.startupNotice,
+      ),
+    );
   }
 
   @override

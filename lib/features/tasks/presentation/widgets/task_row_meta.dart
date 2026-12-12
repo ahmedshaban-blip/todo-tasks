@@ -24,70 +24,70 @@ class TaskRowMeta extends StatelessWidget {
     final late = TaskQueries.daysLate(task, today);
     final arabic = context.isArabicInterface;
 
-final meta = <Widget>[
-  if (task.status == TaskStatus.inProgress)
-    Pill(
-      label: l10n.statusInProgress,
-      icon: Icons.timelapse_rounded,
-      foreground: colors.warning,
-      background: colors.warningSubtle,
-      dense: true,
-    ),
-  if (task.status == TaskStatus.cancelled)
-    Pill(
-      label: l10n.statusCancelled,
-      icon: Icons.block_rounded,
-      foreground: colors.textSecondary,
-      background: colors.surfaceSubtle,
-      dense: true,
-    ),
-  if (task.priority != TaskPriority.none)
-    PriorityFlag(
-      level: task.priority.index,
-      label: DateLabels.priority(task.priority, l10n),
-    ),
-  if (task.dueDate != null)
-    Pill(
-      label: late > 0
-          ? l10n.daysLate(late)
-          : l10n.dueOn(
-              DateLabels.day(task.dueDate!, today, l10n,
-                  arabic: arabic),
-            ),
-      icon: late > 0 ? Icons.error_outline_rounded : Icons.flag_outlined,
-      foreground: late > 0 ? colors.error : colors.warning,
-      background: late > 0 ? colors.errorSubtle : colors.warningSubtle,
-      dense: true,
-    ),
-  if (task.scheduledDate != null &&
-      !DateX.isSameDay(task.scheduledDate!, task.dueDate ?? task.createdAt))
-    Pill(
-      label: l10n.scheduledFor(
-        DateLabels.day(task.scheduledDate!, today, l10n,
-            arabic: arabic),
-      ),
-      icon: Icons.event_outlined,
-      foreground: colors.info,
-      background: colors.infoSubtle,
-      dense: true,
-    ),
-  if (task.hasChecklist)
-    Pill(
-      label: l10n.checklistProgress(task.checklistDone, task.checklist.length),
-      icon: Icons.checklist_rounded,
-      foreground: colors.textSecondary,
-      background: colors.surfaceSubtle,
-      dense: true,
-    ),
-  for (final tag in task.tags)
-    Pill(
-      label: '#$tag',
-      foreground: colors.textSecondary,
-      background: colors.surfaceSubtle,
-      dense: true,
-    ),
-];
-
+    final meta = <Widget>[
+      if (task.status == TaskStatus.inProgress)
+        Pill(
+          label: l10n.statusInProgress,
+          icon: Icons.timelapse_rounded,
+          foreground: colors.warning,
+          background: colors.warningSubtle,
+          dense: true,
+        ),
+      if (task.status == TaskStatus.cancelled)
+        Pill(
+          label: l10n.statusCancelled,
+          icon: Icons.block_rounded,
+          foreground: colors.textSecondary,
+          background: colors.surfaceSubtle,
+          dense: true,
+        ),
+      if (task.priority != TaskPriority.none)
+        PriorityFlag(
+          level: task.priority.index,
+          label: DateLabels.priority(task.priority, l10n),
+        ),
+      if (task.dueDate != null)
+        Pill(
+          label: late > 0
+              ? l10n.daysLate(late)
+              : l10n.dueOn(
+                  DateLabels.day(task.dueDate!, today, l10n, arabic: arabic),
+                ),
+          icon: late > 0 ? Icons.error_outline_rounded : Icons.flag_outlined,
+          foreground: late > 0 ? colors.error : colors.warning,
+          background: late > 0 ? colors.errorSubtle : colors.warningSubtle,
+          dense: true,
+        ),
+      if (task.scheduledDate != null &&
+          !DateX.isSameDay(task.scheduledDate!, task.dueDate ?? task.createdAt))
+        Pill(
+          label: l10n.scheduledFor(
+            DateLabels.day(task.scheduledDate!, today, l10n, arabic: arabic),
+          ),
+          icon: Icons.event_outlined,
+          foreground: colors.info,
+          background: colors.infoSubtle,
+          dense: true,
+        ),
+      if (task.hasChecklist)
+        Pill(
+          label: l10n.checklistProgress(
+            task.checklistDone,
+            task.checklist.length,
+          ),
+          icon: Icons.checklist_rounded,
+          foreground: colors.textSecondary,
+          background: colors.surfaceSubtle,
+          dense: true,
+        ),
+      for (final tag in task.tags)
+        Pill(
+          label: '#$tag',
+          foreground: colors.textSecondary,
+          background: colors.surfaceSubtle,
+          dense: true,
+        ),
+    ];
 
     if (meta.isEmpty) return const SizedBox.shrink();
     return Padding(

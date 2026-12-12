@@ -39,8 +39,10 @@ void main() {
     );
     expect(task!.scheduledDate, DateTime(2026, 12, 8));
 
-    final parsed = const QuickAddParser()
-        .parse('pay the bill tomorrow', now: DateTime(2026, 12, 8));
+    final parsed = const QuickAddParser().parse(
+      'pay the bill tomorrow',
+      now: DateTime(2026, 12, 8),
+    );
     final withDate = await QuickAddTask(harness.repo)(
       parsed,
       defaultScheduledDay: DateTime(2026, 1, 1),
@@ -61,8 +63,10 @@ void main() {
   });
 
   test('the priority and tags the parser read are kept', () async {
-    final parsed = const QuickAddParser()
-        .parse('pay the bill #money !2', now: DateTime(2026, 12, 8));
+    final parsed = const QuickAddParser().parse(
+      'pay the bill #money !2',
+      now: DateTime(2026, 12, 8),
+    );
     final task = await QuickAddTask(harness.repo)(
       parsed,
       defaultScheduledDay: DateTime(2026, 12, 8),

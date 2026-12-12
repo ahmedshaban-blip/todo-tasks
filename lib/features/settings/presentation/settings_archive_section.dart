@@ -27,7 +27,8 @@ class SettingsArchiveSection extends StatelessWidget {
         children: <Widget>[
           Switch(
             value: enabled,
-            onChanged: (value) => unawaited(settings.setAutoArchive(enabled: value)),
+            onChanged: (value) =>
+                unawaited(settings.setAutoArchive(enabled: value)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -39,19 +40,17 @@ class SettingsArchiveSection extends StatelessWidget {
           ),
           IconButton(
             onPressed: days > 1
-                ? () => unawaited(settings.setAutoArchive(
-                      enabled: enabled,
-                      days: days - 1,
-                    ))
+                ? () => unawaited(
+                    settings.setAutoArchive(enabled: enabled, days: days - 1),
+                  )
                 : null,
             icon: const Icon(Icons.remove_circle_outline, size: 18),
             color: colors.textSecondary,
           ),
           IconButton(
-            onPressed: () => unawaited(settings.setAutoArchive(
-                  enabled: enabled,
-                  days: days + 1,
-                )),
+            onPressed: () => unawaited(
+              settings.setAutoArchive(enabled: enabled, days: days + 1),
+            ),
             icon: const Icon(Icons.add_circle_outline, size: 18),
             color: colors.textSecondary,
           ),

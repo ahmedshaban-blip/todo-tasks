@@ -230,8 +230,10 @@ void main() {
               child: TextButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<bool>(
-                    builder: (_) =>
-                        SignInPage(gateway: h.services.auth, settings: h.settings),
+                    builder: (_) => SignInPage(
+                      gateway: h.services.auth,
+                      settings: h.settings,
+                    ),
                   ),
                 ),
                 child: const Text('Open'),

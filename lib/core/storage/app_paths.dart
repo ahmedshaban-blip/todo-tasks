@@ -73,8 +73,9 @@ class AppPaths {
     // Linux, and anything else that follows the XDG layout.
     final xdg = env['XDG_DATA_HOME'];
     final home = env['HOME'] ?? Directory.current.path;
-    final base =
-        (xdg != null && xdg.isNotEmpty) ? xdg : p.join(home, '.local', 'share');
+    final base = (xdg != null && xdg.isNotEmpty)
+        ? xdg
+        : p.join(home, '.local', 'share');
     return AppPaths(dataDir: p.join(base, 'todo_tasks'));
   }
 

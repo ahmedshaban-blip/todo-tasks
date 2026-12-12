@@ -59,10 +59,8 @@ class DateFieldButton extends StatelessWidget {
                         : l10n.noDate,
                     maxLines: 1,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: hasValue
-                              ? colors.textPrimary
-                              : colors.textMuted,
-                        ),
+                      color: hasValue ? colors.textPrimary : colors.textMuted,
+                    ),
                   ),
                 ),
                 if (hasValue && onClear != null)

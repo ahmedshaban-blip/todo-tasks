@@ -9,21 +9,22 @@ import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 extension AppSettingsFlutter on AppSettings {
   /// The chosen language, or null when the app should follow the system.
   Locale? get chosenLocale => switch (language) {
-        AppLanguage.arabic => const Locale('ar'),
-        AppLanguage.english => const Locale('en'),
-        AppLanguage.system => null,
-      };
+    AppLanguage.arabic => const Locale('ar'),
+    AppLanguage.english => const Locale('en'),
+    AppLanguage.system => null,
+  };
 
   ThemeMode get materialThemeMode => switch (themeMode) {
-        AppThemeMode.light => ThemeMode.light,
-        AppThemeMode.dark => ThemeMode.dark,
-        AppThemeMode.system => ThemeMode.system,
-      };
+    AppThemeMode.light => ThemeMode.light,
+    AppThemeMode.dark => ThemeMode.dark,
+    AppThemeMode.system => ThemeMode.system,
+  };
 
   /// The language actually shown, after the system fallback.
   Locale resolveLocale([Locale? systemLocale]) {
     final code = resolveLanguageCode(
-      systemLanguageCode: systemLocale?.languageCode ??
+      systemLanguageCode:
+          systemLocale?.languageCode ??
           WidgetsBinding.instance.platformDispatcher.locale.languageCode,
     );
     return Locale(code);

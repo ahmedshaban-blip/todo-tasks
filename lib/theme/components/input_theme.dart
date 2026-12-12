@@ -9,11 +9,10 @@ OutlineInputBorder fieldBorder(
   BorderRadius radius, [
   Color? color,
   double width = 1,
-]) =>
-    OutlineInputBorder(
-      borderRadius: radius,
-      borderSide: BorderSide(color: color ?? colors.border, width: width),
-    );
+]) => OutlineInputBorder(
+  borderRadius: radius,
+  borderSide: BorderSide(color: color ?? colors.border, width: width),
+);
 
 InputDecorationTheme buildInputDecorationTheme(
   AppColorTokens colors,
@@ -63,8 +62,6 @@ SwitchThemeData buildSwitchTheme(AppColorTokens colors) {
       if (states.contains(WidgetState.selected)) return colors.accent;
       return colors.borderStrong;
     }),
-    trackOutlineColor: const WidgetStatePropertyAll<Color>(
-      Colors.transparent,
-    ),
+    trackOutlineColor: const WidgetStatePropertyAll<Color>(Colors.transparent),
   );
 }

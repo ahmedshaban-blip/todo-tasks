@@ -14,6 +14,7 @@ import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 import '../cloud/fakes.dart';
+
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 
 /// Stands in for the native side of `flutter_secure_storage`: on Android that
@@ -54,8 +55,7 @@ class FakeSecureStorage extends FlutterSecureStoragePlatform
   Future<bool> containsKey({
     required String key,
     required Map<String, String> options,
-  }) async =>
-      values.containsKey(key);
+  }) async => values.containsKey(key);
 
   @override
   Future<void> delete({
@@ -69,8 +69,7 @@ class FakeSecureStorage extends FlutterSecureStoragePlatform
   @override
   Future<Map<String, String>> readAll({
     required Map<String, String> options,
-  }) async =>
-      Map<String, String>.of(values);
+  }) async => Map<String, String>.of(values);
 
   @override
   Future<void> deleteAll({required Map<String, String> options}) async {
@@ -80,8 +79,7 @@ class FakeSecureStorage extends FlutterSecureStoragePlatform
   @override
   Future<SecureStorageUpgradeStatus> checkUpgradeStatus({
     required Map<String, String> options,
-  }) async =>
-      SecureStorageUpgradeStatus.unsupported;
+  }) async => SecureStorageUpgradeStatus.unsupported;
 }
 
 void main() {
@@ -96,23 +94,25 @@ void main() {
   StoredSession session({
     String access = 'access-secret',
     String refresh = 'refresh-secret',
-  }) =>
-      storedSession(access: access, refresh: refresh);
+  }) => storedSession(access: access, refresh: refresh);
 
-  test('the session is written to the platform store, under one versioned key',
-      () async {
-    final store = SecureTokenStore();
+  test(
+    'the session is written to the platform store, under one versioned key',
+    () async {
+      final store = SecureTokenStore();
 
-    await store.write(session());
+      await store.write(session());
 
-    expect(storage.values.keys, <String>[SecureTokenStore.key]);
-    expect(storage.writes, 1);
-    final saved = jsonDecode(storage.values[SecureTokenStore.key]!)
-        as Map<String, Object?>;
-    expect(saved['user'], isA<Map<String, Object?>>());
-    expect(jsonEncode(saved), contains('ahmed@example.com'));
-    expect(jsonEncode(saved), contains('refresh-secret'));
-  });
+      expect(storage.values.keys, <String>[SecureTokenStore.key]);
+      expect(storage.writes, 1);
+      final saved = jsonDecode(
+        storage.values[SecureTokenStore.key]!,
+      ) as Map<String, Object?>;
+      expect(saved['user'], isA<Map<String, Object?>>());
+      expect(jsonEncode(saved), contains('ahmed@example.com'));
+      expect(jsonEncode(saved), contains('refresh-secret'));
+    },
+  );
 
   test('what was written is what a restart reads back', () async {
     await SecureTokenStore().write(session());
@@ -142,21 +142,23 @@ void main() {
     expect(await SecureTokenStore().read(), isNull);
   });
 
-  test('a store that cannot be read is not the same as nobody signed in',
-      () async {
-    storage.failReads = true;
-    final cloud = CloudSession(
-      api: FakeCloudApi(),
-      tokens: SecureTokenStore(),
-      clock: cloudClock(),
-    );
+  test(
+    'a store that cannot be read is not the same as nobody signed in',
+    () async {
+      storage.failReads = true;
+      final cloud = CloudSession(
+        api: FakeCloudApi(),
+        tokens: SecureTokenStore(),
+        clock: cloudClock(),
+      );
 
-    final readable = await cloud.restore();
+      final readable = await cloud.restore();
 
-    expect(readable, isFalse);
-    expect(cloud.storageError, isNotNull);
-    expect(cloud.isSignedIn, isFalse);
-  });
+      expect(readable, isFalse);
+      expect(cloud.storageError, isNotNull);
+      expect(cloud.isSignedIn, isFalse);
+    },
+  );
 
   test('signing out through the session removes the platform entry', () async {
     await SecureTokenStore().write(session());
@@ -191,10 +193,9 @@ void main() {
         updatedAt: DateTime(2026, 12, 1, 8),
       ),
     ]);
-    await SyncStateStore(dataDir: dir.path).save(SyncState(
-      ownerUserId: 'u_ahmed',
-      ownerEmail: 'ahmed@example.com',
-    ));
+    await SyncStateStore(
+      dataDir: dir.path,
+    ).save(SyncState(ownerUserId: 'u_ahmed', ownerEmail: 'ahmed@example.com'));
     await SecureTokenStore().write(session());
 
     final files = await dir
@@ -205,10 +206,16 @@ void main() {
     expect(files, isNotEmpty);
     for (final file in files) {
       final text = await file.readAsString();
-      expect(text, isNot(contains('access-secret')),
-          reason: '${file.path} must never carry an access token');
-      expect(text, isNot(contains('refresh-secret')),
-          reason: '${file.path} must never carry a refresh token');
+      expect(
+        text,
+        isNot(contains('access-secret')),
+        reason: '${file.path} must never carry an access token',
+      );
+      expect(
+        text,
+        isNot(contains('refresh-secret')),
+        reason: '${file.path} must never carry a refresh token',
+      );
     }
     // The same tokens are in the platform store, which is the only place they
     // are meant to be.

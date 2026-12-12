@@ -30,7 +30,8 @@ class BidiText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ambient = Directionality.of(context);
-    final align = textAlign ??
+    final align =
+        textAlign ??
         (ambient == TextDirection.rtl ? TextAlign.right : TextAlign.left);
     return Text(
       text,

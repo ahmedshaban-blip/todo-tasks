@@ -102,15 +102,24 @@ void main() {
   group('palette gaps recorded for a decision', () {
     test('the coral call to action carries white at large-text contrast', () {
       expect(
-        contrastRatio(AppColorTokens.light.onPrimary, AppColorTokens.light.primary),
+        contrastRatio(
+          AppColorTokens.light.onPrimary,
+          AppColorTokens.light.primary,
+        ),
         greaterThanOrEqualTo(3.0),
       );
       expect(
-        contrastRatio(AppColorTokens.dark.onPrimary, AppColorTokens.dark.primary),
+        contrastRatio(
+          AppColorTokens.dark.onPrimary,
+          AppColorTokens.dark.primary,
+        ),
         greaterThanOrEqualTo(2.9),
       );
       expect(
-        contrastRatio(AppColorTokens.light.onPrimary, AppColorTokens.light.primary),
+        contrastRatio(
+          AppColorTokens.light.onPrimary,
+          AppColorTokens.light.primary,
+        ),
         lessThan(4.5),
       );
     });
@@ -143,20 +152,23 @@ void main() {
       }
     });
 
-    test('the focus ring clears 3:1 on the canvas and on a card, both themes', () {
-      for (final colors in <AppColorTokens>[
-        AppColorTokens.light,
-        AppColorTokens.dark,
-      ]) {
-        expect(
-          contrastRatio(colors.focusRing, colors.background),
-          greaterThanOrEqualTo(3.0),
-        );
-        expect(
-          contrastRatio(colors.focusRing, colors.surface),
-          greaterThanOrEqualTo(3.0),
-        );
-      }
-    });
+    test(
+      'the focus ring clears 3:1 on the canvas and on a card, both themes',
+      () {
+        for (final colors in <AppColorTokens>[
+          AppColorTokens.light,
+          AppColorTokens.dark,
+        ]) {
+          expect(
+            contrastRatio(colors.focusRing, colors.background),
+            greaterThanOrEqualTo(3.0),
+          );
+          expect(
+            contrastRatio(colors.focusRing, colors.surface),
+            greaterThanOrEqualTo(3.0),
+          );
+        }
+      },
+    );
   });
 }

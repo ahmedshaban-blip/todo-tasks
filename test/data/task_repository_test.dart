@@ -30,9 +30,7 @@ void main() {
   );
 
   setUp(() async {
-    harness = await createHarness(
-      tasks: <Task>[overdue, todayTask, older],
-    );
+    harness = await createHarness(tasks: <Task>[overdue, todayTask, older]);
     repo = harness.repo;
   });
 
@@ -105,17 +103,20 @@ void main() {
     expect(repo.canUndo, isFalse);
   });
 
-  test('archiving and restoring move a task in and out of the archive', () async {
-    await repo.archive('today');
-    expect(repo.byId('today')!.isArchived, isTrue);
-    expect(
-      TaskQueries.forView(TaskView.archived, repo.tasks, repo.today).length,
-      1,
-    );
+  test(
+    'archiving and restoring move a task in and out of the archive',
+    () async {
+      await repo.archive('today');
+      expect(repo.byId('today')!.isArchived, isTrue);
+      expect(
+        TaskQueries.forView(TaskView.archived, repo.tasks, repo.today).length,
+        1,
+      );
 
-    await repo.unarchive('today');
-    expect(repo.byId('today')!.isArchived, isFalse);
-  });
+      await repo.unarchive('today');
+      expect(repo.byId('today')!.isArchived, isFalse);
+    },
+  );
 
   test('moving a late task to a day clears the overdue state', () async {
     expect(
@@ -152,14 +153,8 @@ void main() {
   });
 
   test('the auto-archive rule can be switched off', () async {
-    expect(
-      await repo.runAutoArchive(enabled: false, days: 1),
-      0,
-    );
-    expect(
-      await repo.runAutoArchive(enabled: true, days: 1),
-      1,
-    );
+    expect(await repo.runAutoArchive(enabled: false, days: 1), 0);
+    expect(await repo.runAutoArchive(enabled: true, days: 1), 1);
   });
 
   test('importing can merge without duplicating ids', () async {

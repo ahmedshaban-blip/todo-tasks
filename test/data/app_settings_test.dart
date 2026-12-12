@@ -151,11 +151,14 @@ void main() {
       expect(settings.hasWorkerUrl, isTrue);
     });
 
-    test('an address that cannot be one is kept as typed and refused', () async {
-      final settings = AppSettings(store: store);
-      await settings.setWorkerUrl('ftp://example.com');
-      expect(settings.hasWorkerUrl, isFalse);
-      expect((await store.load())['workerUrl'], 'ftp://example.com');
-    });
+    test(
+      'an address that cannot be one is kept as typed and refused',
+      () async {
+        final settings = AppSettings(store: store);
+        await settings.setWorkerUrl('ftp://example.com');
+        expect(settings.hasWorkerUrl, isFalse);
+        expect((await store.load())['workerUrl'], 'ftp://example.com');
+      },
+    );
   });
 }

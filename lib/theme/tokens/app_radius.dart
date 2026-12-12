@@ -21,11 +21,16 @@ class AppRadius {
   /// A fully round pill.
   static const double pill = 999;
 
-  static const BorderRadius cardRadius = BorderRadius.all(Radius.circular(card));
-  static const BorderRadius controlRadius =
-      BorderRadius.all(Radius.circular(control));
-  static const BorderRadius smallRadius =
-      BorderRadius.all(Radius.circular(small));
-  static const BorderRadius pillRadius =
-      BorderRadius.all(Radius.circular(pill));
+  static const BorderRadius cardRadius = BorderRadius.all(
+    Radius.circular(card),
+  );
+  static const BorderRadius controlRadius = BorderRadius.all(
+    Radius.circular(control),
+  );
+  static const BorderRadius smallRadius = BorderRadius.all(
+    Radius.circular(small),
+  );
+  static const BorderRadius pillRadius = BorderRadius.all(
+    Radius.circular(pill),
+  );
 }

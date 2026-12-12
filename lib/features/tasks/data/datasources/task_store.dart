@@ -10,7 +10,6 @@ import 'package:todo_tasks/features/tasks/data/models/task_codec.dart';
 import 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 import 'package:todo_tasks/features/tasks/domain/repositories/task_snapshot_store.dart';
 
-
 export 'package:todo_tasks/features/tasks/data/models/task_store_models.dart';
 
 part 'task_store_backups.dart';
@@ -43,10 +42,7 @@ class TaskStore implements TaskSnapshotStore {
     for (final backup in await listBackups()) {
       final loaded = await _tryRead(File(backup.path));
       if (loaded != null) {
-        return StoreLoadResult(
-          tasks: loaded.tasks,
-          recoveredFrom: backup.path,
-        );
+        return StoreLoadResult(tasks: loaded.tasks, recoveredFrom: backup.path);
       }
     }
     return const StoreLoadResult(tasks: <Task>[]);
@@ -70,8 +66,6 @@ class TaskStore implements TaskSnapshotStore {
     await dataDir.create(recursive: true);
     await AtomicFile(file).write(TaskCodec.encode(tasks, savedAt: clock.now()));
   }
-
-
 
   /// Removes the whole local copy: the task file, the previous version kept
   /// beside it, and the dated backups. Signing out promises exactly this, so
@@ -113,12 +107,6 @@ class TaskStore implements TaskSnapshotStore {
       // Same: a leftover backup must not stop a sign-out.
     }
   }
-
-
-
-
-
-
 
   Future<List<File>> _backupFiles() async {
     if (!await backupDir.exists()) return const <File>[];

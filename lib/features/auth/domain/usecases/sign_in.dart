@@ -13,9 +13,7 @@ enum SignInProblem {
 /// The result of one attempt: it worked, the input was wrong, or the service
 /// said no and said why.
 class SignInOutcome {
-  const SignInOutcome.ok()
-      : problem = null,
-        failure = null;
+  const SignInOutcome.ok() : problem = null, failure = null;
 
   const SignInOutcome.invalid(this.problem) : failure = null;
 

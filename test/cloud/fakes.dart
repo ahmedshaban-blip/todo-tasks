@@ -25,20 +25,18 @@ FixedClock cloudClock([DateTime? now]) =>
 CloudUser cloudUser({
   String id = 'u_ahmed',
   String email = 'ahmed@example.com',
-}) =>
-    CloudUser(id: id, email: email);
+}) => CloudUser(id: id, email: email);
 
 CloudTokens cloudTokens({
   String access = 'access-1',
   String refresh = 'refresh-1',
   DateTime? expiresAt,
-}) =>
-    CloudTokens(
-      accessToken: access,
-      refreshToken: refresh,
-      accessExpiresAt: expiresAt ?? DateTime(2026, 12, 8, 10, 15),
-      refreshExpiresAt: DateTime(2027, 1, 7, 10, 0),
-    );
+}) => CloudTokens(
+  accessToken: access,
+  refreshToken: refresh,
+  accessExpiresAt: expiresAt ?? DateTime(2026, 12, 8, 10, 15),
+  refreshExpiresAt: DateTime(2027, 1, 7, 10, 0),
+);
 
 StoredSession storedSession({
   String id = 'u_ahmed',
@@ -46,11 +44,10 @@ StoredSession storedSession({
   String access = 'access-1',
   String refresh = 'refresh-1',
   DateTime? expiresAt,
-}) =>
-    StoredSession(
-      user: cloudUser(id: id, email: email),
-      tokens: cloudTokens(access: access, refresh: refresh, expiresAt: expiresAt),
-    );
+}) => StoredSession(
+  user: cloudUser(id: id, email: email),
+  tokens: cloudTokens(access: access, refresh: refresh, expiresAt: expiresAt),
+);
 
 AuthResult authResult({
   String id = 'u_ahmed',
@@ -58,11 +55,10 @@ AuthResult authResult({
   String access = 'access-1',
   String refresh = 'refresh-1',
   DateTime? expiresAt,
-}) =>
-    AuthResult(
-      user: cloudUser(id: id, email: email),
-      tokens: cloudTokens(access: access, refresh: refresh, expiresAt: expiresAt),
-    );
+}) => AuthResult(
+  user: cloudUser(id: id, email: email),
+  tokens: cloudTokens(access: access, refresh: refresh, expiresAt: expiresAt),
+);
 
 /// A task with a fixed `updatedAt`, so the conflict rule has something to
 /// compare.
@@ -85,11 +81,7 @@ Task syncedTask({
   );
 }
 
-CloudTask remoteTask(
-  Task task, {
-  int cursor = 1,
-  DateTime? deletedAt,
-}) =>
+CloudTask remoteTask(Task task, {int cursor = 1, DateTime? deletedAt}) =>
     CloudTask(
       task: task,
       cursor: cursor,
@@ -111,10 +103,7 @@ class FakeCloudApi implements CloudApi {
   Future<CloudTask> Function(String id)? onDelete;
 
   @override
-  Future<AuthResult> login({
-    required String email,
-    required String password,
-  }) {
+  Future<AuthResult> login({required String email, required String password}) {
     calls.add('login:$email');
     final handler = onLogin;
     if (handler == null) throw StateError('No login handler was set.');
@@ -172,7 +161,9 @@ class FakeCloudApi implements CloudApi {
     calls.add('push:${tasks.map((task) => task.task.id).join(',')}');
     final handler = onPush;
     if (handler == null) {
-      return Future<PushResult>.value(const PushResult(results: <PushItemResult>[]));
+      return Future<PushResult>.value(
+        const PushResult(results: <PushItemResult>[]),
+      );
     }
     return handler(tasks);
   }
@@ -193,18 +184,23 @@ class FakeCloudApi implements CloudApi {
 
 /// Answers every push by accepting it, which is what a quiet sync looks like.
 PushResult acceptAll(List<CloudTask> tasks) => PushResult(
-      results: <PushItemResult>[
-        for (final task in tasks)
-          PushItemResult(id: task.task.id, applied: true, task: task),
-      ],
-    );
+  results: <PushItemResult>[
+    for (final task in tasks)
+      PushItemResult(id: task.task.id, applied: true, task: task),
+  ],
+);
 
 /// One HTTP answer, scripted. Records what the client sent.
 class FakeTransport implements HttpTransport {
   FakeTransport(this.handler);
 
-  final HttpReply Function(String method, Uri url, Map<String, String> headers,
-      String? body) handler;
+  final HttpReply Function(
+    String method,
+    Uri url,
+    Map<String, String> headers,
+    String? body,
+  )
+  handler;
 
   final List<FakeRequest> requests = <FakeRequest>[];
 
@@ -215,12 +211,14 @@ class FakeTransport implements HttpTransport {
     required Map<String, String> headers,
     String? body,
   }) async {
-    requests.add(FakeRequest(
-      method: method,
-      url: url,
-      headers: Map<String, String>.of(headers),
-      body: body,
-    ));
+    requests.add(
+      FakeRequest(
+        method: method,
+        url: url,
+        headers: Map<String, String>.of(headers),
+        body: body,
+      ),
+    );
     return handler(method, url, headers, body);
   }
 }
@@ -268,8 +266,7 @@ class CloudHarness {
   final AccountCache cache;
   final SyncController sync;
 
-  CloudServices get services =>
-      CloudServices(session: session, sync: sync);
+  CloudServices get services => CloudServices(session: session, sync: sync);
 
   Future<void> dispose() async {
     sync.dispose();
@@ -295,16 +292,14 @@ Future<CloudHarness> createCloudHarness({
   if (signedIn != null) {
     // The rows on disk belong to the account that is signed in. Nothing has
     // been pushed yet: every local row is still waiting to go up.
-    await stateStore.save(SyncState(
-      ownerUserId: signedIn.user.id,
-      ownerEmail: signedIn.user.email,
-    ));
+    await stateStore.save(
+      SyncState(ownerUserId: signedIn.user.id, ownerEmail: signedIn.user.email),
+    );
   } else if (tasks.isNotEmpty) {
     // Rows left behind by an earlier session, with no tokens to match.
-    await stateStore.save(SyncState(
-      ownerUserId: ownerUserId,
-      ownerEmail: ownerEmail,
-    ));
+    await stateStore.save(
+      SyncState(ownerUserId: ownerUserId, ownerEmail: ownerEmail),
+    );
   }
 
   final tokens = MemoryTokenStore(signedIn);

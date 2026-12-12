@@ -13,19 +13,19 @@ class _StatusBar extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     Widget hint(String key, String label) => Padding(
-          padding: const EdgeInsetsDirectional.only(start: 10),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              KeyCap(label: key),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
-              ),
-            ],
+      padding: const EdgeInsetsDirectional.only(start: 10),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          KeyCap(label: key),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
           ),
-        );
+        ],
+      ),
+    );
 
     return Container(
       height: 36,
@@ -46,7 +46,9 @@ class _StatusBar extends StatelessWidget {
                   l10n.tasksCount(taskCount),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colors.textMuted,
+                  ),
                 ),
               ),
               if (roomy) ...<Widget>[

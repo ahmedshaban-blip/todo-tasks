@@ -28,10 +28,10 @@ class TaskRepository implements TasksRepository {
     required Clock clock,
     Random? random,
     int maxUndo = 50,
-  })  : _store = store,
-        _clock = clock,
-        _random = random ?? Random(),
-        _maxUndo = maxUndo;
+  }) : _store = store,
+       _clock = clock,
+       _random = random ?? Random(),
+       _maxUndo = maxUndo;
 
   /// One broadcast stream: every listener hears every change, and a listener
   /// that arrives late is told the current list by reading [tasks].
@@ -91,14 +91,14 @@ class TaskRepository implements TasksRepository {
     startupNotice = result.recoveredFrom == null
         ? null
         : 'Recovered your tasks from a backup file after the main data file '
-            'could not be read.';
+              'could not be read.';
     _reindexSortOrder();
     _changes.add(null);
     // A backup a day, kept in the data folder, so a bad edit is never final.
     await _store.ensureDailyBackup(_tasks);
   }
 
-    @override
+  @override
   Future<Task> add({
     required String title,
     String notes = '',
@@ -108,58 +108,72 @@ class TaskRepository implements TasksRepository {
     TaskPriority priority = TaskPriority.none,
     List<String> tags = const <String>[],
     List<ChecklistItem> checklist = const <ChecklistItem>[],
-  }) => _actAdd(this, title, notes, scheduledDate, dueDate, status, priority, tags, checklist);
+  }) => _actAdd(
+    this,
+    title,
+    notes,
+    scheduledDate,
+    dueDate,
+    status,
+    priority,
+    tags,
+    checklist,
+  );
 
-    @override
+  @override
   Future<void> update(Task task) => _actUpdate(this, task);
 
-    @override
-  Future<void> setStatus(String id, TaskStatus status) => _actSetStatus(this, id, status);
+  @override
+  Future<void> setStatus(String id, TaskStatus status) =>
+      _actSetStatus(this, id, status);
 
-    @override
+  @override
   Future<void> toggleDone(String id) => _actToggleDone(this, id);
 
-    @override
-  Future<void> setChecklistItem(String taskId, String itemId, bool done) => _actSetChecklistItem(this, taskId, itemId, done);
+  @override
+  Future<void> setChecklistItem(String taskId, String itemId, bool done) =>
+      _actSetChecklistItem(this, taskId, itemId, done);
 
-    @override
-  Future<void> addChecklistItem(String taskId, String text) => _actAddChecklistItem(this, taskId, text);
+  @override
+  Future<void> addChecklistItem(String taskId, String text) =>
+      _actAddChecklistItem(this, taskId, text);
 
-    @override
-  Future<void> removeChecklistItem(String taskId, String itemId) => _actRemoveChecklistItem(this, taskId, itemId);
+  @override
+  Future<void> removeChecklistItem(String taskId, String itemId) =>
+      _actRemoveChecklistItem(this, taskId, itemId);
 
-    @override
+  @override
   Future<void> archive(String id) => _actArchive(this, id);
 
-    @override
+  @override
   Future<void> unarchive(String id) => _actUnarchive(this, id);
 
-    @override
+  @override
   Future<void> delete(String id) => _actDelete(this, id);
 
   /// Moves a task to a day. Both dates move, so a task dragged out of Overdue
   /// stops being overdue.
-    @override
-  Future<void> moveToDay(String id, DateTime day) => _actMoveToDay(this, id, day);
+  @override
+  Future<void> moveToDay(String id, DateTime day) =>
+      _actMoveToDay(this, id, day);
 
   /// Clears the whole Overdue view in one action: every late task is scheduled
   /// for today and its due date moves to today.
-    @override
+  @override
   Future<int> moveAllOverdueToToday() => _actMoveAllOverdueToToday(this);
 
   /// Archives finished tasks. With [olderThanDays] above zero, only tasks that
   /// were finished at least that many days ago.
-    @override
-  Future<int> archiveCompleted({int olderThanDays = 0}) => _actArchiveCompleted(this, olderThanDays);
+  @override
+  Future<int> archiveCompleted({int olderThanDays = 0}) =>
+      _actArchiveCompleted(this, olderThanDays);
 
   /// Called at startup: applies the auto-archive rule from settings.
-    @override
-  Future<int> runAutoArchive({
-    required bool enabled,
-    required int days,
-  }) => _actRunAutoArchive(this, enabled, days);
+  @override
+  Future<int> runAutoArchive({required bool enabled, required int days}) =>
+      _actRunAutoArchive(this, enabled, days);
 
-    @override
+  @override
   Future<void> undo() => _actUndo(this);
 
   @override
@@ -167,16 +181,18 @@ class TaskRepository implements TasksRepository {
 
   /// Imports tasks. With [replace] the imported list becomes the whole list;
   /// otherwise tasks whose id is already present are skipped.
-    @override
-  Future<int> importTasks(List<Task> incoming, {required bool replace}) => _actImportTasks(this, incoming, replace);
+  @override
+  Future<int> importTasks(List<Task> incoming, {required bool replace}) =>
+      _actImportTasks(this, incoming, replace);
 
-    @override
-  Future<int> importJson(String source, {required bool replace}) => _actImportJson(this, source, replace);
+  @override
+  Future<int> importJson(String source, {required bool replace}) =>
+      _actImportJson(this, source, replace);
 
-    @override
+  @override
   Future<void> backupNow() => _actBackupNow(this);
 
-    @override
+  @override
   Future<void> restoreBackup(String path) => _actRestoreBackup(this, path);
 
   Future<void> _replace(Task task) => _actReplace(this, task);
@@ -197,11 +213,12 @@ class TaskRepository implements TasksRepository {
   /// on disk before the next thing happens.
   /// Empties the local copy and deletes it from disk. Signing out uses this,
   /// because the confirmation says this computer's tasks and backups are gone.
-    @override
+  @override
   Future<void> clearLocalCopy() => _actClearLocalCopy(this);
 
-    @override
-  Future<void> replaceFromSync(List<Task> tasks) => _actReplaceFromSync(this, tasks);
+  @override
+  Future<void> replaceFromSync(List<Task> tasks) =>
+      _actReplaceFromSync(this, tasks);
 
   /// Forgets the undo history, for when the rows under it are gone.
   @override

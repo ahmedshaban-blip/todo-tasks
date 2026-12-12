@@ -69,8 +69,9 @@ class SidebarAccount extends StatelessWidget {
                       child: BidiText(
                         user.email,
                         maxLines: 1,
-                        style: textTheme.labelSmall
-                            ?.copyWith(color: colors.textSecondary),
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ),
                   ],

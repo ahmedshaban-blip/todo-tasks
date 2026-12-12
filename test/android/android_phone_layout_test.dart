@@ -12,6 +12,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../helpers.dart';
+
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 /// A phone is not a small window. The sizes below are the logical widths
@@ -66,7 +67,8 @@ void main() {
         makeTask(
           id: 'b',
           title: 'Call the bank about the transfer fee',
-          notes: 'Ask about the international transfer fee, and whether the '
+          notes:
+              'Ask about the international transfer fee, and whether the '
               'bank can send it before the end of the week.',
           due: DateTime(2026, 12, 10),
           sortIndex: 2,
@@ -108,9 +110,13 @@ void main() {
     if (locale != null) {
       // Saving the setting is a real file write, which only runAsync lets
       // finish inside a widget test.
-      await tester.runAsync(() => harness.settings.setLanguage(
-        locale.languageCode == 'ar' ? AppLanguage.arabic : AppLanguage.english,
-      ));
+      await tester.runAsync(
+        () => harness.settings.setLanguage(
+          locale.languageCode == 'ar'
+              ? AppLanguage.arabic
+              : AppLanguage.english,
+        ),
+      );
     }
     await tester.pumpWidget(harness.app);
     await tester.pumpAndSettle();
@@ -123,34 +129,40 @@ void main() {
   }
 
   for (final phone in phones) {
-    testWidgets('${phone.name}: the drawer reaches every view, nothing overflows',
-        (WidgetTester tester) async {
-      await pumpAt(tester, phone.size);
+    testWidgets(
+      '${phone.name}: the drawer reaches every view, nothing overflows',
+      (WidgetTester tester) async {
+        await pumpAt(tester, phone.size);
 
-      // The fixed sidebar column does not fit: it is a drawer, with a button
-      // a thumb can reach.
-      expect(find.byType(Sidebar), findsNothing);
-      expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
-      expect(find.byType(TaskRow), findsWidgets);
-      expect(tester.takeException(), isNull);
-
-      await openDrawer(tester);
-      expect(find.byType(SidebarItem), findsNWidgets(5));
-
-      for (var i = 0; i < 5; i++) {
-        // The first view is reachable in the drawer that is already open.
-        if (i > 0) await openDrawer(tester);
-        await tester.tap(find.byType(SidebarItem).at(i));
-        await tester.pumpAndSettle();
+        // The fixed sidebar column does not fit: it is a drawer, with a button
+        // a thumb can reach.
         expect(find.byType(Sidebar), findsNothing);
-        expect(tester.takeException(), isNull,
-            reason: 'a view overflowed at ${phone.name}');
-      }
-    });
+        expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
+        expect(find.byType(TaskRow), findsWidgets);
+        expect(tester.takeException(), isNull);
+
+        await openDrawer(tester);
+        expect(find.byType(SidebarItem), findsNWidgets(5));
+
+        for (var i = 0; i < 5; i++) {
+          // The first view is reachable in the drawer that is already open.
+          if (i > 0) await openDrawer(tester);
+          await tester.tap(find.byType(SidebarItem).at(i));
+          await tester.pumpAndSettle();
+          expect(find.byType(Sidebar), findsNothing);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'a view overflowed at ${phone.name}',
+          );
+        }
+      },
+    );
   }
 
-  testWidgets('a task row on a phone is a finger target, not a mouse one',
-      (WidgetTester tester) async {
+  testWidgets('a task row on a phone is a finger target, not a mouse one', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(360, 800));
 
     final row = find.widgetWithText(TaskRow, 'Review the deck');
@@ -161,7 +173,10 @@ void main() {
     final ring = find.descendant(of: row, matching: find.byType(StatusCircle));
     expect(tester.getSize(ring).shortestSide, greaterThanOrEqualTo(40));
 
-    final menu = find.descendant(of: row, matching: find.byType(PopupMenuButton<TaskAction>));
+    final menu = find.descendant(
+      of: row,
+      matching: find.byType(PopupMenuButton<TaskAction>),
+    );
     expect(tester.getSize(menu).shortestSide, greaterThanOrEqualTo(40));
 
     // The quick add field is the main way a task gets made on a phone.
@@ -170,8 +185,9 @@ void main() {
     expect(tester.getSize(quickAdd).height, greaterThanOrEqualTo(44));
   });
 
-  testWidgets('a 1.3x Android font scale does not break the phone layout',
-      (WidgetTester tester) async {
+  testWidgets('a 1.3x Android font scale does not break the phone layout', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(360, 640), textScale: 1.3);
 
     expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
@@ -188,8 +204,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the editor sits above the keyboard on a small phone',
-      (WidgetTester tester) async {
+  testWidgets('the editor sits above the keyboard on a small phone', (
+    WidgetTester tester,
+  ) async {
     const size = Size(360, 640);
     const keyboard = 290.0;
     await pumpAt(tester, size, textScale: 1.3);
@@ -202,17 +219,24 @@ void main() {
     await tester.pumpAndSettle();
 
     final dialog = find
-        .descendant(of: find.byType(DialogFrame), matching: find.byType(Material))
+        .descendant(
+          of: find.byType(DialogFrame),
+          matching: find.byType(Material),
+        )
         .first;
     expect(dialog, findsOneWidget);
-    expect(tester.getRect(dialog).bottom, lessThanOrEqualTo(size.height - keyboard));
+    expect(
+      tester.getRect(dialog).bottom,
+      lessThanOrEqualTo(size.height - keyboard),
+    );
     expect(tester.getRect(dialog).top, greaterThanOrEqualTo(0));
     expect(find.byType(SingleChildScrollView), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Arabic on a phone mirrors, and quick add still reads Arabic',
-      (WidgetTester tester) async {
+  testWidgets('Arabic on a phone mirrors, and quick add still reads Arabic', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(360, 800), locale: const Locale('ar'));
 
     expect(
@@ -237,8 +261,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the overdue bulk action fits a 360 pixel phone',
-      (WidgetTester tester) async {
+  testWidgets('the overdue bulk action fits a 360 pixel phone', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(360, 800));
 
     await openDrawer(tester);
@@ -257,8 +282,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('held sideways, the wide layout still fits a 412 pixel height',
-      (WidgetTester tester) async {
+  testWidgets('held sideways, the wide layout still fits a 412 pixel height', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(915, 412));
 
     // Wide enough for the fixed sidebar again, so the desktop shell is back.
@@ -268,8 +294,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('search works at phone width without the keyboard covering it',
-      (WidgetTester tester) async {
+  testWidgets('search works at phone width without the keyboard covering it', (
+    WidgetTester tester,
+  ) async {
     await pumpAt(tester, const Size(360, 800), keyboard: 290);
 
     final search = find.byType(TextField).first;

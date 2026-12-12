@@ -84,49 +84,62 @@ void main() {
       );
     });
 
-    test('a platform call that fails is not papered over with a fallback',
-        () async {
-      PathProviderPlatform.instance = FakePathProvider(
-        failure: const FileSystemException('no such directory'),
-      );
+    test(
+      'a platform call that fails is not papered over with a fallback',
+      () async {
+        PathProviderPlatform.instance = FakePathProvider(
+          failure: const FileSystemException('no such directory'),
+        );
 
-      await expectLater(
-        AppPaths.resolve(platform: AppPlatform.android),
-        throwsA(isA<FileSystemException>()),
-      );
-    });
+        await expectLater(
+          AppPaths.resolve(platform: AppPlatform.android),
+          throwsA(isA<FileSystemException>()),
+        );
+      },
+    );
 
-    test('the tasks written at that path come back on the next start',
-        () async {
-      final root = await Directory.systemTemp.createTemp('todo_android_home');
-      addTearDown(() async {
-        if (await root.exists()) await root.delete(recursive: true);
-      });
-      PathProviderPlatform.instance = FakePathProvider(support: root.path);
+    test(
+      'the tasks written at that path come back on the next start',
+      () async {
+        final root = await Directory.systemTemp.createTemp('todo_android_home');
+        addTearDown(() async {
+          if (await root.exists()) await root.delete(recursive: true);
+        });
+        PathProviderPlatform.instance = FakePathProvider(support: root.path);
 
-      final paths = await AppPaths.resolve(platform: AppPlatform.android);
-      expect(paths.dataDir, p.join(root.path, 'TodoTasks'));
+        final paths = await AppPaths.resolve(platform: AppPlatform.android);
+        expect(paths.dataDir, p.join(root.path, 'TodoTasks'));
 
-      final clock = FixedClock(DateTime(2026, 12, 8, 9));
-      final first = TaskStore(dataDir: Directory(paths.dataDir), clock: clock);
-      await first.save(<Task>[
-        Task(
-          id: 't1',
-          title: 'Added on the phone',
-          createdAt: DateTime(2026, 12, 1, 8),
-          updatedAt: DateTime(2026, 12, 1, 8),
-        ),
-      ]);
+        final clock = FixedClock(DateTime(2026, 12, 8, 9));
+        final first = TaskStore(
+          dataDir: Directory(paths.dataDir),
+          clock: clock,
+        );
+        await first.save(<Task>[
+          Task(
+            id: 't1',
+            title: 'Added on the phone',
+            createdAt: DateTime(2026, 12, 1, 8),
+            updatedAt: DateTime(2026, 12, 1, 8),
+          ),
+        ]);
 
-      // A second launch resolves the same folder and reads what the first one
-      // wrote, which is what "the app remembers your tasks" means on a phone.
-      final again = await AppPaths.resolve(platform: AppPlatform.android);
-      final second = TaskStore(dataDir: Directory(again.dataDir), clock: clock);
-      final loaded = await second.load();
+        // A second launch resolves the same folder and reads what the first one
+        // wrote, which is what "the app remembers your tasks" means on a phone.
+        final again = await AppPaths.resolve(platform: AppPlatform.android);
+        final second = TaskStore(
+          dataDir: Directory(again.dataDir),
+          clock: clock,
+        );
+        final loaded = await second.load();
 
-      expect(loaded.tasks.single.title, 'Added on the phone');
-      expect(await Directory(p.join(root.path, 'TodoTasks')).exists(), isTrue);
-    });
+        expect(loaded.tasks.single.title, 'Added on the phone');
+        expect(
+          await Directory(p.join(root.path, 'TodoTasks')).exists(),
+          isTrue,
+        );
+      },
+    );
   });
 
   group('the desktops keep the folders they already had', () {
@@ -145,10 +158,15 @@ void main() {
     test('Windows: APPDATA when LOCALAPPDATA is missing', () async {
       final paths = await AppPaths.resolve(
         platform: AppPlatform.windows,
-        environment: const <String, String>{'APPDATA': r'C:\Users\Ahmed\AppData\Roaming'},
+        environment: const <String, String>{
+          'APPDATA': r'C:\Users\Ahmed\AppData\Roaming',
+        },
       );
 
-      expect(paths.dataDir, p.join(r'C:\Users\Ahmed\AppData\Roaming', 'TodoTasks'));
+      expect(
+        paths.dataDir,
+        p.join(r'C:\Users\Ahmed\AppData\Roaming', 'TodoTasks'),
+      );
     });
 
     test('macOS: Application Support', () async {
@@ -181,24 +199,32 @@ void main() {
       final provider = FakePathProvider(support: '/never/used');
       PathProviderPlatform.instance = provider;
 
-      await AppPaths.resolve(platform: AppPlatform.windows, environment: desktopEnvironment);
-      await AppPaths.resolve(platform: AppPlatform.linux, environment: desktopEnvironment);
+      await AppPaths.resolve(
+        platform: AppPlatform.windows,
+        environment: desktopEnvironment,
+      );
+      await AppPaths.resolve(
+        platform: AppPlatform.linux,
+        environment: desktopEnvironment,
+      );
 
       expect(provider.supportCalls, 0);
     });
   });
 
-  test('an explicit folder wins over the platform, which is what tests use',
-      () async {
-    final provider = FakePathProvider(support: '/never/used');
-    PathProviderPlatform.instance = provider;
+  test(
+    'an explicit folder wins over the platform, which is what tests use',
+    () async {
+      final provider = FakePathProvider(support: '/never/used');
+      PathProviderPlatform.instance = provider;
 
-    final paths = await AppPaths.resolve(
-      overrideDataDir: '/tmp/somewhere',
-      platform: AppPlatform.android,
-    );
+      final paths = await AppPaths.resolve(
+        overrideDataDir: '/tmp/somewhere',
+        platform: AppPlatform.android,
+      );
 
-    expect(paths.dataDir, '/tmp/somewhere');
-    expect(provider.supportCalls, 0);
-  });
+      expect(paths.dataDir, '/tmp/somewhere');
+      expect(provider.supportCalls, 0);
+    },
+  );
 }

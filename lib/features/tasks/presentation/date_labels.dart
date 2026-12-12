@@ -58,10 +58,10 @@ class DateLabels {
       };
 
   static String view(TaskView view, AppLocalizations l10n) => switch (view) {
-        TaskView.today => l10n.navToday,
-        TaskView.upcoming => l10n.navUpcoming,
-        TaskView.completed => l10n.navCompleted,
-        TaskView.overdue => l10n.navOverdue,
-        TaskView.archived => l10n.navArchived,
-      };
+    TaskView.today => l10n.navToday,
+    TaskView.upcoming => l10n.navUpcoming,
+    TaskView.completed => l10n.navCompleted,
+    TaskView.overdue => l10n.navOverdue,
+    TaskView.archived => l10n.navArchived,
+  };
 }

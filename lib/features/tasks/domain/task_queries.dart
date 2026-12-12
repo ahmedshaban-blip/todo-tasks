@@ -24,32 +24,29 @@ class TaskQueries {
           final scheduledToday = scheduled != null && !scheduled.isAfter(now);
           final dueToday = due != null && !due.isAfter(now);
           return scheduledToday || dueToday;
-        }).toList()
-          ..sort((a, b) => _compareToday(a, b, now));
+        }).toList()..sort((a, b) => _compareToday(a, b, now));
 
       case TaskView.upcoming:
         return all.where((task) {
           if (!task.isActive) return false;
           return _nextDay(task, now) != null;
-        }).toList()
-          ..sort((a, b) {
-            final dayA = _nextDay(a, now)!;
-            final dayB = _nextDay(b, now)!;
-            final byDay = dayA.compareTo(dayB);
-            if (byDay != 0) return byDay;
-            return compare(a, b);
-          });
+        }).toList()..sort((a, b) {
+          final dayA = _nextDay(a, now)!;
+          final dayB = _nextDay(b, now)!;
+          final byDay = dayA.compareTo(dayB);
+          if (byDay != 0) return byDay;
+          return compare(a, b);
+        });
 
       case TaskView.overdue:
         return all.where((task) {
           final due = task.dueDate;
           return task.isActive && due != null && due.isBefore(now);
-        }).toList()
-          ..sort((a, b) {
-            final byDue = a.dueDate!.compareTo(b.dueDate!);
-            if (byDue != 0) return byDue;
-            return compare(a, b);
-          });
+        }).toList()..sort((a, b) {
+          final byDue = a.dueDate!.compareTo(b.dueDate!);
+          if (byDue != 0) return byDue;
+          return compare(a, b);
+        });
 
       case TaskView.completed:
         return all.where((task) => !task.isArchived && task.isFinished).toList()
@@ -60,13 +57,13 @@ class TaskQueries {
           });
 
       case TaskView.archived:
-        return all.where((task) => task.isArchived).toList()
-          ..sort((a, b) {
-            final byTime = (b.archivedAt ?? b.updatedAt)
-                .compareTo(a.archivedAt ?? a.updatedAt);
-            if (byTime != 0) return byTime;
-            return compare(a, b);
-          });
+        return all.where((task) => task.isArchived).toList()..sort((a, b) {
+          final byTime = (b.archivedAt ?? b.updatedAt).compareTo(
+            a.archivedAt ?? a.updatedAt,
+          );
+          if (byTime != 0) return byTime;
+          return compare(a, b);
+        });
     }
   }
 
@@ -82,15 +79,23 @@ class TaskQueries {
       case TaskView.overdue:
         return <TaskGroup>[TaskGroup(day: null, tasks: tasks)];
       case TaskView.upcoming:
-        return _groupBy(tasks, (task) => _nextDay(task, now), descending: false);
+        return _groupBy(
+          tasks,
+          (task) => _nextDay(task, now),
+          descending: false,
+        );
       case TaskView.completed:
-        return _groupBy(tasks, (task) => DateX.dateOnly(_finishedAt(task)),
-            descending: true);
+        return _groupBy(
+          tasks,
+          (task) => DateX.dateOnly(_finishedAt(task)),
+          descending: true,
+        );
       case TaskView.archived:
         return _groupBy(
-            tasks,
-            (task) => DateX.dateOnly(task.archivedAt ?? task.updatedAt),
-            descending: true);
+          tasks,
+          (task) => DateX.dateOnly(task.archivedAt ?? task.updatedAt),
+          descending: true,
+        );
     }
   }
 
@@ -133,8 +138,7 @@ class TaskQueries {
     return compare(a, b);
   }
 
-  static DateTime _finishedAt(Task task) =>
-      task.completedAt ?? task.updatedAt;
+  static DateTime _finishedAt(Task task) => task.completedAt ?? task.updatedAt;
 
   static DateTime? _nextDay(Task task, DateTime today) {
     final now = day(today);
@@ -166,8 +170,7 @@ class TaskQueries {
         return descending ? b.compareTo(a) : a.compareTo(b);
       });
     return <TaskGroup>[
-      for (final key in keys)
-        TaskGroup(day: key, tasks: buckets[key]!),
+      for (final key in keys) TaskGroup(day: key, tasks: buckets[key]!),
     ];
   }
 }

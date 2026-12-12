@@ -45,8 +45,8 @@ class PaletteRow extends StatelessWidget {
                 child: BidiText(
                   command.label,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: selected ? colors.textPrimary : colors.textSecondary,
-                      ),
+                    color: selected ? colors.textPrimary : colors.textSecondary,
+                  ),
                 ),
               ),
               if (command.shortcut != null) KeyCap(label: command.shortcut!),

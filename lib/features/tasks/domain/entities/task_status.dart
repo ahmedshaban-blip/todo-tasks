@@ -6,7 +6,8 @@ enum TaskStatus { notStarted, inProgress, done, cancelled }
 enum TaskPriority { none, low, medium, high }
 
 extension TaskStatusX on TaskStatus {
-  bool get isFinished => this == TaskStatus.done || this == TaskStatus.cancelled;
+  bool get isFinished =>
+      this == TaskStatus.done || this == TaskStatus.cancelled;
 
   static TaskStatus fromStorage(Object? value) {
     for (final status in TaskStatus.values) {

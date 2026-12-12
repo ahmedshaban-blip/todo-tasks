@@ -20,7 +20,11 @@ class TaskDragFeedback extends StatelessWidget {
         borderRadius: AppRadius.smallRadius,
         border: Border.all(color: colors.accent),
         boxShadow: <BoxShadow>[
-          BoxShadow(color: colors.shadow, blurRadius: 16, offset: const Offset(0, 6)),
+          BoxShadow(
+            color: colors.shadow,
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
         ],
       ),
       child: BidiText(

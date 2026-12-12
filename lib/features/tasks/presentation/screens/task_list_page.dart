@@ -103,8 +103,9 @@ class TaskListPageState extends State<TaskListPage> {
               ),
               count: item.count,
               showDropHint: drop != null,
-              onAcceptDrop:
-                  drop == null ? null : (taskId) => drop(item.day, taskId),
+              onAcceptDrop: drop == null
+                  ? null
+                  : (taskId) => drop(item.day, taskId),
             );
           }
           final task = item as Task;

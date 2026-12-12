@@ -70,14 +70,12 @@ class _ChecklistEditorState extends State<ChecklistEditor> {
                     item.text,
                     softWrap: true,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: item.done
-                              ? colors.textMuted
-                              : colors.textPrimary,
-                          decoration: item.done
-                              ? TextDecoration.lineThrough
-                              : TextDecoration.none,
-                          decorationColor: colors.textMuted,
-                        ),
+                      color: item.done ? colors.textMuted : colors.textPrimary,
+                      decoration: item.done
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                      decorationColor: colors.textMuted,
+                    ),
                   ),
                 ),
                 InkResponse(

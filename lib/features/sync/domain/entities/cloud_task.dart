@@ -32,17 +32,18 @@ class CloudTask {
   int get updatedAtMillis => effectiveUpdatedAt.millisecondsSinceEpoch;
 
   Map<String, Object?> toWire() => <String, Object?>{
-        ...task.toJson(),
-        'deletedAt': deletedAt?.toUtc().toIso8601String(),
-      };
+    ...task.toJson(),
+    'deletedAt': deletedAt?.toUtc().toIso8601String(),
+  };
 
   factory CloudTask.fromJson(Map<String, Object?> json) => CloudTask(
-        task: Task.fromJson(json),
-        deletedAt: DateTime.tryParse((json['deletedAt'] as String?) ?? ''),
-        cursor: (json['cursor'] as num?)?.toInt() ?? 0,
-        serverUpdatedAt:
-            DateTime.tryParse((json['serverUpdatedAt'] as String?) ?? ''),
-      );
+    task: Task.fromJson(json),
+    deletedAt: DateTime.tryParse((json['deletedAt'] as String?) ?? ''),
+    cursor: (json['cursor'] as num?)?.toInt() ?? 0,
+    serverUpdatedAt: DateTime.tryParse(
+      (json['serverUpdatedAt'] as String?) ?? '',
+    ),
+  );
 
   @override
   String toString() =>
@@ -51,7 +52,6 @@ class CloudTask {
 
 /// One page of a pull.
 @immutable
-
 class TaskPage {
   const TaskPage({
     required this.tasks,

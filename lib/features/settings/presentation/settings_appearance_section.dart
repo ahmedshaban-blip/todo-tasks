@@ -30,17 +30,20 @@ class SettingsAppearanceSection extends StatelessWidget {
               SettingsChoice(
                 label: l10n.themeSystem,
                 selected: language == AppLanguage.system,
-                onTap: () => unawaited(settings.setLanguage(AppLanguage.system)),
+                onTap: () =>
+                    unawaited(settings.setLanguage(AppLanguage.system)),
               ),
               SettingsChoice(
                 label: 'English',
                 selected: language == AppLanguage.english,
-                onTap: () => unawaited(settings.setLanguage(AppLanguage.english)),
+                onTap: () =>
+                    unawaited(settings.setLanguage(AppLanguage.english)),
               ),
               SettingsChoice(
                 label: 'العربية',
                 selected: language == AppLanguage.arabic,
-                onTap: () => unawaited(settings.setLanguage(AppLanguage.arabic)),
+                onTap: () =>
+                    unawaited(settings.setLanguage(AppLanguage.arabic)),
               ),
             ],
           ),
@@ -54,17 +57,20 @@ class SettingsAppearanceSection extends StatelessWidget {
               SettingsChoice(
                 label: l10n.themeLight,
                 selected: themeMode == AppThemeMode.light,
-                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.light)),
+                onTap: () =>
+                    unawaited(settings.setThemeMode(AppThemeMode.light)),
               ),
               SettingsChoice(
                 label: l10n.themeDark,
                 selected: themeMode == AppThemeMode.dark,
-                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.dark)),
+                onTap: () =>
+                    unawaited(settings.setThemeMode(AppThemeMode.dark)),
               ),
               SettingsChoice(
                 label: l10n.themeSystem,
                 selected: themeMode == AppThemeMode.system,
-                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.system)),
+                onTap: () =>
+                    unawaited(settings.setThemeMode(AppThemeMode.system)),
               ),
             ],
           ),

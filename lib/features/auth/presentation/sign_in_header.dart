@@ -10,20 +10,20 @@ class SignInHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Row(
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: <Widget>[
-    ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: Image.asset(
-        'assets/icon/app_icon.png',
-        width: 34,
-        height: 34,
-        filterQuality: FilterQuality.medium,
-      ),
-    ),
-    const SizedBox(width: 10),
-    Text(AppInfo.name, style: textTheme.titleLarge),
-  ],
-);
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: Image.asset(
+            'assets/icon/app_icon.png',
+            width: 34,
+            height: 34,
+            filterQuality: FilterQuality.medium,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text(AppInfo.name, style: textTheme.titleLarge),
+      ],
+    );
   }
 }

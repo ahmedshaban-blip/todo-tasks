@@ -38,9 +38,8 @@ class DialogFrame extends StatelessWidget {
     final media = MediaQuery.of(context);
     final compact = media.size.width < AppSizes.compactBreakpoint;
     final inset = compact ? 10.0 : 24.0;
-    final maxHeight =
-        (media.size.height - media.viewInsets.bottom - inset * 2)
-            .clamp(220.0, 680.0);
+    final maxHeight = (media.size.height - media.viewInsets.bottom - inset * 2)
+        .clamp(220.0, 680.0);
 
     return Dialog(
       backgroundColor: colors.background,
@@ -73,7 +72,8 @@ class DialogFrame extends StatelessWidget {
                     color: colors.textMuted,
                     splashRadius: 18,
                     visualDensity: VisualDensity.compact,
-                    tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
                   ),
                 ],
               ),

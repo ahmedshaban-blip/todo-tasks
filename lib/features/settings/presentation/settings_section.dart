@@ -19,9 +19,7 @@ class SettingsSection extends StatelessWidget {
         children: <Widget>[
           BidiText(
             label,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
+            style: Theme.of(context).textTheme.labelSmall
                 ?.copyWith(color: colors.textMuted, letterSpacing: 0.4),
           ),
           const SizedBox(height: 8),

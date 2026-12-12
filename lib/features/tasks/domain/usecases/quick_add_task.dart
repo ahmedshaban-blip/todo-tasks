@@ -14,10 +14,7 @@ class QuickAddTask {
   final TasksRepository _repository;
 
   /// The new task, or null when there was nothing to add.
-  Future<Task?> call(
-    QuickAddResult result, {
-    DateTime? defaultScheduledDay,
-  }) {
+  Future<Task?> call(QuickAddResult result, {DateTime? defaultScheduledDay}) {
     if (result.isEmpty) return Future<Task?>.value();
     return _repository.add(
       title: result.title,

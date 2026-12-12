@@ -101,19 +101,22 @@ void main() {
   });
 
   group('task editor cubit', () {
-    test('a new task starts empty and takes the scheduling the shell passed', () {
-      final day = DateTime(2026, 12, 12);
-      final cubit = TaskEditorCubit.forDraft(initialScheduledDay: day);
-      addTearDown(cubit.close);
+    test(
+      'a new task starts empty and takes the scheduling the shell passed',
+      () {
+        final day = DateTime(2026, 12, 12);
+        final cubit = TaskEditorCubit.forDraft(initialScheduledDay: day);
+        addTearDown(cubit.close);
 
-      expect(cubit.state.scheduled, day);
-      expect(cubit.state.due, isNull);
-      expect(cubit.state.status, TaskStatus.notStarted);
-      expect(cubit.state.priority, TaskPriority.none);
-      expect(cubit.state.tags, isEmpty);
-      expect(cubit.state.checklist, isEmpty);
-      expect(cubit.state.error, isNull);
-    });
+        expect(cubit.state.scheduled, day);
+        expect(cubit.state.due, isNull);
+        expect(cubit.state.status, TaskStatus.notStarted);
+        expect(cubit.state.priority, TaskPriority.none);
+        expect(cubit.state.tags, isEmpty);
+        expect(cubit.state.checklist, isEmpty);
+        expect(cubit.state.error, isNull);
+      },
+    );
 
     test('clearing a date leaves the other date alone', () {
       final cubit = TaskEditorCubit.forDraft(
@@ -226,21 +229,24 @@ void main() {
       expect(cubit.state.error, isNull);
     });
 
-    test('switching mode clears the message and can start in register mode', () {
-      final cubit = SignInCubit(registering: true);
-      addTearDown(cubit.close);
+    test(
+      'switching mode clears the message and can start in register mode',
+      () {
+        final cubit = SignInCubit(registering: true);
+        addTearDown(cubit.close);
 
-      expect(cubit.state.registering, isTrue);
-      cubit.failed('bad');
-      cubit.switchedMode();
-      expect(cubit.state.registering, isFalse);
-      expect(cubit.state.error, isNull);
+        expect(cubit.state.registering, isTrue);
+        cubit.failed('bad');
+        cubit.switchedMode();
+        expect(cubit.state.registering, isFalse);
+        expect(cubit.state.error, isNull);
 
-      cubit.togglePassword();
-      expect(cubit.state.showPassword, isTrue);
-      cubit.togglePassword();
-      expect(cubit.state.showPassword, isFalse);
-    });
+        cubit.togglePassword();
+        expect(cubit.state.showPassword, isTrue);
+        cubit.togglePassword();
+        expect(cubit.state.showPassword, isFalse);
+      },
+    );
   });
 
   group('settings dialog cubit', () {

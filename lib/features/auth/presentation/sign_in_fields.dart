@@ -40,59 +40,54 @@ class SignInFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-FieldLabel(l10n.emailLabel),
-const SizedBox(height: 6),
-TextField(
-  controller: email,
-  focusNode: emailFocus,
-  enabled: !busy,
-  keyboardType: TextInputType.emailAddress,
-  textInputAction: TextInputAction.next,
-  // An address is Latin text: it reads left to right even
-  // in an Arabic window.
-  textDirection: TextDirection.ltr,
-  textAlign: TextAlign.left,
-  autofillHints: const <String>[AutofillHints.email],
-  onSubmitted: (_) => passwordFocus.requestFocus(),
-  decoration: InputDecoration(
-    hintText: l10n.emailHint,
-    isDense: true,
-  ),
-),
-const SizedBox(height: 16),
-FieldLabel(l10n.passwordLabel),
-const SizedBox(height: 6),
-TextField(
-  controller: password,
-  focusNode: passwordFocus,
-  enabled: !busy,
-  obscureText: !showPassword,
-  textDirection: TextDirection.ltr,
-  textAlign: TextAlign.left,
-  autofillHints: const <String>[AutofillHints.password],
-  onSubmitted: (_) => unawaited(submit()),
-  decoration: InputDecoration(
-    isDense: true,
-    suffixIcon: IconButton(
-      onPressed: () =>
-          onTogglePassword(),
-      icon: Icon(
-        showPassword
-            ? Icons.visibility_off_outlined
-            : Icons.visibility_outlined,
-        size: 17,
-      ),
-      color: colors.textMuted,
-      tooltip: l10n.passwordLabel,
-    ),
-  ),
-),
-const SizedBox(height: 6),
-BidiText(
-  l10n.passwordHint,
-  style: textTheme.labelSmall
-      ?.copyWith(color: colors.textMuted),
-),
+        FieldLabel(l10n.emailLabel),
+        const SizedBox(height: 6),
+        TextField(
+          controller: email,
+          focusNode: emailFocus,
+          enabled: !busy,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          // An address is Latin text: it reads left to right even
+          // in an Arabic window.
+          textDirection: TextDirection.ltr,
+          textAlign: TextAlign.left,
+          autofillHints: const <String>[AutofillHints.email],
+          onSubmitted: (_) => passwordFocus.requestFocus(),
+          decoration: InputDecoration(hintText: l10n.emailHint, isDense: true),
+        ),
+        const SizedBox(height: 16),
+        FieldLabel(l10n.passwordLabel),
+        const SizedBox(height: 6),
+        TextField(
+          controller: password,
+          focusNode: passwordFocus,
+          enabled: !busy,
+          obscureText: !showPassword,
+          textDirection: TextDirection.ltr,
+          textAlign: TextAlign.left,
+          autofillHints: const <String>[AutofillHints.password],
+          onSubmitted: (_) => unawaited(submit()),
+          decoration: InputDecoration(
+            isDense: true,
+            suffixIcon: IconButton(
+              onPressed: () => onTogglePassword(),
+              icon: Icon(
+                showPassword
+                    ? Icons.visibility_off_outlined
+                    : Icons.visibility_outlined,
+                size: 17,
+              ),
+              color: colors.textMuted,
+              tooltip: l10n.passwordLabel,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        BidiText(
+          l10n.passwordHint,
+          style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
+        ),
       ],
     );
   }

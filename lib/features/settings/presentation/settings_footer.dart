@@ -15,31 +15,31 @@ class SettingsFooter extends StatelessWidget {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
     return Wrap(
-  alignment: WrapAlignment.spaceBetween,
-  crossAxisAlignment: WrapCrossAlignment.center,
-  spacing: 12,
-  runSpacing: 8,
-  children: <Widget>[
-    Text(
-      l10n.version(AppInfo.version),
-      style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
-    ),
-    // Closing is not the primary action of this sheet: restore and back up
-    // are. So it is a quiet outline in the brand ink, and the coral stays on
-    // the one action that changes something.
-    OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: colors.accent,
-        side: BorderSide(color: colors.border),
-        backgroundColor: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.controlRadius,
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 12,
+      runSpacing: 8,
+      children: <Widget>[
+        Text(
+          l10n.version(AppInfo.version),
+          style: textTheme.labelSmall?.copyWith(color: colors.textMuted),
         ),
-      ),
-      onPressed: () => Navigator.of(context).pop(),
-      child: Text(l10n.close),
-    ),
-  ],
-);
+        // Closing is not the primary action of this sheet: restore and back up
+        // are. So it is a quiet outline in the brand ink, and the coral stays on
+        // the one action that changes something.
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: colors.accent,
+            side: BorderSide(color: colors.border),
+            backgroundColor: colors.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: AppRadius.controlRadius,
+            ),
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.close),
+        ),
+      ],
+    );
   }
 }

@@ -23,6 +23,7 @@ AuthResult _authResult(Map<String, Object?> body, Clock clock) {
     );
   }
 }
+
 CloudTask _parseTask(Map<String, Object?> json) {
   try {
     return CloudTask.fromJson(json);
@@ -34,6 +35,7 @@ CloudTask _parseTask(Map<String, Object?> json) {
     );
   }
 }
+
 Map<String, Object?> _decode(HttpReply reply) {
   Map<String, Object?>? json;
   if (reply.body.trim().isNotEmpty) {
@@ -50,8 +52,8 @@ Map<String, Object?> _decode(HttpReply reply) {
   }
 
   final code = (json?['error'] as String?) ?? 'http_${reply.status}';
-  final message = (json?['message'] as String?) ??
-      'The server answered ${reply.status}.';
+  final message =
+      (json?['message'] as String?) ?? 'The server answered ${reply.status}.';
 
   CloudTask? serverTask;
   final details = json?['details'];

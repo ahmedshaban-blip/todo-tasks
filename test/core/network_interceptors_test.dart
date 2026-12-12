@@ -20,7 +20,9 @@ void main() {
       // The adapter answers without a socket, so the header can be inspected
       // exactly as the server would receive it.
       String? seen;
-      dio.httpClientAdapter = _CapturingAdapter((options) => seen = options.headers[AuthInterceptor.header] as String?);
+      dio.httpClientAdapter = _CapturingAdapter(
+        (options) => seen = options.headers[AuthInterceptor.header] as String?,
+      );
 
       await dio.requestUri<String>(Uri.parse('https://example.test/api/tasks'));
 
@@ -36,11 +38,15 @@ void main() {
       )..interceptors.add(AuthInterceptor(accessToken: () async => 'stale'));
 
       String? seen;
-      dio.httpClientAdapter = _CapturingAdapter((options) => seen = options.headers[AuthInterceptor.header] as String?);
+      dio.httpClientAdapter = _CapturingAdapter(
+        (options) => seen = options.headers[AuthInterceptor.header] as String?,
+      );
 
       await dio.requestUri<String>(
         Uri.parse('https://example.test/api/tasks'),
-        options: Options(headers: <String, String>{'authorization': 'Bearer fresh'}),
+        options: Options(
+          headers: <String, String>{'authorization': 'Bearer fresh'},
+        ),
       );
 
       expect(seen, 'Bearer fresh');
@@ -55,7 +61,9 @@ void main() {
       )..interceptors.add(AuthInterceptor(accessToken: () async => null));
 
       String? seen;
-      dio.httpClientAdapter = _CapturingAdapter((options) => seen = options.headers[AuthInterceptor.header] as String?);
+      dio.httpClientAdapter = _CapturingAdapter(
+        (options) => seen = options.headers[AuthInterceptor.header] as String?,
+      );
 
       await dio.requestUri<String>(Uri.parse('https://example.test/api/tasks'));
 
@@ -73,10 +81,12 @@ void main() {
     });
 
     test('wires the token interceptor only when a token source is given', () {
-      expect(DioFactory.build().interceptors.whereType<AuthInterceptor>(), isEmpty);
       expect(
-        DioFactory.build(accessToken: () async => 'x')
-            .interceptors
+        DioFactory.build().interceptors.whereType<AuthInterceptor>(),
+        isEmpty,
+      );
+      expect(
+        DioFactory.build(accessToken: () async => 'x').interceptors
             .whereType<AuthInterceptor>(),
         hasLength(1),
       );
@@ -107,9 +117,13 @@ class _CapturingAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     onRequest(options);
-    return ResponseBody.fromString('{}', 200, headers: <String, List<String>>{
-      Headers.contentTypeHeader: <String>[Headers.jsonContentType],
-    });
+    return ResponseBody.fromString(
+      '{}',
+      200,
+      headers: <String, List<String>>{
+        Headers.contentTypeHeader: <String>[Headers.jsonContentType],
+      },
+    );
   }
 
   @override

@@ -11,10 +11,12 @@ void main() {
   late TasksCubit cubit;
 
   setUp(() async {
-    harness = await createHarness(tasks: <Task>[
-      makeTask(id: 'a', title: 'أول مهمة', scheduled: DateTime(2026, 12, 8)),
-      makeTask(id: 'b', title: 'second', status: TaskStatus.done),
-    ]);
+    harness = await createHarness(
+      tasks: <Task>[
+        makeTask(id: 'a', title: 'أول مهمة', scheduled: DateTime(2026, 12, 8)),
+        makeTask(id: 'b', title: 'second', status: TaskStatus.done),
+      ],
+    );
     cubit = TasksCubit(harness.repo);
   });
 

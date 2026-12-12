@@ -5,37 +5,39 @@ import 'package:todo_tasks/theme/app_theme.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/day_header.dart';
 
 void main() {
-  Future<void> pumpHeader(
-    WidgetTester tester,
-    Widget child,
-  ) async {
-    await tester.pumpWidget(MaterialApp(
-      theme: AppTheme.build(brightness: Brightness.light, arabic: false),
-      locale: const Locale('en'),
-      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
-      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      home: Scaffold(body: Column(children: <Widget>[child])),
-    ));
+  Future<void> pumpHeader(WidgetTester tester, Widget child) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.build(brightness: Brightness.light, arabic: false),
+        locale: const Locale('en'),
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        home: Scaffold(body: Column(children: <Widget>[child])),
+      ),
+    );
   }
 
-  testWidgets('the heading shows its label and how many tasks are under it',
-      (tester) async {
+  testWidgets('the heading shows its label and how many tasks are under it', (
+    tester,
+  ) async {
     await pumpHeader(tester, const DayHeader(label: 'Tomorrow', count: 4));
     expect(find.text('Tomorrow'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
   });
 
-  testWidgets('a heading with nowhere to drop is not a drop target',
-      (tester) async {
+  testWidgets('a heading with nowhere to drop is not a drop target', (
+    tester,
+  ) async {
     await pumpHeader(tester, const DayHeader(label: 'Tomorrow', count: 1));
     expect(find.byType(DragTarget<String>), findsNothing);
   });
 
-  testWidgets('a heading that accepts drops hands the task id over',
-      (tester) async {
+  testWidgets('a heading that accepts drops hands the task id over', (
+    tester,
+  ) async {
     String? dropped;
     await pumpHeader(
       tester,
@@ -56,12 +58,17 @@ void main() {
       ),
     );
 
-    final gesture = await tester.startGesture(tester.getCenter(find.text('drag me')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('drag me')),
+    );
     await tester.pump();
     await gesture.moveTo(tester.getCenter(find.byType(DayHeader)));
     await tester.pump();
-    expect(find.byIcon(Icons.move_to_inbox_outlined), findsOneWidget,
-        reason: 'the hint appears while a task is over the day');
+    expect(
+      find.byIcon(Icons.move_to_inbox_outlined),
+      findsOneWidget,
+      reason: 'the hint appears while a task is over the day',
+    );
 
     await gesture.up();
     await tester.pumpAndSettle();
@@ -69,8 +76,9 @@ void main() {
     expect(find.byIcon(Icons.move_to_inbox_outlined), findsNothing);
   });
 
-  testWidgets('a heading without the hint says nothing while hovering',
-      (tester) async {
+  testWidgets('a heading without the hint says nothing while hovering', (
+    tester,
+  ) async {
     await pumpHeader(
       tester,
       Column(
@@ -85,7 +93,9 @@ void main() {
       ),
     );
 
-    final gesture = await tester.startGesture(tester.getCenter(find.text('drag me')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('drag me')),
+    );
     await tester.pump();
     await gesture.moveTo(tester.getCenter(find.byType(DayHeader)));
     await tester.pump();
@@ -115,7 +125,9 @@ void main() {
       ),
     );
 
-    final gesture = await tester.startGesture(tester.getCenter(find.text('drag me')));
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('drag me')),
+    );
     await tester.pump();
     await gesture.moveTo(tester.getCenter(find.byType(DayHeader)));
     await tester.pump();

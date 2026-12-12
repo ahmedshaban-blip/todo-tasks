@@ -24,7 +24,7 @@ class NetworkException extends AppException {
 /// The server answered, and the answer was a failure.
 class ServerException extends AppException {
   const ServerException(this.status, [String? message])
-      : super(message ?? 'The server could not complete that.');
+    : super(message ?? 'The server could not complete that.');
 
   final int status;
 }

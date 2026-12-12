@@ -6,7 +6,8 @@ import 'package:todo_tasks/features/sync/presentation/sync_public.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 
 class SettingsAccountPanel extends StatelessWidget {
-  const SettingsAccountPanel({super.key, 
+  const SettingsAccountPanel({
+    super.key,
     required this.cloud,
     this.onSignIn,
     this.onSignOut,
@@ -36,8 +37,9 @@ class SettingsAccountPanel extends StatelessWidget {
               Expanded(
                 child: BidiText(
                   l10n.syncSignedOut,
-                  style: textTheme.bodySmall
-                      ?.copyWith(color: colors.textSecondary),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colors.textSecondary,
+                  ),
                 ),
               ),
               OutlinedButton.icon(
@@ -55,15 +57,19 @@ class SettingsAccountPanel extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                Icon(Icons.account_circle_outlined,
-                    size: 15, color: colors.textMuted),
+                Icon(
+                  Icons.account_circle_outlined,
+                  size: 15,
+                  color: colors.textMuted,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: BidiText(
                     user.email,
                     maxLines: 1,
-                    style: textTheme.bodySmall
-                        ?.copyWith(color: colors.textSecondary),
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.textSecondary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),

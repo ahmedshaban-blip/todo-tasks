@@ -32,9 +32,7 @@ class EmptyState extends StatelessWidget {
             BidiText(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
+              style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(color: colors.textMuted),
             ),
           ],

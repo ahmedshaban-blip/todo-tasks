@@ -15,9 +15,9 @@ class CloudSession with Listeners {
     required CloudApi api,
     required TokenStore tokens,
     Clock clock = const Clock(),
-  })  : _api = api,
-        _tokens = tokens,
-        _clock = clock;
+  }) : _api = api,
+       _tokens = tokens,
+       _clock = clock;
 
   final CloudApi _api;
   final TokenStore _tokens;

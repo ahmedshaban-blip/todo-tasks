@@ -36,27 +36,29 @@ class CloudTokens {
       accessToken: access,
       refreshToken: refresh,
       accessExpiresAt: now.add(Duration(seconds: expiresIn)),
-      refreshExpiresAt:
-          DateTime.tryParse((json['refreshTokenExpiresAt'] as String?) ?? ''),
+      refreshExpiresAt: DateTime.tryParse(
+        (json['refreshTokenExpiresAt'] as String?) ?? '',
+      ),
     );
   }
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'accessToken': accessToken,
-        'refreshToken': refreshToken,
-        'accessExpiresAt': accessExpiresAt.toUtc().toIso8601String(),
-        'refreshExpiresAt': refreshExpiresAt?.toUtc().toIso8601String(),
-      };
+    'accessToken': accessToken,
+    'refreshToken': refreshToken,
+    'accessExpiresAt': accessExpiresAt.toUtc().toIso8601String(),
+    'refreshExpiresAt': refreshExpiresAt?.toUtc().toIso8601String(),
+  };
 
   factory CloudTokens.fromJson(Map<String, Object?> json) => CloudTokens(
-        accessToken: (json['accessToken'] as String?) ?? '',
-        refreshToken: (json['refreshToken'] as String?) ?? '',
-        accessExpiresAt:
-            DateTime.tryParse((json['accessExpiresAt'] as String?) ?? '') ??
-                DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
-        refreshExpiresAt:
-            DateTime.tryParse((json['refreshExpiresAt'] as String?) ?? ''),
-      );
+    accessToken: (json['accessToken'] as String?) ?? '',
+    refreshToken: (json['refreshToken'] as String?) ?? '',
+    accessExpiresAt:
+        DateTime.tryParse((json['accessExpiresAt'] as String?) ?? '') ??
+        DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    refreshExpiresAt: DateTime.tryParse(
+      (json['refreshExpiresAt'] as String?) ?? '',
+    ),
+  );
 
   /// Never prints the tokens: this string can end up in a log or a crash
   /// report, and a token there is a token someone else can use.
@@ -66,7 +68,6 @@ class CloudTokens {
 
 /// What a successful sign-in, registration or refresh hands back.
 @immutable
-
 class AuthResult {
   const AuthResult({required this.user, required this.tokens});
 
@@ -77,7 +78,6 @@ class AuthResult {
 /// What the app keeps for a signed-in account. This is the whole payload of
 /// the platform's secure storage entry.
 @immutable
-
 class StoredSession {
   const StoredSession({required this.user, required this.tokens});
 
@@ -85,9 +85,9 @@ class StoredSession {
   final CloudTokens tokens;
 
   Map<String, Object?> toJson() => <String, Object?>{
-        'user': user.toJson(),
-        'tokens': tokens.toJson(),
-      };
+    'user': user.toJson(),
+    'tokens': tokens.toJson(),
+  };
 
   factory StoredSession.fromJson(Map<String, Object?> json) {
     final user = json['user'];

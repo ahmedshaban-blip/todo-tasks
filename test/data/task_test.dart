@@ -82,27 +82,37 @@ void main() {
     test('copyWith can clear a date', () {
       final task = makeTask(scheduled: DateTime(2026, 12, 8));
       expect(task.copyWith(clearScheduledDate: true).scheduledDate, isNull);
-      expect(task.copyWith(scheduledDate: DateTime(2026, 12, 9)).scheduledDate,
-          DateTime(2026, 12, 9));
+      expect(
+        task.copyWith(scheduledDate: DateTime(2026, 12, 9)).scheduledDate,
+        DateTime(2026, 12, 9),
+      );
       // Clearing one date leaves the other alone.
       final both = makeTask(
         scheduled: DateTime(2026, 12, 8),
         due: DateTime(2026, 12, 9),
       );
-      expect(both.copyWith(clearDueDate: true).scheduledDate,
-          DateTime(2026, 12, 8));
-    });
-
-    test('placedOn prefers the scheduled day and falls back to the due date',
-        () {
       expect(
-        makeTask(scheduled: DateTime(2026, 12, 8), due: DateTime(2026, 12, 9))
-            .placedOn,
+        both.copyWith(clearDueDate: true).scheduledDate,
         DateTime(2026, 12, 8),
       );
-      expect(makeTask(due: DateTime(2026, 12, 9)).placedOn,
-          DateTime(2026, 12, 9));
-      expect(makeTask().placedOn, isNull);
     });
+
+    test(
+      'placedOn prefers the scheduled day and falls back to the due date',
+      () {
+        expect(
+          makeTask(
+            scheduled: DateTime(2026, 12, 8),
+            due: DateTime(2026, 12, 9),
+          ).placedOn,
+          DateTime(2026, 12, 8),
+        );
+        expect(
+          makeTask(due: DateTime(2026, 12, 9)).placedOn,
+          DateTime(2026, 12, 9),
+        );
+        expect(makeTask().placedOn, isNull);
+      },
+    );
   });
 }

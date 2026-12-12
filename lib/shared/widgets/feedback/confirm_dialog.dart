@@ -41,8 +41,9 @@ Future<bool> showConfirmDialog(
                 BidiText(
                   body,
                   softWrap: true,
-                  style: textTheme.bodyMedium
-                      ?.copyWith(color: colors.textSecondary),
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colors.textSecondary,
+                  ),
                 ),
               ],
               const SizedBox(height: 22),
