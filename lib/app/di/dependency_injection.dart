@@ -1,0 +1,161 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:get_it/get_it.dart';
+
+import 'package:todo_tasks/core/services/clock.dart';
+import 'package:todo_tasks/core/services/file_dialogs.dart';
+import 'package:todo_tasks/core/storage/app_paths.dart';
+import 'package:todo_tasks/features/settings/data/settings_store.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/features/sync/data/account_cache.dart';
+import 'package:todo_tasks/features/sync/data/api.dart';
+import 'package:todo_tasks/features/sync/data/sync_state.dart';
+import 'package:todo_tasks/features/sync/data/token_store.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_services.dart';
+import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
+import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
+import 'package:todo_tasks/features/tasks/data/task_repository.dart';
+import 'package:todo_tasks/features/tasks/data/task_store.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
+
+/// The one container the application registers into.
+final GetIt getIt = GetIt.instance;
+
+/// Everything the widget tree needs, resolved once at startup.
+///
+/// It is passed down by constructor and provided to the tree by `AppScope`, so
+/// no widget, cubit or use case reaches into a global locator: the container is
+/// read here, in the composition root, and nowhere else.
+class AppDependencies {
+  const AppDependencies({
+    required this.repository,
+    required this.settings,
+    required this.files,
+    required this.clock,
+    required this.createTasksCubit,
+    this.cloud,
+  });
+
+  final TaskRepository repository;
+  final AppSettings settings;
+  final FileDialogs files;
+  final Clock clock;
+  final TasksCubit Function() createTasksCubit;
+
+  /// Null when this build runs without a cloud at all.
+  final CloudServices? cloud;
+}
+
+/// What startup hands back: the tree's dependencies and the cloud that starts
+/// looking after itself once the first frame is up.
+class AppBootstrap {
+  AppBootstrap({required this.dependencies, this.sync, this.session});
+
+  final AppDependencies dependencies;
+  final SyncController? sync;
+  final CloudSession? session;
+
+  /// A sync every few minutes while signed in, one shortly after a local
+  /// change, and one now if this launch came back to a signed-in account.
+  void startCloud() {
+    final controller = sync;
+    if (controller == null) return;
+    controller.start();
+    final current = session;
+    if (current != null && current.isSignedIn) unawaited(controller.syncNow());
+  }
+}
+
+/// Registers the object graph, in the order the brief lays down: infrastructure,
+/// storage, data sources, repositories, use cases and cubits.
+Future<AppBootstrap> configureDependencies() async {
+  // Android and iOS get their folder from the platform (path_provider), so
+  // this is a call, not a constant: on Windows, macOS and Linux it still
+  // resolves from the environment exactly as before.
+  final paths = await AppPaths.resolve();
+
+  getIt
+    ..registerLazySingleton<AppPaths>(() => paths)
+    ..registerLazySingleton<Clock>(() => const Clock())
+    ..registerLazySingleton<FileDialogs>(() => const NativeFileDialogs())
+    ..registerLazySingleton<TaskStore>(
+      () => TaskStore(dataDir: Directory(paths.dataDir), clock: getIt()),
+    )
+    ..registerLazySingleton<TaskRepository>(
+      () => TaskRepository(store: getIt(), clock: getIt()),
+    )
+    ..registerLazySingleton<SyncStateStore>(
+      () => SyncStateStore(dataDir: paths.dataDir),
+    )
+    ..registerLazySingleton<AccountCache>(
+      () => AccountCache(store: getIt(), state: getIt()),
+    )
+    ..registerLazySingleton<HttpCloudApi>(
+      () => HttpCloudApi(
+        baseUrl: () => CloudConfig.tryParse(getIt<AppSettings>().workerUrl) ??
+            Uri(),
+        clock: getIt(),
+      ),
+    )
+    ..registerLazySingleton<CloudSession>(
+      () => CloudSession(
+        api: getIt(),
+        tokens: SecureTokenStore(),
+        clock: getIt(),
+      ),
+    )
+    ..registerLazySingleton<SyncController>(
+      () => SyncController(
+        api: getIt(),
+        session: getIt(),
+        repository: getIt(),
+        stateStore: getIt(),
+        cache: getIt(),
+        clock: getIt(),
+      ),
+    )
+    ..registerLazySingleton<CloudServices>(
+      () => CloudServices(session: getIt(), sync: getIt()),
+    )
+    ..registerFactory<TasksCubit>(() => TasksCubit(getIt<TaskRepository>()));
+
+  final settingsStore = SettingsStore(dataDir: paths.dataDir);
+  final settings = await AppSettings.load(settingsStore);
+  getIt
+    ..registerLazySingleton<SettingsStore>(() => settingsStore)
+    ..registerLazySingleton<AppSettings>(() => settings);
+
+  final session = getIt<CloudSession>();
+
+  // A secret store that cannot be read is not the same as nobody being signed
+  // in: reading it as a sign-out would hand the local copy to the "wrong
+  // account" rule and delete it. Keep the rows and say so on the account
+  // screen instead.
+  final storageReadable = await session.restore();
+
+  final repository = getIt<TaskRepository>();
+  await repository.load(
+    source: storageReadable
+        ? await getIt<AccountCache>().loadFor(session.user?.id)
+        : await getIt<TaskStore>().load(),
+  );
+  await repository.runAutoArchive(
+    enabled: settings.autoArchiveEnabled,
+    days: settings.autoArchiveDays,
+  );
+
+  return AppBootstrap(
+    dependencies: AppDependencies(
+      repository: repository,
+      settings: settings,
+      files: getIt<FileDialogs>(),
+      clock: getIt<Clock>(),
+      cloud: getIt<CloudServices>(),
+      createTasksCubit: () => getIt<TasksCubit>(),
+    ),
+    sync: getIt<SyncController>(),
+    session: session,
+  );
+}

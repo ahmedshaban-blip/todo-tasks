@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:todo_tasks/app/di/dependency_injection.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
@@ -39,15 +42,18 @@ void main() {
     await tester.enterText(fields.at(1), password);
   }
 
-  testWidgets('the sign-in screen is Arabic, and reads right to left',
-      (tester) async {
+  testWidgets('the sign-in screen is Arabic, and reads right to left', (
+    tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(wrap(
-      SignInPage(cloud: h.services, settings: h.settings),
-      locale: const Locale('ar'),
-    ));
+    await tester.pumpWidget(
+      wrap(
+        SignInPage(cloud: h.services, settings: h.settings),
+        locale: const Locale('ar'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('سجّل الدخول لمزامنة مهامك'), findsOneWidget);
@@ -65,13 +71,15 @@ void main() {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     h.api.onLogin = (_, _) async => throw const CloudException(
-          kind: CloudErrorKind.unauthorized,
-          code: 'invalid_credentials',
-          message: 'That email or password is not right.',
-          status: 401,
-        );
+      kind: CloudErrorKind.unauthorized,
+      code: 'invalid_credentials',
+      message: 'That email or password is not right.',
+      status: 401,
+    );
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -79,20 +87,23 @@ void main() {
     expect(find.text('That email or password is not right.'), findsOneWidget);
   });
 
-  testWidgets('an unknown email is not pretended to be a different problem',
-      (tester) async {
+  testWidgets('an unknown email is not pretended to be a different problem', (
+    tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     // The API answers an unknown address and a wrong password the same way, on
     // purpose, so the app must not invent a distinction it cannot know.
     h.api.onLogin = (_, _) async => throw const CloudException(
-          kind: CloudErrorKind.unauthorized,
-          code: 'invalid_credentials',
-          message: 'That email or password is not right.',
-          status: 401,
-        );
+      kind: CloudErrorKind.unauthorized,
+      code: 'invalid_credentials',
+      message: 'That email or password is not right.',
+      status: 401,
+    );
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester, email: 'nobody@example.com');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -100,17 +111,23 @@ void main() {
     expect(find.text('That email or password is not right.'), findsOneWidget);
   });
 
-  testWidgets('a short password is refused here, without a round trip',
-      (tester) async {
+  testWidgets('a short password is refused here, without a round trip', (
+    tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester, password: 'short');
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('A password needs at least 8 characters.'), findsOneWidget);
+    expect(
+      find.text('A password needs at least 8 characters.'),
+      findsOneWidget,
+    );
     expect(h.api.calls, isEmpty);
   });
 
@@ -118,12 +135,14 @@ void main() {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     h.api.onLogin = (_, _) async => throw const CloudException(
-          kind: CloudErrorKind.offline,
-          code: 'offline',
-          message: 'No connection to the server.',
-        );
+      kind: CloudErrorKind.offline,
+      code: 'offline',
+      message: 'No connection to the server.',
+    );
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -140,13 +159,15 @@ void main() {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     h.api.onLogin = (_, _) async => throw const CloudException(
-          kind: CloudErrorKind.server,
-          code: 'internal_error',
-          message: 'Something went wrong on the server.',
-          status: 500,
-        );
+      kind: CloudErrorKind.server,
+      code: 'internal_error',
+      message: 'Something went wrong on the server.',
+      status: 500,
+    );
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
@@ -161,27 +182,34 @@ void main() {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     h.api.onLogin = (_, _) async => throw const CloudException(
-          kind: CloudErrorKind.badRequest,
-          code: 'invalid_email',
-          message: 'That email address does not look right.',
-          status: 400,
-        );
+      kind: CloudErrorKind.badRequest,
+      code: 'invalid_email',
+      message: 'That email address does not look right.',
+      status: 400,
+    );
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await typeCredentials(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
     await tester.pumpAndSettle();
 
-    expect(find.text('The server did not accept that email address.'),
-        findsOneWidget);
+    expect(
+      find.text('The server did not accept that email address.'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('creating an account switches the form and its words',
-      (tester) async {
+  testWidgets('creating an account switches the form and its words', (
+    tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await tester.tap(find.text('No account yet? Create one'));
     await tester.pumpAndSettle();
 
@@ -194,23 +222,25 @@ void main() {
     addTearDown(h.dispose);
     h.api.onLogin = (_, _) async => authResult();
 
-    await tester.pumpWidget(wrap(
-      Builder(
-        builder: (context) => Scaffold(
-          body: Center(
-            child: TextButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<bool>(
-                  builder: (_) =>
-                      SignInPage(cloud: h.services, settings: h.settings),
+    await tester.pumpWidget(
+      wrap(
+        Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<bool>(
+                    builder: (_) =>
+                        SignInPage(cloud: h.services, settings: h.settings),
+                  ),
                 ),
+                child: const Text('Open'),
               ),
-              child: const Text('Open'),
             ),
           ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
     await typeCredentials(tester);
@@ -230,53 +260,75 @@ void main() {
     expect(find.text('Open'), findsOneWidget);
   });
 
-  testWidgets('the sidebar offers a sign-in when nobody is signed in',
-      (tester) async {
+  testWidgets('the sidebar offers a sign-in when nobody is signed in', (
+    tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(TodoTasksApp(
-      repository: h.repo,
-      settings: h.settings,
-      files: FakeFileDialogs(),
-      clock: h.clock,
-      cloud: h.services,
-    ));
+    await tester.pumpWidget(
+      TodoTasksApp(
+        dependencies: AppDependencies(
+          repository: h.repo,
+          settings: h.settings,
+          files: FakeFileDialogs(),
+          clock: h.clock,
+          cloud: h.services,
+          createTasksCubit: () => TasksCubit(h.repo),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(OutlinedButton, 'Sign in'), findsOneWidget);
   });
 
-  testWidgets('the sidebar shows the account and how the last sync went',
-      (tester) async {
-    final h = (await tester.runAsync(() => createCloudHarness(signedIn: storedSession())))!;
+  testWidgets('the sidebar shows the account and how the last sync went', (
+    tester,
+  ) async {
+    final h = (await tester.runAsync(
+      () => createCloudHarness(signedIn: storedSession()),
+    ))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(TodoTasksApp(
-      repository: h.repo,
-      settings: h.settings,
-      files: FakeFileDialogs(),
-      clock: h.clock,
-      cloud: h.services,
-    ));
+    await tester.pumpWidget(
+      TodoTasksApp(
+        dependencies: AppDependencies(
+          repository: h.repo,
+          settings: h.settings,
+          files: FakeFileDialogs(),
+          clock: h.clock,
+          cloud: h.services,
+          createTasksCubit: () => TasksCubit(h.repo),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('ahmed@example.com'), findsOneWidget);
     expect(find.text('Not synced yet'), findsOneWidget);
   });
 
-  testWidgets('signing out says what it will remove before it does it',
-      (tester) async {
-    final h = (await tester.runAsync(() => createCloudHarness(signedIn: storedSession())))!;
+  testWidgets('signing out says what it will remove before it does it', (
+    tester,
+  ) async {
+    final h = (await tester.runAsync(
+      () => createCloudHarness(signedIn: storedSession()),
+    ))!;
     addTearDown(h.dispose);
 
-    await tester.pumpWidget(TodoTasksApp(
-      repository: h.repo,
-      settings: h.settings,
-      files: FakeFileDialogs(),
-      clock: h.clock,
-      cloud: h.services,
-    ));
+    await tester.pumpWidget(
+      TodoTasksApp(
+        dependencies: AppDependencies(
+          repository: h.repo,
+          settings: h.settings,
+          files: FakeFileDialogs(),
+          clock: h.clock,
+          cloud: h.services,
+          createTasksCubit: () => TasksCubit(h.repo),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Sign out').first);
@@ -302,23 +354,31 @@ void main() {
     expect(h.session.isSignedIn, isTrue);
   });
 
-  testWidgets('the offline state is visible in the sidebar, with its reason',
-      (tester) async {
-    final h = (await tester.runAsync(() => createCloudHarness(signedIn: storedSession())))!;
+  testWidgets('the offline state is visible in the sidebar, with its reason', (
+    tester,
+  ) async {
+    final h = (await tester.runAsync(
+      () => createCloudHarness(signedIn: storedSession()),
+    ))!;
     addTearDown(h.dispose);
     h.api.onPull = (cursor) async => throw const CloudException(
-          kind: CloudErrorKind.offline,
-          code: 'offline',
-          message: 'No connection to the server.',
-        );
+      kind: CloudErrorKind.offline,
+      code: 'offline',
+      message: 'No connection to the server.',
+    );
 
-    await tester.pumpWidget(TodoTasksApp(
-      repository: h.repo,
-      settings: h.settings,
-      files: FakeFileDialogs(),
-      clock: h.clock,
-      cloud: h.services,
-    ));
+    await tester.pumpWidget(
+      TodoTasksApp(
+        dependencies: AppDependencies(
+          repository: h.repo,
+          settings: h.settings,
+          files: FakeFileDialogs(),
+          clock: h.clock,
+          cloud: h.services,
+          createTasksCubit: () => TasksCubit(h.repo),
+        ),
+      ),
+    );
     await tester.runAsync(() => h.sync.syncNow());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
@@ -332,8 +392,9 @@ void main() {
     );
   });
 
-  testWidgets('a fresh install goes straight to sign-in, with no setup step',
-      (tester) async {
+  testWidgets('a fresh install goes straight to sign-in, with no setup step', (
+    tester,
+  ) async {
     // No Worker address stored at all: what a brand new install looks like.
     final h = (await tester.runAsync(() => createCloudHarness(workerUrl: '')))!;
     addTearDown(h.dispose);
@@ -341,8 +402,9 @@ void main() {
     expect(h.settings.workerUrl, CloudConfig.defaultWorkerUrl);
     expect(h.settings.hasWorkerUrl, isTrue);
 
-    await tester
-        .pumpWidget(wrap(SignInPage(cloud: h.services, settings: h.settings)));
+    await tester.pumpWidget(
+      wrap(SignInPage(cloud: h.services, settings: h.settings)),
+    );
     await tester.pumpAndSettle();
 
     expect(

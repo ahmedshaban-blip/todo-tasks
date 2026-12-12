@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:todo_tasks/app/di/dependency_injection.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/app.dart';
 import 'package:todo_tasks/features/sync/data/models.dart';
@@ -35,13 +38,18 @@ void main() {
     tester.view.physicalSize = phone;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(TodoTasksApp(
-      repository: harness.repo,
-      settings: harness.settings,
-      files: FakeFileDialogs(),
-      clock: harness.clock,
-      cloud: harness.services,
-    ));
+    await tester.pumpWidget(
+      TodoTasksApp(
+        dependencies: AppDependencies(
+          repository: harness.repo,
+          settings: harness.settings,
+          files: FakeFileDialogs(),
+          clock: harness.clock,
+          cloud: harness.services,
+          createTasksCubit: () => TasksCubit(harness.repo),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -50,25 +58,26 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('signing in from the phone drawer starts the same sync',
-      (WidgetTester tester) async {
+  testWidgets('signing in from the phone drawer starts the same sync', (
+    WidgetTester tester,
+  ) async {
     final h = (await tester.runAsync(createCloudHarness))!;
     addTearDown(h.dispose);
     h.api.onLogin = (email, password) async => authResult(email: email);
     h.api.onPull = (cursor) async => TaskPage(
-          tasks: <CloudTask>[
-            remoteTask(
-              syncedTask(
-                id: 'laptop',
-                title: 'From the laptop',
-                scheduled: DateTime(2026, 12, 8),
-              ),
-              cursor: 1,
-            ),
-          ],
+      tasks: <CloudTask>[
+        remoteTask(
+          syncedTask(
+            id: 'laptop',
+            title: 'From the laptop',
+            scheduled: DateTime(2026, 12, 8),
+          ),
           cursor: 1,
-          hasMore: false,
-        );
+        ),
+      ],
+      cursor: 1,
+      hasMore: false,
+    );
 
     await pumpPhone(tester, h);
     await tester.tap(find.byIcon(Icons.menu_rounded));
@@ -97,14 +106,18 @@ void main() {
     await sync(tester, h);
 
     expect(h.api.calls, contains('pull:0'));
-    expect(h.repo.tasks.map((Task task) => task.title), contains('From the laptop'));
+    expect(
+      h.repo.tasks.map((Task task) => task.title),
+      contains('From the laptop'),
+    );
     // The laptop's task is on the phone's list, not just in memory.
     expect(find.widgetWithText(TaskRow, 'From the laptop'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the phone header says whether the tasks are in the account',
-      (WidgetTester tester) async {
+  testWidgets('the phone header says whether the tasks are in the account', (
+    WidgetTester tester,
+  ) async {
     final h = await signedIn(tester);
     await pumpPhone(tester, h);
 
@@ -120,8 +133,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a task typed on the phone is pushed to the account',
-      (WidgetTester tester) async {
+  testWidgets('a task typed on the phone is pushed to the account', (
+    WidgetTester tester,
+  ) async {
     final h = await signedIn(tester);
     h.api.onPush = (tasks) async => acceptAll(tasks);
     await pumpPhone(tester, h);
@@ -134,7 +148,9 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
-    final added = h.repo.tasks.firstWhere((Task task) => task.title == 'Buy milk');
+    final added = h.repo.tasks.firstWhere(
+      (Task task) => task.title == 'Buy milk',
+    );
     expect(added.tags, <String>['home']);
 
     await sync(tester, h);
@@ -143,8 +159,9 @@ void main() {
     expect(find.text('Synced'), findsWidgets);
   });
 
-  testWidgets('offline on the phone keeps every task and says so',
-      (WidgetTester tester) async {
+  testWidgets('offline on the phone keeps every task and says so', (
+    WidgetTester tester,
+  ) async {
     final h = await signedIn(
       tester,
       tasks: <Task>[
@@ -156,10 +173,10 @@ void main() {
       ],
     );
     h.api.onPull = (_) async => throw const CloudException(
-          kind: CloudErrorKind.offline,
-          code: 'offline',
-          message: 'No connection.',
-        );
+      kind: CloudErrorKind.offline,
+      code: 'offline',
+      message: 'No connection.',
+    );
     await pumpPhone(tester, h);
 
     await sync(tester, h);
@@ -171,8 +188,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('an edit on the phone and an edit on the laptop end up in both',
-      (WidgetTester tester) async {
+  testWidgets('an edit on the phone and an edit on the laptop end up in both', (
+    WidgetTester tester,
+  ) async {
     final h = await signedIn(
       tester,
       tasks: <Task>[
@@ -185,26 +203,29 @@ void main() {
     );
     h.api.onPush = (tasks) async => acceptAll(tasks);
     h.api.onPull = (cursor) async => TaskPage(
-          tasks: <CloudTask>[
-            // Written on the laptop, after this phone's last sync.
-            remoteTask(
-              syncedTask(
-                id: 't2',
-                title: 'Written on the laptop',
-                scheduled: DateTime(2026, 12, 8),
-                updatedAt: DateTime(2026, 12, 8, 9, 45),
-              ),
-              cursor: 2,
-            ),
-          ],
+      tasks: <CloudTask>[
+        // Written on the laptop, after this phone's last sync.
+        remoteTask(
+          syncedTask(
+            id: 't2',
+            title: 'Written on the laptop',
+            scheduled: DateTime(2026, 12, 8),
+            updatedAt: DateTime(2026, 12, 8, 9, 45),
+          ),
           cursor: 2,
-          hasMore: false,
-        );
+        ),
+      ],
+      cursor: 2,
+      hasMore: false,
+    );
     await pumpPhone(tester, h);
 
     await sync(tester, h);
 
-    expect(find.widgetWithText(TaskRow, 'Written on the laptop'), findsOneWidget);
+    expect(
+      find.widgetWithText(TaskRow, 'Written on the laptop'),
+      findsOneWidget,
+    );
     expect(find.widgetWithText(TaskRow, 'Call the bank'), findsOneWidget);
     expect(h.api.calls.where((call) => call.startsWith('push:')), isNotEmpty);
   });
