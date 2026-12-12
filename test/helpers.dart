@@ -79,8 +79,8 @@ DateTime defaultNow() => DateTime(2026, 12, 8, 9, 30);
 Future<TestHarness> createHarness({
   DateTime? now,
   List<Task> tasks = const <Task>[],
-  Locale? locale,
-  ThemeMode themeMode = ThemeMode.light,
+  AppLanguage language = AppLanguage.system,
+  AppThemeMode themeMode = AppThemeMode.light,
 }) async {
   final dir = await Directory.systemTemp.createTemp('todo_tasks_test');
   final clock = FixedClock(now ?? defaultNow());
@@ -92,7 +92,7 @@ Future<TestHarness> createHarness({
   await repo.load();
   final settings = AppSettings(
     store: SettingsStore(dataDir: dir.path),
-    locale: locale,
+    language: language,
     themeMode: themeMode,
   );
   return TestHarness(

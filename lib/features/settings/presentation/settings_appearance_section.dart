@@ -17,7 +17,7 @@ class SettingsAppearanceSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final themeMode = settings.themeMode;
-    final locale = settings.locale;
+    final language = settings.language;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -29,18 +29,18 @@ class SettingsAppearanceSection extends StatelessWidget {
             children: <Widget>[
               SettingsChoice(
                 label: l10n.themeSystem,
-                selected: locale == null,
-                onTap: () => unawaited(settings.setLocale(null)),
+                selected: language == AppLanguage.system,
+                onTap: () => unawaited(settings.setLanguage(AppLanguage.system)),
               ),
               SettingsChoice(
                 label: 'English',
-                selected: locale?.languageCode == 'en',
-                onTap: () => unawaited(settings.setLocale(AppSettings.english)),
+                selected: language == AppLanguage.english,
+                onTap: () => unawaited(settings.setLanguage(AppLanguage.english)),
               ),
               SettingsChoice(
                 label: 'العربية',
-                selected: locale?.languageCode == 'ar',
-                onTap: () => unawaited(settings.setLocale(AppSettings.arabic)),
+                selected: language == AppLanguage.arabic,
+                onTap: () => unawaited(settings.setLanguage(AppLanguage.arabic)),
               ),
             ],
           ),
@@ -53,18 +53,18 @@ class SettingsAppearanceSection extends StatelessWidget {
             children: <Widget>[
               SettingsChoice(
                 label: l10n.themeLight,
-                selected: themeMode == ThemeMode.light,
-                onTap: () => unawaited(settings.setThemeMode(ThemeMode.light)),
+                selected: themeMode == AppThemeMode.light,
+                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.light)),
               ),
               SettingsChoice(
                 label: l10n.themeDark,
-                selected: themeMode == ThemeMode.dark,
-                onTap: () => unawaited(settings.setThemeMode(ThemeMode.dark)),
+                selected: themeMode == AppThemeMode.dark,
+                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.dark)),
               ),
               SettingsChoice(
                 label: l10n.themeSystem,
-                selected: themeMode == ThemeMode.system,
-                onTap: () => unawaited(settings.setThemeMode(ThemeMode.system)),
+                selected: themeMode == AppThemeMode.system,
+                onTap: () => unawaited(settings.setThemeMode(AppThemeMode.system)),
               ),
             ],
           ),

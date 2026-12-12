@@ -25,6 +25,7 @@ import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
+import 'package:todo_tasks/features/settings/presentation/settings_listenable.dart';
 
 /// The one container the application registers into.
 final GetIt getIt = GetIt.instance;
@@ -35,7 +36,7 @@ final GetIt getIt = GetIt.instance;
 /// no widget, cubit or use case reaches into a global locator: the container is
 /// read here, in the composition root, and nowhere else.
 class AppDependencies {
-  const AppDependencies({
+  AppDependencies({
     required this.repository,
     required this.settings,
     required this.files,
@@ -49,6 +50,9 @@ class AppDependencies {
   final FileDialogs files;
   final Clock clock;
   final TasksCubit Function() createTasksCubit;
+
+  /// The settings as a Flutter listenable, built once for the app's lifetime.
+  late final SettingsListenable settingsChanges = SettingsListenable(settings);
 
   /// Null when this build runs without a cloud at all.
   final CloudServices? cloud;

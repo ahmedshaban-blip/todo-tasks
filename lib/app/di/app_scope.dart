@@ -13,6 +13,7 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.repository,
     required this.settings,
+    required this.settingsChanges,
     required this.files,
     required this.clock,
     this.cloud,
@@ -21,6 +22,9 @@ class AppScope extends InheritedWidget {
 
   final TaskRepository repository;
   final AppSettings settings;
+
+  /// The settings as a Flutter listenable.
+  final Listenable settingsChanges;
   final FileDialogs files;
   final Clock clock;
 
@@ -37,6 +41,7 @@ class AppScope extends InheritedWidget {
   bool updateShouldNotify(AppScope oldWidget) =>
       repository != oldWidget.repository ||
       settings != oldWidget.settings ||
+      settingsChanges != oldWidget.settingsChanges ||
       files != oldWidget.files ||
       clock != oldWidget.clock ||
       cloud != oldWidget.cloud;

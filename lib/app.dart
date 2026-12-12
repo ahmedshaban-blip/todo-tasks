@@ -9,6 +9,7 @@ import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/theme/dark_theme.dart';
 import 'package:todo_tasks/theme/light_theme.dart';
+import 'package:todo_tasks/features/settings/presentation/app_settings_flutter.dart';
 
 class TodoTasksApp extends StatefulWidget {
   const TodoTasksApp({super.key, required this.dependencies});
@@ -32,11 +33,12 @@ class _TodoTasksAppState extends State<TodoTasksApp> {
       child: AppScope(
         repository: dependencies.repository,
         settings: settings,
+        settingsChanges: dependencies.settingsChanges,
         files: dependencies.files,
         clock: dependencies.clock,
         cloud: dependencies.cloud,
         child: ListenableBuilder(
-          listenable: settings,
+          listenable: dependencies.settingsChanges,
           builder: (context, _) {
             final locale = settings.resolveLocale();
             final arabic = locale.languageCode == 'ar';
@@ -45,7 +47,7 @@ class _TodoTasksAppState extends State<TodoTasksApp> {
               debugShowCheckedModeBanner: false,
               theme: lightTheme(arabic: arabic),
               darkTheme: darkTheme(arabic: arabic),
-              themeMode: settings.themeMode,
+              themeMode: settings.materialThemeMode,
               locale: locale,
               supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
               // The plural form brings the Material, Cupertino and widgets

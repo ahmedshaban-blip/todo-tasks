@@ -46,7 +46,9 @@ Future<void> _actUndo(_ShellActions a) async {
   }
 
 Future<void> _actToggleTheme(_ShellActions a) async {
-    await a._settings.toggleBrightness(Theme.of(a._context).brightness);
+    final dark = Theme.of(a._context).brightness == Brightness.dark;
+    await a._settings
+        .setThemeMode(dark ? AppThemeMode.light : AppThemeMode.dark);
   }
 
 Future<void> _actOpenPalette(_ShellActions a) async {
@@ -78,10 +80,14 @@ Future<void> _actRunCommand(_ShellActions a, String id) async {
       case 'theme':
         await a.toggleTheme();
       case 'language':
-        await a._settings.setLocale(
-          a._settings.resolveLocale().languageCode == 'ar'
-              ? AppSettings.english
-              : AppSettings.arabic,
+        await a._settings.setLanguage(
+          a._settings.resolveLanguageCode(
+                    systemLanguageCode: WidgetsBinding
+                        .instance.platformDispatcher.locale.languageCode,
+                  ) ==
+                  'ar'
+              ? AppLanguage.english
+              : AppLanguage.arabic,
         );
       case 'export':
         await a._dialogs.exportTasks();

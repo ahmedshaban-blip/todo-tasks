@@ -18,6 +18,7 @@ import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/app/di/app_scope.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
+import 'package:todo_tasks/features/settings/presentation/app_settings_flutter.dart';
 import 'package:todo_tasks/theme/tokens/app_colors.dart';
 import 'package:todo_tasks/features/auth/presentation/sign_in_page.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
@@ -134,7 +135,7 @@ class _AppShellState extends State<AppShell> {
       child: BlocBuilder<TasksCubit, TasksState>(
         builder: (context, _) => BlocBuilder<ShellCubit, ShellState>(
           builder: (context, _) => ListenableBuilder(
-            listenable: scope.settings,
+            listenable: scope.settingsChanges,
             builder: (context, _) => _buildShell(context),
           ),
         ),

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
 import 'package:todo_tasks/features/settings/data/settings_store.dart';
 import 'package:todo_tasks/features/settings/domain/app_settings.dart';
@@ -24,8 +23,8 @@ void main() {
   group('defaults', () {
     test('a fresh install follows the system and ships the worker', () {
       final settings = AppSettings(store: store);
-      expect(settings.locale, isNull);
-      expect(settings.themeMode, ThemeMode.system);
+      expect(settings.language, AppLanguage.system);
+      expect(settings.themeMode, AppThemeMode.system);
       expect(settings.autoArchiveEnabled, isTrue);
       expect(settings.autoArchiveDays, 30);
       expect(settings.workerUrl, CloudConfig.defaultWorkerUrl);
@@ -34,14 +33,14 @@ void main() {
 
     test('the language is resolved from the system when none is chosen', () {
       final settings = AppSettings(store: store);
-      expect(settings.resolveLocale(const Locale('ar', 'EG')), AppSettings.arabic);
-      expect(settings.resolveLocale(const Locale('fr')), AppSettings.english);
+      expect(settings.resolveLanguageCode(systemLanguageCode: 'ar'), 'ar');
+      expect(settings.resolveLanguageCode(systemLanguageCode: 'fr'), 'en');
     });
 
     test('a chosen language wins over the system one', () {
-      final settings = AppSettings(store: store, locale: AppSettings.arabic);
-      expect(settings.resolveLocale(const Locale('en')), AppSettings.arabic);
-      expect(settings.isArabic, isTrue);
+      final settings = AppSettings(store: store, language: AppLanguage.arabic);
+      expect(settings.resolveLanguageCode(systemLanguageCode: 'en'), 'ar');
+      expect(settings.isArabic(), isTrue);
     });
   });
 
@@ -56,8 +55,8 @@ void main() {
       });
 
       final settings = await AppSettings.load(store);
-      expect(settings.locale, AppSettings.arabic);
-      expect(settings.themeMode, ThemeMode.dark);
+      expect(settings.language, AppLanguage.arabic);
+      expect(settings.themeMode, AppThemeMode.dark);
       expect(settings.autoArchiveEnabled, isFalse);
       expect(settings.autoArchiveDays, 7);
       expect(settings.workerUrl, 'https://example.com');
@@ -73,8 +72,8 @@ void main() {
       });
 
       final settings = await AppSettings.load(store);
-      expect(settings.locale, isNull);
-      expect(settings.themeMode, ThemeMode.system);
+      expect(settings.language, AppLanguage.system);
+      expect(settings.themeMode, AppThemeMode.system);
       expect(settings.autoArchiveEnabled, isTrue);
       expect(settings.autoArchiveDays, 30);
       expect(settings.workerUrl, CloudConfig.defaultWorkerUrl);
@@ -104,28 +103,28 @@ void main() {
       var notified = 0;
       settings.addListener(() => notified++);
 
-      await settings.setLocale(AppSettings.arabic);
-      expect(settings.locale, AppSettings.arabic);
+      await settings.setLanguage(AppLanguage.arabic);
+      expect(settings.language, AppLanguage.arabic);
       expect(notified, 1);
       expect((await store.load())['locale'], 'ar');
 
-      await settings.setLocale(AppSettings.arabic);
+      await settings.setLanguage(AppLanguage.arabic);
       expect(notified, 1, reason: 'the same language is not a change');
 
-      await settings.setLocale(null);
+      await settings.setLanguage(AppLanguage.system);
       expect((await store.load())['locale'], 'system');
     });
 
     test('the theme is saved, and the brightness toggle flips it', () async {
       final settings = AppSettings(store: store);
-      await settings.setThemeMode(ThemeMode.dark);
+      await settings.setThemeMode(AppThemeMode.dark);
       expect((await store.load())['theme'], 'dark');
 
-      await settings.toggleBrightness(Brightness.dark);
-      expect(settings.themeMode, ThemeMode.light);
+      await settings.setThemeMode(AppThemeMode.light);
+      expect(settings.themeMode, AppThemeMode.light);
 
-      await settings.toggleBrightness(Brightness.light);
-      expect(settings.themeMode, ThemeMode.dark);
+      await settings.setThemeMode(AppThemeMode.dark);
+      expect(settings.themeMode, AppThemeMode.dark);
     });
 
     test('the archive rule is saved and clamped', () async {

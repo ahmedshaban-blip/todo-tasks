@@ -1,43 +1,67 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:todo_tasks/core/utils/listeners.dart';
+import 'package:todo_tasks/features/settings/domain/repositories/settings_repository.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_config.dart';
-import 'package:todo_tasks/features/settings/data/settings_store.dart';
+
+/// The interface language, with "follow the system" as one of the choices
+/// rather than a hidden default.
+enum AppLanguage {
+  system('system'),
+  english('en'),
+  arabic('ar');
+
+  const AppLanguage(this.code);
+
+  final String code;
+
+  static AppLanguage fromCode(Object? raw) => switch (raw) {
+        'ar' => arabic,
+        'en' => english,
+        _ => system,
+      };
+}
+
+/// The theme choice, in the domain's own words: Flutter's `ThemeMode` is a
+/// framework type and does not belong here.
+enum AppThemeMode {
+  system,
+  light,
+  dark;
+
+  static AppThemeMode fromName(Object? raw) => switch (raw) {
+        'light' => light,
+        'dark' => dark,
+        _ => system,
+      };
+}
 
 /// User preferences: interface language, theme, the auto-archive rule, and the
 /// address of the sync Worker.
-///
-/// Language is stored as an explicit choice, with "follow the system" as one of
-/// the choices rather than a hidden default.
-class AppSettings extends ChangeNotifier {
+class AppSettings with Listeners {
   AppSettings({
-    required SettingsStore store,
-    Locale? locale,
-    ThemeMode themeMode = ThemeMode.system,
+    required SettingsRepository store,
+    AppLanguage language = AppLanguage.system,
+    AppThemeMode themeMode = AppThemeMode.system,
     bool autoArchiveEnabled = true,
     int autoArchiveDays = 30,
     String workerUrl = CloudConfig.defaultWorkerUrl,
   })  : _store = store,
-        _locale = locale,
+        _language = language,
         _themeMode = themeMode,
         _autoArchiveEnabled = autoArchiveEnabled,
         _autoArchiveDays = autoArchiveDays,
         _workerUrl = workerUrl;
 
-  static const Locale arabic = Locale('ar');
-  static const Locale english = Locale('en');
+  final SettingsRepository _store;
 
-  final SettingsStore _store;
-
-  Locale? _locale;
-  ThemeMode _themeMode;
+  AppLanguage _language;
+  AppThemeMode _themeMode;
   bool _autoArchiveEnabled;
   int _autoArchiveDays;
   String _workerUrl;
 
-  /// null means "follow the system language".
-  Locale? get locale => _locale;
+  AppLanguage get language => _language;
 
-  ThemeMode get themeMode => _themeMode;
+  AppThemeMode get themeMode => _themeMode;
 
   bool get autoArchiveEnabled => _autoArchiveEnabled;
 
@@ -55,22 +79,12 @@ class AppSettings extends ChangeNotifier {
 
   bool get hasWorkerUrl => CloudConfig.tryParse(workerUrl) != null;
 
-  static Future<AppSettings> load(SettingsStore store) async {
+  static Future<AppSettings> load(SettingsRepository store) async {
     final values = await store.load();
-    final rawLocale = values['locale'];
-    final rawTheme = values['theme'];
-    final settings = AppSettings(
+    return AppSettings(
       store: store,
-      locale: switch (rawLocale) {
-        'ar' => arabic,
-        'en' => english,
-        _ => null,
-      },
-      themeMode: switch (rawTheme) {
-        'light' => ThemeMode.light,
-        'dark' => ThemeMode.dark,
-        _ => ThemeMode.system,
-      },
+      language: AppLanguage.fromCode(values['locale']),
+      themeMode: AppThemeMode.fromName(values['theme']),
       autoArchiveEnabled: values['autoArchiveEnabled'] is bool
           ? values['autoArchiveEnabled']! as bool
           : true,
@@ -82,39 +96,31 @@ class AppSettings extends ChangeNotifier {
           ? values['workerUrl']! as String
           : CloudConfig.defaultWorkerUrl,
     );
-    return settings;
   }
-
-  bool get isArabic => resolveLocale().languageCode == 'ar';
 
   /// The language actually used, after falling back to the system language and
-  /// then to English.
-  Locale resolveLocale([Locale? systemLocale]) {
-    final chosen = _locale;
-    if (chosen != null) return chosen;
-    final system = systemLocale ??
-        WidgetsBinding.instance.platformDispatcher.locale;
-    return system.languageCode == 'ar' ? arabic : english;
+  /// then to English. The system's own language code is passed in, so the
+  /// domain never has to ask the platform.
+  String resolveLanguageCode({String? systemLanguageCode}) {
+    if (_language != AppLanguage.system) return _language.code;
+    return systemLanguageCode == 'ar' ? 'ar' : 'en';
   }
 
-  Future<void> setLocale(Locale? locale) async {
-    if (locale?.languageCode == _locale?.languageCode) return;
-    _locale = locale;
+  bool isArabic({String? systemLanguageCode}) =>
+      resolveLanguageCode(systemLanguageCode: systemLanguageCode) == 'ar';
+
+  Future<void> setLanguage(AppLanguage language) async {
+    if (language == _language) return;
+    _language = language;
     notifyListeners();
     await _save();
   }
 
-  Future<void> setThemeMode(ThemeMode mode) async {
+  Future<void> setThemeMode(AppThemeMode mode) async {
     if (mode == _themeMode) return;
     _themeMode = mode;
     notifyListeners();
     await _save();
-  }
-
-  Future<void> toggleBrightness(Brightness current) async {
-    await setThemeMode(
-      current == Brightness.dark ? ThemeMode.light : ThemeMode.dark,
-    );
   }
 
   Future<void> setAutoArchive({required bool enabled, int? days}) async {
@@ -134,7 +140,7 @@ class AppSettings extends ChangeNotifier {
 
   Future<void> _save() async {
     await _store.save(<String, Object?>{
-      'locale': _locale?.languageCode ?? 'system',
+      'locale': _language == AppLanguage.system ? 'system' : _language.code,
       'theme': _themeMode.name,
       'autoArchiveEnabled': _autoArchiveEnabled,
       'autoArchiveDays': _autoArchiveDays,

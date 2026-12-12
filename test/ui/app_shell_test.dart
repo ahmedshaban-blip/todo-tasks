@@ -13,6 +13,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../helpers.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 void main() {
   late TestHarness harness;
@@ -192,7 +193,7 @@ void main() {
     expect(ltrSidebar, lessThan(100));
 
     final arabic = (await tester.runAsync(
-      () => createHarness(tasks: seed(), locale: const Locale('ar')),
+      () => createHarness(tasks: seed(), language: AppLanguage.arabic),
     ))!;
 
     await tester.pumpWidget(const SizedBox());
@@ -227,7 +228,7 @@ void main() {
     expect(textOf('اكتب ملاحظات الإصدار').textDirection, TextDirection.rtl);
 
     final arabic = (await tester.runAsync(
-      () => createHarness(tasks: seed(), locale: const Locale('ar')),
+      () => createHarness(tasks: seed(), language: AppLanguage.arabic),
     ))!;
     await tester.runAsync(() => arabic.repo.add(
           title: 'Write the release notes',
@@ -252,7 +253,7 @@ void main() {
 
   testWidgets('dark mode paints the dark palette', (tester) async {
     final dark = (await tester.runAsync(
-      () => createHarness(tasks: seed(), themeMode: ThemeMode.dark),
+      () => createHarness(tasks: seed(), themeMode: AppThemeMode.dark),
     ))!;
 
     await pumpApp(tester, withHarness: dark);

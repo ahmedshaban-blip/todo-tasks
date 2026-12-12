@@ -12,6 +12,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row.dart';
 
 import '../helpers.dart';
+import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 
 /// A phone is not a small window. The sizes below are the logical widths
 /// Android reports after the density is applied, from a 2016 320dp phone to a
@@ -107,7 +108,9 @@ void main() {
     if (locale != null) {
       // Saving the setting is a real file write, which only runAsync lets
       // finish inside a widget test.
-      await tester.runAsync(() => harness.settings.setLocale(locale));
+      await tester.runAsync(() => harness.settings.setLanguage(
+        locale.languageCode == 'ar' ? AppLanguage.arabic : AppLanguage.english,
+      ));
     }
     await tester.pumpWidget(harness.app);
     await tester.pumpAndSettle();

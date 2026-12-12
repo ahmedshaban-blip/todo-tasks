@@ -17,7 +17,7 @@ class _ShellSidebar extends StatelessWidget {
     return Sidebar(
       view: shell._view,
       counts: shell._repo.counts,
-      locale: shell._settings.locale,
+      locale: shell._settings.chosenLocale,
       isDark: Theme.of(context).brightness == Brightness.dark,
       onSelectView: onSelectView ?? shell._actions.selectView,
       onAddTask: shell._actions.createTask,
@@ -25,7 +25,13 @@ class _ShellSidebar extends StatelessWidget {
       onOpenPalette: () => unawaited(shell._actions.openPalette()),
       onToggleTheme: () => unawaited(shell._actions.toggleTheme()),
       onChangeLanguage: (locale) {
-        unawaited(shell._settings.setLocale(locale));
+        unawaited(shell._settings.setLanguage(
+          switch (locale?.languageCode) {
+            'ar' => AppLanguage.arabic,
+            'en' => AppLanguage.english,
+            _ => AppLanguage.system,
+          },
+        ));
       },
       cloud: cloud,
       onSignIn: cloud == null ? null : () => unawaited(shell._dialogs.openSignIn()),

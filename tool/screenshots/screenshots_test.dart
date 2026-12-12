@@ -95,8 +95,12 @@ void main() {
       for (final locale in _locales) {
         harnesses[_name(mode, locale)] = await createHarness(
           tasks: _tasks,
-          locale: locale,
-          themeMode: mode,
+          language: locale.languageCode == 'ar'
+              ? AppLanguage.arabic
+              : AppLanguage.english,
+          themeMode: mode == ThemeMode.dark
+              ? AppThemeMode.dark
+              : AppThemeMode.light,
         );
       }
     }
@@ -146,7 +150,7 @@ void settingsShots() {
       });
       final settings = AppSettings(
         store: SettingsStore(dataDir: '/tmp/todo_tasks_screenshots'),
-        themeMode: mode,
+        themeMode: mode == ThemeMode.dark ? AppThemeMode.dark : AppThemeMode.light,
       );
       await tester.pumpWidget(
         MaterialApp(
