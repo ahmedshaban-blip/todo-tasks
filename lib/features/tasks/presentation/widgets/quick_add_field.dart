@@ -70,7 +70,7 @@ class _QuickAddFieldState extends State<QuickAddField> {
             padding: const EdgeInsetsDirectional.fromSTEB(6, 2, 10, 2),
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: colors.border),
             ),
             child: Column(

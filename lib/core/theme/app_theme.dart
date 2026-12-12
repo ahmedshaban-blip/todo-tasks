@@ -15,7 +15,7 @@ class AppTheme {
   }) {
     final colors = AppColorTokens.of(brightness);
     final textTheme = AppTypography.textTheme(colors: colors, arabic: arabic);
-    final radius = BorderRadius.circular(10);
+    final radius = BorderRadius.circular(16);
 
     final scheme = ColorScheme.fromSeed(
       seedColor: colors.accent,

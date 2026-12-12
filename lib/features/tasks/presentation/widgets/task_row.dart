@@ -85,7 +85,7 @@ class _TaskRowState extends State<TaskRow> {
                 : hovered
                     ? colors.hover
                     : colors.surface,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: widget.selected
                   ? colors.focusRing.withValues(alpha: 0.65)

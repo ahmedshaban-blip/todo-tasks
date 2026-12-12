@@ -3,5 +3,5 @@
     <!-- The navy plate of the app icon, and the colour the window shows while
          Flutter starts. Both come from assets/icon/app_icon.png. -->
     <color name="ic_launcher_background">#FFFFFF</color>
-    <color name="launch_background">#121822</color>
+    <color name="launch_background">#F8FAFC</color>
 </resources>
