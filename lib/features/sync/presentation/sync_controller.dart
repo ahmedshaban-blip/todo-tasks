@@ -109,13 +109,16 @@ class SyncController extends ChangeNotifier {
     required AccountCache cache,
     Clock clock = const Clock(),
     SyncEngine engine = const SyncEngine(),
+    Timer Function(Duration interval, void Function(Timer)) periodic =
+        Timer.periodic,
   }) : _api = api,
        _session = session,
        _repository = repository,
        _stateStore = stateStore,
        _cache = cache,
        _clock = clock,
-       _engine = engine {
+       _engine = engine,
+       _periodic = periodic {
     _status = _session.isSignedIn
         ? const SyncStatus(phase: SyncPhase.idle)
         : const SyncStatus();
@@ -132,6 +135,10 @@ class SyncController extends ChangeNotifier {
   final AccountCache _cache;
   final Clock _clock;
   final SyncEngine _engine;
+
+  /// How a cadence is scheduled. The app uses [Timer.periodic]; a test hands in
+  /// its own so the tick is something it decides, not something it waits for.
+  final Timer Function(Duration interval, void Function(Timer)) _periodic;
   StreamSubscription<void>? _repositoryChanges;
 
   SyncStatus _status = const SyncStatus();
@@ -140,18 +147,46 @@ class SyncController extends ChangeNotifier {
   Timer? _timer;
   Timer? _debounce;
 
+  /// How often a foreground app asks the server what changed. One small GET a
+  /// round: 180 an hour, about 4,300 if it is left open all day, which is a few
+  /// percent of the free plan's daily allowance.
+  static const Duration defaultInterval = Duration(seconds: 20);
+
+  /// The cadence the app asked for, and whether it asked at all, so a return
+  /// from the background puts back exactly what was running before.
+  Duration _interval = defaultInterval;
+  bool _wantsTimer = false;
+
   SyncStatus get status => _status;
 
-  /// Syncs on its own while signed in: every [interval], and a few seconds
-  /// after a local change.
-  void start({Duration interval = const Duration(minutes: 5)}) {
+  /// Syncs on its own while signed in: every [interval], a few seconds after a
+  /// local change, and at once when the app comes back to the front.
+  void start({Duration interval = defaultInterval}) {
+    _wantsTimer = true;
+    _interval = interval;
     _timer?.cancel();
-    _timer = Timer.periodic(interval, (_) {
+    _timer = _periodic(interval, (_) {
       if (_session.isSignedIn) unawaited(syncNow());
     });
   }
 
+  /// The app is out of sight. A phone should not be woken to poll, and nothing
+  /// on screen is waiting for an answer.
+  void pause() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  /// The app is in front again: ask once now, so what changed while it was away
+  /// is here, and put the cadence back.
+  void resume() {
+    if (!_wantsTimer) return;
+    start(interval: _interval);
+    if (_session.isSignedIn) unawaited(syncNow());
+  }
+
   void stop() {
+    _wantsTimer = false;
     _timer?.cancel();
     _timer = null;
     _debounce?.cancel();
