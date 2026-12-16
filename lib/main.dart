@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/app.dart';
 import 'package:todo_tasks/app/boot/boot_failure_app.dart';
+import 'package:todo_tasks/app/boot/boot_failure_log.dart';
 import 'package:todo_tasks/app/boot/boot_step.dart';
 import 'package:todo_tasks/app/boot/startup_app.dart';
 import 'package:todo_tasks/app/di/dependency_injection.dart';
@@ -26,13 +27,16 @@ Future<void> bootAndRun() async {
   try {
     bootstrap = await configureDependencies();
   } on BootFailure catch (failure) {
-    runApp(BootFailureApp(failure: failure, onRetry: bootAndRun));
+    await _showFailure(failure);
     return;
-  } on Object catch (error) {
-    runApp(
-      BootFailureApp(
-        failure: BootFailure(BootStep.unknown, error),
-        onRetry: bootAndRun,
+  } on Object catch (error, stack) {
+    await _showFailure(
+      BootFailure(
+        BootStep.unknown,
+        BootFailureKind.threw,
+        firstLineOf(error),
+        cause: error,
+        stack: stack,
       ),
     );
     return;
@@ -42,4 +46,12 @@ Future<void> bootAndRun() async {
 
   // From here on the cloud looks after itself.
   bootstrap.startCloud();
+}
+
+/// Shows what stopped the app, after putting the whole report on disk.
+Future<void> _showFailure(BootFailure failure) async {
+  final path = await BootFailureLog.write(failure);
+  runApp(
+    BootFailureApp(failure: failure, detailsPath: path, onRetry: bootAndRun),
+  );
 }
