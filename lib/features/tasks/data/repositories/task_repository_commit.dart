@@ -21,7 +21,10 @@ Future<void> _actReplace(TaskRepository a, Task task) async {
 /// newest state.
 Future<void> _actPersist(TaskRepository a) {
   final queued = a._writes.then((_) => _actWriteNow(a));
-  a._writes = queued;
+  // The tail must never be a rejected future: everything queued behind one
+  // would skip its write and the app would stop saving without saying so. The
+  // caller still hears about the failure through the future this returns.
+  a._writes = queued.then((_) {}, onError: (Object _) {});
   return queued;
 }
 
@@ -33,8 +36,12 @@ Future<void> _actWriteNow(TaskRepository a) async {
       a._notify();
     }
   } on Object catch (error) {
-    a.lastError = 'Could not save to disk: $error';
-    a._notify();
+    try {
+      a.lastError = 'Could not save to disk: $error';
+      a._notify();
+    } on Object {
+      // Saying it failed must not become a second failure.
+    }
   }
 }
 
