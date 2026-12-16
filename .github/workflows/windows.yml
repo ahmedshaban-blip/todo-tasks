@@ -59,6 +59,52 @@ jobs:
       - name: Build the installer
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.version.outputs.value }} windows\installer\todo_tasks.iss'
 
+      # The installer is only worth shipping if it installs. This runs it the
+      # way a person would, silently, and then checks the two things Windows
+      # promises them: the app where the Start Menu points, and an entry in
+      # Settings > Apps. A build whose installer cannot install fails here
+      # instead of on his laptop.
+      - name: Install it for real, and check the Start Menu and the uninstall entry
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist/*.exe | Select-Object -First 1
+          if (-not $setup) { throw "No setup.exe was produced." }
+          Write-Host "Running $($setup.Name)"
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "The installer exited with $($process.ExitCode)." }
+
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\Todo Tasks\todo_tasks.exe'
+          if (-not (Test-Path $exe)) { throw "Nothing was installed at $exe" }
+
+          $shortcut = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Todo Tasks\Todo Tasks.lnk'
+          if (-not (Test-Path $shortcut)) { throw "No Start Menu entry at $shortcut" }
+
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B4E0F3C2-7D51-4A6E-9C1B-2F8A5D6E7C10}_is1'
+          if (-not (Test-Path $key)) { throw "No uninstall entry was registered at $key" }
+          $entry = Get-ItemProperty $key
+          Write-Host "Installed exe: $exe"
+          Write-Host "Uninstall entry: $($entry.DisplayName) $($entry.DisplayVersion)"
+          Write-Host "Start Menu: $shortcut"
+          Write-Host "Uninstaller: $($entry.UninstallString)"
+
+      - name: Record the installer's name, size and hash
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist/*.exe | Select-Object -First 1
+          $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
+          $size = [math]::Round($setup.Length / 1MB, 1)
+          Write-Host "File: $($setup.Name) ($size MB)"
+          Write-Host "SHA-256: $hash"
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value @(
+            '## Windows installer',
+            '',
+            "- File: ``$($setup.Name)`` ($size MB)",
+            "- SHA-256: ``$hash``",
+            '- Signed: no code-signing certificate, so Windows shows "Windows protected your PC" the first time it runs.',
+            '- Install: per user, no administrator prompt; Start Menu entry and an entry in Settings > Apps.',
+            ''
+          )
+
       - name: Upload the installer
         uses: actions/upload-artifact@v4
         with:
