@@ -65,6 +65,7 @@ class FakeSecureStorage extends FlutterSecureStoragePlatform
 void main() {
   late Directory dir;
   late FlutterSecureStoragePlatform originalStorage;
+  SyncController? created;
 
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('todo_container');
@@ -73,6 +74,11 @@ void main() {
   });
 
   tearDown(() async {
+    // The controller listens to the session and the repository. Dropping the
+    // container is not enough to stop it, so it is closed here rather than
+    // left running inside the isolate for whatever test comes next.
+    created?.dispose();
+    created = null;
     FlutterSecureStoragePlatform.instance = originalStorage;
     await getIt.reset();
     if (await dir.exists()) await dir.delete(recursive: true);
@@ -83,6 +89,7 @@ void main() {
       paths: AppPaths(dataDir: dir.path),
     );
 
+    created = bootstrap.sync;
     expect(bootstrap.dependencies.repository, isA<TaskRepository>());
     expect(bootstrap.sync, isA<SyncController>());
     expect(bootstrap.session, isA<CloudSession>());
@@ -106,6 +113,7 @@ void main() {
     final again = await configureDependencies(
       paths: AppPaths(dataDir: dir.path),
     );
+    created = again.sync;
     expect(again.dependencies.repository, isA<TaskRepository>());
   });
 }
