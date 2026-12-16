@@ -1384,6 +1384,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'starting up'**
   String get bootStepUnknown;
+
+  /// No description provided for @bootStepContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'preparing the app\'s services'**
+  String get bootStepContainer;
+
+  /// No description provided for @bootFailedKindThrew.
+  ///
+  /// In en, this message translates to:
+  /// **'It threw an error'**
+  String get bootFailedKindThrew;
+
+  /// No description provided for @bootFailedKindTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'It ran out of time'**
+  String get bootFailedKindTimedOut;
+
+  /// No description provided for @bootFailedDetailsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'The full details are in {path}'**
+  String bootFailedDetailsAt(String path);
+
+  /// No description provided for @bootFailedDetailsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The full details could not be saved.'**
+  String get bootFailedDetailsMissing;
 }
 
 class _AppLocalizationsDelegate
