@@ -204,5 +204,15 @@
   "syncConflicts": "{count, plural, one{مهمة واحدة تغيّرت في مكانين، وحُفظ الأحدث} two{مهمتان تغيّرتا في مكانين، وحُفظ الأحدث} few{{count} مهام تغيّرت في مكانين، وحُفظ الأحدث} many{{count} مهمة تغيّرت في مكانين، وحُفظ الأحدث} other{{count} مهمة تغيّرت في مكانين، وحُفظ الأحدث}}",
   "syncRejected": "رفض الخادم بعض المهام: {reason}",
   "syncStorageUnavailable": "لا يوجد تخزين آمن على هذا الجهاز، فلن يُحفظ تسجيل الدخول بعد إغلاق التطبيق.",
-  "syncFailedBecause": "فشل التزامن: {reason}"
+  "syncFailedBecause": "فشل التزامن: {reason}",
+  "bootStarting": "جارٍ البدء…",
+  "bootFailedTitle": "التطبيق ما قدرش يكمّل التشغيل",
+  "bootFailedStep": "وقف عند: {step}",
+  "bootRetry": "جرّب تاني",
+  "bootStepFolder": "البحث عن مجلد التطبيق",
+  "bootStepSettings": "قراءة الإعدادات",
+  "bootStepSignIn": "قراءة تسجيل الدخول المحفوظ",
+  "bootStepTasks": "قراءة المهام",
+  "bootStepArchive": "الأرشفة التلقائية",
+  "bootStepUnknown": "بداية التشغيل"
 }
