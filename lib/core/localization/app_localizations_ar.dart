@@ -743,4 +743,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String syncFailedBecause(String reason) {
     return 'فشل التزامن: $reason';
   }
+
+  @override
+  String get bootStarting => 'جارٍ البدء…';
+
+  @override
+  String get bootFailedTitle => 'التطبيق ما قدرش يكمّل التشغيل';
+
+  @override
+  String bootFailedStep(String step) {
+    return 'وقف عند: $step';
+  }
+
+  @override
+  String get bootRetry => 'جرّب تاني';
+
+  @override
+  String get bootStepFolder => 'البحث عن مجلد التطبيق';
+
+  @override
+  String get bootStepSettings => 'قراءة الإعدادات';
+
+  @override
+  String get bootStepSignIn => 'قراءة تسجيل الدخول المحفوظ';
+
+  @override
+  String get bootStepTasks => 'قراءة المهام';
+
+  @override
+  String get bootStepArchive => 'الأرشفة التلقائية';
+
+  @override
+  String get bootStepUnknown => 'بداية التشغيل';
 }
