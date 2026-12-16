@@ -22,6 +22,7 @@ import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/task_snapshot_store.dart';
 import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
@@ -83,13 +84,13 @@ class AppBootstrap {
 
 /// Registers the object graph, in the order the brief lays down: infrastructure,
 /// storage, data sources, repositories, use cases and cubits.
-Future<AppBootstrap> configureDependencies() =>
-    runBootStep(BootStep.container, _configureDependencies);
+Future<AppBootstrap> configureDependencies({AppPaths? paths}) =>
+    runBootStep(BootStep.container, () => _configureDependencies(paths));
 
 /// The work itself, so a throw anywhere in it is named rather than escaping as
 /// "starting up": the steps inside still report their own names, because a
 /// [BootFailure] is passed through untouched.
-Future<AppBootstrap> _configureDependencies() async {
+Future<AppBootstrap> _configureDependencies(AppPaths? fixedPaths) async {
   // Try again starts from nothing. GetIt refuses to register the same type
   // twice, so a retry over the leftovers of a failed attempt would fail with
   // the same error and look like a button that does nothing.
@@ -98,7 +99,9 @@ Future<AppBootstrap> _configureDependencies() async {
   // Android and iOS get their folder from the platform (path_provider), so
   // this is a call, not a constant: on Windows, macOS and Linux it still
   // resolves from the environment exactly as before.
-  final paths = await runBootStep(BootStep.folder, AppPaths.resolve);
+  final paths =
+      fixedPaths ??
+      await runBootStep<AppPaths>(BootStep.folder, AppPaths.resolve);
 
   getIt
     ..registerLazySingleton<AppPaths>(() => paths)
@@ -115,6 +118,7 @@ Future<AppBootstrap> _configureDependencies() async {
     // "whatever implements this". Without these two lines the first resolution
     // of CloudSession throws "Object/factory with type CloudApi is not
     // registered", which is what stopped the app before its first frame.
+    ..registerLazySingleton<TaskSnapshotStore>(() => getIt<TaskStore>())
     ..registerLazySingleton<TasksRepository>(() => getIt<TaskRepository>())
     ..registerLazySingleton<CloudApi>(() => getIt<HttpCloudApi>())
     ..registerLazySingleton<SyncStateStore>(
