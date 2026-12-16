@@ -214,5 +214,10 @@
   "bootStepSignIn": "قراءة تسجيل الدخول المحفوظ",
   "bootStepTasks": "قراءة المهام",
   "bootStepArchive": "الأرشفة التلقائية",
-  "bootStepUnknown": "بداية التشغيل"
+  "bootStepUnknown": "بداية التشغيل",
+  "bootStepContainer": "تجهيز خدمات التطبيق",
+  "bootFailedKindThrew": "رمى خطأ",
+  "bootFailedKindTimedOut": "خلص الوقت المسموح",
+  "bootFailedDetailsAt": "التفاصيل الكاملة في {path}",
+  "bootFailedDetailsMissing": "ما قدرناش نحفظ التفاصيل الكاملة."
 }
