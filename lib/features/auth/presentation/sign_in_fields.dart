@@ -12,6 +12,7 @@ class SignInFields extends StatelessWidget {
   const SignInFields({
     super.key,
     required this.busy,
+    required this.registering,
     required this.email,
     required this.password,
     required this.emailFocus,
@@ -22,6 +23,13 @@ class SignInFields extends StatelessWidget {
   });
 
   final bool busy;
+
+  /// True while the form is making an account, which changes what the password
+  /// field tells the platform's autofill service: a password being set is a new
+  /// password, and offering an old one there is how a saved login gets
+  /// overwritten by a typo.
+  final bool registering;
+
   final TextEditingController email;
   final TextEditingController password;
   final FocusNode emailFocus;
@@ -52,7 +60,12 @@ class SignInFields extends StatelessWidget {
           // in an Arabic window.
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.left,
-          autofillHints: const <String>[AutofillHints.email],
+          // Both hints: the address is the account name, and the password
+          // managers that look for a username field find it by this one.
+          autofillHints: const <String>[
+            AutofillHints.username,
+            AutofillHints.email,
+          ],
           onSubmitted: (_) => passwordFocus.requestFocus(),
           decoration: InputDecoration(hintText: l10n.emailHint, isDense: true),
         ),
@@ -66,7 +79,11 @@ class SignInFields extends StatelessWidget {
           obscureText: !showPassword,
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.left,
-          autofillHints: const <String>[AutofillHints.password],
+          keyboardType: TextInputType.visiblePassword,
+          textInputAction: TextInputAction.done,
+          autofillHints: <String>[
+            registering ? AutofillHints.newPassword : AutofillHints.password,
+          ],
           onSubmitted: (_) => unawaited(submit()),
           decoration: InputDecoration(
             isDense: true,
