@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
@@ -277,6 +278,7 @@ class CloudHarness {
 
 Future<CloudHarness> createCloudHarness({
   DateTime? now,
+  Timer Function(Duration interval, void Function(Timer))? periodic,
   List<Task> tasks = const <Task>[],
   StoredSession? signedIn,
   String? workerUrl,
@@ -323,6 +325,7 @@ Future<CloudHarness> createCloudHarness({
     stateStore: stateStore,
     cache: cache,
     clock: clock,
+    periodic: periodic ?? Timer.periodic,
   );
 
   return CloudHarness(
