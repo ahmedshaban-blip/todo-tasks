@@ -24,6 +24,33 @@ class _TodoTasksAppState extends State<TodoTasksApp> {
   /// Built once: a router rebuilt inside `build` would lose the stack it holds.
   late final GoRouter _router = AppRouter.build();
 
+  /// The app's own answer to "am I in front". While it is, the sync polls; when
+  /// it goes away the polling stops, and the moment it comes back the sync runs
+  /// once, so a task added on the phone is here without anyone pressing
+  /// anything.
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(
+    onShow: _syncInFront,
+    onResume: _syncInFront,
+    onHide: _syncInBackground,
+    onPause: _syncInBackground,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle;
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _syncInFront() => widget.dependencies.cloud?.sync.resume();
+
+  void _syncInBackground() => widget.dependencies.cloud?.sync.pause();
+
   @override
   Widget build(BuildContext context) {
     final dependencies = widget.dependencies;
