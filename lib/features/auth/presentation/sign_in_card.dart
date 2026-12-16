@@ -59,7 +59,10 @@ class SignInCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: colors.border),
       ),
-      child: Column(
+      // One autofill context for the form: the platform reads the hints of
+      // every field inside it, and offers to save when the context finishes.
+      child: AutofillGroup(
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           BidiText(
@@ -102,6 +105,7 @@ class SignInCard extends StatelessWidget {
           ],
           SignInFields(
             busy: busy,
+            registering: registering,
             email: email,
             password: password,
             emailFocus: emailFocus,
@@ -137,6 +141,7 @@ class SignInCard extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }
