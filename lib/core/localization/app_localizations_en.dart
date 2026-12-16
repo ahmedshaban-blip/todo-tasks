@@ -761,4 +761,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootStepUnknown => 'starting up';
+
+  @override
+  String get bootStepContainer => 'preparing the app\'s services';
+
+  @override
+  String get bootFailedKindThrew => 'It threw an error';
+
+  @override
+  String get bootFailedKindTimedOut => 'It ran out of time';
+
+  @override
+  String bootFailedDetailsAt(String path) {
+    return 'The full details are in $path';
+  }
+
+  @override
+  String get bootFailedDetailsMissing => 'The full details could not be saved.';
 }
