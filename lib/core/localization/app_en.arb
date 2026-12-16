@@ -427,5 +427,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "bootStarting": "Starting…",
+  "bootFailedTitle": "The app could not finish starting",
+  "bootFailedStep": "It stopped at: {step}",
+  "@bootFailedStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "bootRetry": "Try again",
+  "bootStepFolder": "finding the app's folder",
+  "bootStepSettings": "reading the settings",
+  "bootStepSignIn": "reading the saved sign-in",
+  "bootStepTasks": "reading the tasks",
+  "bootStepArchive": "the automatic archive",
+  "bootStepUnknown": "starting up"
 }
