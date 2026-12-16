@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'dart:async';
@@ -85,6 +86,11 @@ class _SignInPageState extends State<SignInPage> {
     );
     if (!mounted) return;
     if (outcome.isOk) {
+      // The form is finished, so this is the moment the platform asks whether
+      // to save the credentials: Google Password Manager and Samsung Pass both
+      // work off this, and without it the prompt only appears when the screen
+      // happens to be torn down.
+      TextInput.finishAutofillContext();
       Navigator.of(context).pop(true);
       return;
     }
