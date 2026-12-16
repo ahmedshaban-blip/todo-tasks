@@ -775,4 +775,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bootStepUnknown => 'بداية التشغيل';
+
+  @override
+  String get bootStepContainer => 'تجهيز خدمات التطبيق';
+
+  @override
+  String get bootFailedKindThrew => 'رمى خطأ';
+
+  @override
+  String get bootFailedKindTimedOut => 'خلص الوقت المسموح';
+
+  @override
+  String bootFailedDetailsAt(String path) {
+    return 'التفاصيل الكاملة في $path';
+  }
+
+  @override
+  String get bootFailedDetailsMissing => 'ما قدرناش نحفظ التفاصيل الكاملة.';
 }
