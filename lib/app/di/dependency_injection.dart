@@ -22,6 +22,7 @@ import 'package:todo_tasks/app/di/cloud_services.dart';
 import 'package:todo_tasks/features/sync/domain/cloud_session.dart';
 import 'package:todo_tasks/features/sync/presentation/sync_controller.dart';
 import 'package:todo_tasks/features/tasks/data/repositories/task_repository.dart';
+import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
@@ -82,7 +83,18 @@ class AppBootstrap {
 
 /// Registers the object graph, in the order the brief lays down: infrastructure,
 /// storage, data sources, repositories, use cases and cubits.
-Future<AppBootstrap> configureDependencies() async {
+Future<AppBootstrap> configureDependencies() =>
+    runBootStep(BootStep.container, _configureDependencies);
+
+/// The work itself, so a throw anywhere in it is named rather than escaping as
+/// "starting up": the steps inside still report their own names, because a
+/// [BootFailure] is passed through untouched.
+Future<AppBootstrap> _configureDependencies() async {
+  // Try again starts from nothing. GetIt refuses to register the same type
+  // twice, so a retry over the leftovers of a failed attempt would fail with
+  // the same error and look like a button that does nothing.
+  await getIt.reset();
+
   // Android and iOS get their folder from the platform (path_provider), so
   // this is a call, not a constant: on Windows, macOS and Linux it still
   // resolves from the environment exactly as before.
@@ -98,6 +110,13 @@ Future<AppBootstrap> configureDependencies() async {
     ..registerLazySingleton<TaskRepository>(
       () => TaskRepository(store: getIt(), clock: getIt()),
     )
+    // The interfaces as well as the classes: a consumer asks for the contract
+    // it uses, and GetIt matches by the exact type it is asked for, not by
+    // "whatever implements this". Without these two lines the first resolution
+    // of CloudSession throws "Object/factory with type CloudApi is not
+    // registered", which is what stopped the app before its first frame.
+    ..registerLazySingleton<TasksRepository>(() => getIt<TaskRepository>())
+    ..registerLazySingleton<CloudApi>(() => getIt<HttpCloudApi>())
     ..registerLazySingleton<SyncStateStore>(
       () => SyncStateStore(dataDir: paths.dataDir),
     )
