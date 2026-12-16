@@ -49,6 +49,10 @@ class TaskRepository implements TasksRepository {
   List<Task> _tasks = <Task>[];
   int _nextSortIndex = 1;
 
+  /// The last queued write, so saves take turns instead of racing for the same
+  /// temporary file. See [_actPersist].
+  Future<void> _writes = Future<void>.value();
+
   /// Set when the last save failed, so the shell can tell the user instead of
   /// pretending the change was written.
   @override
