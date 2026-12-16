@@ -444,5 +444,17 @@
   "bootStepSignIn": "reading the saved sign-in",
   "bootStepTasks": "reading the tasks",
   "bootStepArchive": "the automatic archive",
-  "bootStepUnknown": "starting up"
+  "bootStepUnknown": "starting up",
+  "bootStepContainer": "preparing the app's services",
+  "bootFailedKindThrew": "It threw an error",
+  "bootFailedKindTimedOut": "It ran out of time",
+  "bootFailedDetailsAt": "The full details are in {path}",
+  "@bootFailedDetailsAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "bootFailedDetailsMissing": "The full details could not be saved."
 }
