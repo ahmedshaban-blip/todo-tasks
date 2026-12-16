@@ -729,4 +729,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String syncFailedBecause(String reason) {
     return 'Sync failed: $reason';
   }
+
+  @override
+  String get bootStarting => 'Starting…';
+
+  @override
+  String get bootFailedTitle => 'The app could not finish starting';
+
+  @override
+  String bootFailedStep(String step) {
+    return 'It stopped at: $step';
+  }
+
+  @override
+  String get bootRetry => 'Try again';
+
+  @override
+  String get bootStepFolder => 'finding the app\'s folder';
+
+  @override
+  String get bootStepSettings => 'reading the settings';
+
+  @override
+  String get bootStepSignIn => 'reading the saved sign-in';
+
+  @override
+  String get bootStepTasks => 'reading the tasks';
+
+  @override
+  String get bootStepArchive => 'the automatic archive';
+
+  @override
+  String get bootStepUnknown => 'starting up';
 }
