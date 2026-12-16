@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'dart:io';
 
 import 'package:get_it/get_it.dart';
@@ -26,6 +27,7 @@ import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_listenable.dart';
+import 'package:todo_tasks/app/boot/boot_step.dart';
 
 /// The one container the application registers into.
 final GetIt getIt = GetIt.instance;
@@ -84,7 +86,7 @@ Future<AppBootstrap> configureDependencies() async {
   // Android and iOS get their folder from the platform (path_provider), so
   // this is a call, not a constant: on Windows, macOS and Linux it still
   // resolves from the environment exactly as before.
-  final paths = await AppPaths.resolve();
+  final paths = await runBootStep(BootStep.folder, AppPaths.resolve);
 
   getIt
     ..registerLazySingleton<AppPaths>(() => paths)
@@ -145,7 +147,10 @@ Future<AppBootstrap> configureDependencies() async {
     ..registerFactory<TasksCubit>(() => TasksCubit(getIt<TaskRepository>()));
 
   final settingsStore = SettingsStore(dataDir: paths.dataDir);
-  final settings = await AppSettings.load(settingsStore);
+  final settings = await runBootStep(
+    BootStep.settings,
+    () => AppSettings.load(settingsStore),
+  );
   getIt
     ..registerLazySingleton<SettingsStore>(() => settingsStore)
     ..registerLazySingleton<AppSettings>(() => settings);
@@ -156,17 +161,23 @@ Future<AppBootstrap> configureDependencies() async {
   // in: reading it as a sign-out would hand the local copy to the "wrong
   // account" rule and delete it. Keep the rows and say so on the account
   // screen instead.
-  final storageReadable = await session.restore();
+  final storageReadable = await runBootStep(BootStep.signIn, session.restore);
 
   final repository = getIt<TaskRepository>();
-  await repository.load(
-    source: storageReadable
-        ? await getIt<AccountCache>().loadFor(session.user?.id)
-        : await getIt<TaskStore>().load(),
+  await runBootStep(
+    BootStep.tasks,
+    () async => repository.load(
+      source: storageReadable
+          ? await getIt<AccountCache>().loadFor(session.user?.id)
+          : await getIt<TaskStore>().load(),
+    ),
   );
-  await repository.runAutoArchive(
-    enabled: settings.autoArchiveEnabled,
-    days: settings.autoArchiveDays,
+  await runBootStep(
+    BootStep.archive,
+    () => repository.runAutoArchive(
+      enabled: settings.autoArchiveEnabled,
+      days: settings.autoArchiveDays,
+    ),
   );
 
   return AppBootstrap(
