@@ -1324,6 +1324,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sync failed: {reason}'**
   String syncFailedBecause(String reason);
+
+  /// No description provided for @bootStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get bootStarting;
+
+  /// No description provided for @bootFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The app could not finish starting'**
+  String get bootFailedTitle;
+
+  /// No description provided for @bootFailedStep.
+  ///
+  /// In en, this message translates to:
+  /// **'It stopped at: {step}'**
+  String bootFailedStep(String step);
+
+  /// No description provided for @bootRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get bootRetry;
+
+  /// No description provided for @bootStepFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'finding the app\'s folder'**
+  String get bootStepFolder;
+
+  /// No description provided for @bootStepSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'reading the settings'**
+  String get bootStepSettings;
+
+  /// No description provided for @bootStepSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'reading the saved sign-in'**
+  String get bootStepSignIn;
+
+  /// No description provided for @bootStepTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'reading the tasks'**
+  String get bootStepTasks;
+
+  /// No description provided for @bootStepArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'the automatic archive'**
+  String get bootStepArchive;
+
+  /// No description provided for @bootStepUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'starting up'**
+  String get bootStepUnknown;
 }
 
 class _AppLocalizationsDelegate
