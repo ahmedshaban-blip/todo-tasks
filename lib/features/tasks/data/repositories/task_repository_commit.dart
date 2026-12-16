@@ -10,7 +10,22 @@ Future<void> _actReplace(TaskRepository a, Task task) async {
   await a._commit(next);
 }
 
-Future<void> _actPersist(TaskRepository a) async {
+/// Queues the write behind any write already running.
+///
+/// Two saves can be in flight at once: an edit and a sync that lands on top of
+/// it, or two edits a moment apart. They share one temporary file, so the one
+/// that finishes last used to decide what was on disk, even when it carried the
+/// older list. That is how an edit could be right on screen and gone after a
+/// restart. The queue makes the writes take turns, and each one writes the rows
+/// as they are when its turn comes, so the file always ends up holding the
+/// newest state.
+Future<void> _actPersist(TaskRepository a) {
+  final queued = a._writes.then((_) => _actWriteNow(a));
+  a._writes = queued;
+  return queued;
+}
+
+Future<void> _actWriteNow(TaskRepository a) async {
   try {
     await a._store.save(a._tasks);
     if (a.lastError != null) {
