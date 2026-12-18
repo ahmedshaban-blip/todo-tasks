@@ -103,15 +103,15 @@ class _ShellActions {
   }
 
   Future<void> _pickDate(Task task) async {
-    final picked = await showDatePicker(
-      context: _context,
-      initialDate: task.scheduledDate ?? _repo.today,
-      firstDate: DateX.addDays(_repo.today, -3650),
-      lastDate: DateX.addDays(_repo.today, 3650),
-      helpText: _l10n.scheduledDay,
+    final result = await showSmartDatePicker(
+      _context,
+      today: _repo.today,
+      initialDate: task.scheduledDate,
+      title: _l10n.scheduledDay,
+      allowClear: false,
     );
-    if (picked == null) return;
-    _moveTo(task, picked, _l10n.saved);
+    if (result == null || result.cleared || result.date == null) return;
+    _moveTo(task, result.date!, _l10n.saved);
   }
 
   Future<void> _delete(Task task) async {
