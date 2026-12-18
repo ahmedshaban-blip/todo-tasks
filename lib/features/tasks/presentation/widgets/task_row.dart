@@ -49,6 +49,13 @@ class _TaskRowState extends State<TaskRow> {
     super.dispose();
   }
 
+  TaskAction _statusToAction(TaskStatus status) => switch (status) {
+    TaskStatus.notStarted => TaskAction.markNotStarted,
+    TaskStatus.inProgress => TaskAction.startProgress,
+    TaskStatus.done => TaskAction.markDone,
+    TaskStatus.cancelled => TaskAction.markCancelled,
+  };
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TaskRowCubit>.value(
@@ -109,6 +116,12 @@ class _TaskRowState extends State<TaskRow> {
                         widget.onSelect();
                         widget.onToggleDone();
                       },
+                      onStatusSelected: task.isArchived
+                          ? null
+                          : (status) {
+                              widget.onSelect();
+                              widget.onAction(_statusToAction(status));
+                            },
                     ),
                     const SizedBox(width: 6),
                     Expanded(
