@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 
 import '../helpers.dart';
@@ -34,6 +35,20 @@ void main() {
       expect(restored.checklist.first.done, isTrue);
       expect(restored.completedAt, DateTime(2026, 12, 9, 14, 30));
       expect(restored.archivedAt, DateTime(2026, 12, 11, 9));
+    });
+
+    test('keeps timestamps in local time, so a finished task stays on its '
+        'own day', () {
+      // The file and the cloud carry UTC; the views put a task in a day by the
+      // local calendar. 00:30 on the 9th here is still the 9th, not the 8th as
+      // UTC would read it, so the round trip must not leave a UTC stamp behind.
+      final task = makeTask(completedAt: DateTime(2026, 12, 9, 0, 30));
+
+      final restored = Task.fromJson(task.toJson());
+
+      expect(restored.completedAt!.isUtc, isFalse);
+      expect(restored.completedAt, DateTime(2026, 12, 9, 0, 30));
+      expect(DateX.dateOnly(restored.completedAt!), DateTime(2026, 12, 9));
     });
 
     test('rejects a task with no id or no title', () {
