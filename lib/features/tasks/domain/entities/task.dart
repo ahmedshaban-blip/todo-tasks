@@ -70,6 +70,9 @@ class Task {
   /// The day this task is placed on in day-grouped views.
   DateTime? get placedOn => scheduledDate ?? dueDate;
 
+  /// The file and cloud shape. Timestamps go out in UTC, so the server can
+  /// never read a local wall clock as if it were UTC; [Task.fromJson] turns
+  /// them back into local time, which is what the views group days by.
   Map<String, Object?> toJson() => <String, Object?>{
     'id': id,
     'title': title,
@@ -101,8 +104,7 @@ class Task {
     final createdRaw = json['createdAt'];
     final updatedRaw = json['updatedAt'];
     final createdAt =
-        DateTime.tryParse(createdRaw is String ? createdRaw : '') ??
-        DateTime.fromMillisecondsSinceEpoch(0);
+        _localStamp(createdRaw) ?? DateTime.fromMillisecondsSinceEpoch(0);
     return Task(
       id: id,
       title: title,
@@ -123,11 +125,9 @@ class Task {
               ChecklistItem.fromJson(item.cast<String, Object?>()),
       ],
       createdAt: createdAt,
-      updatedAt:
-          DateTime.tryParse(updatedRaw is String ? updatedRaw : '') ??
-          createdAt,
-      completedAt: DateTime.tryParse((json['completedAt'] as String?) ?? ''),
-      archivedAt: DateTime.tryParse((json['archivedAt'] as String?) ?? ''),
+      updatedAt: _localStamp(updatedRaw) ?? createdAt,
+      completedAt: _localStamp(json['completedAt']),
+      archivedAt: _localStamp(json['archivedAt']),
       sortIndex: (json['sortIndex'] as num?)?.toInt() ?? 0,
     );
   }
@@ -171,3 +171,9 @@ class Task {
   @override
   String toString() => 'Task($id, "$title", ${status.name})';
 }
+
+/// Timestamps are UTC on the wire and local in the app, because the views put a
+/// task in a day by the calendar day of the user's own clock. A stamp written
+/// before the wire change carries no `Z`, is already local, and stays as it is.
+DateTime? _localStamp(Object? raw) =>
+    raw is String ? DateTime.tryParse(raw)?.toLocal() : null;
