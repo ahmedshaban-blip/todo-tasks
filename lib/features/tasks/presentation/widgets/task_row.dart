@@ -1,18 +1,19 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
+import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
-import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/status_circle.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_drag_feedback.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_menu.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_meta.dart';
-import 'package:todo_tasks/features/tasks/presentation/cubit/task_row_cubit.dart';
+import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
-import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
 
 class TaskRow extends StatefulWidget {
   const TaskRow({
@@ -56,6 +57,39 @@ class _TaskRowState extends State<TaskRow> {
     TaskStatus.cancelled => TaskAction.markCancelled,
   };
 
+  Widget _swipeBackground({
+    required BuildContext context,
+    required AlignmentDirectional alignment,
+    required Color background,
+    required Color foreground,
+    required IconData icon,
+    required String label,
+  }) {
+    return Container(
+      margin: const EdgeInsetsDirectional.only(bottom: 4),
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
+      alignment: alignment,
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: AppRadius.cardRadius,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Icon(icon, size: 18, color: foreground),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: foreground,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TaskRowCubit>.value(
@@ -65,6 +99,7 @@ class _TaskRowState extends State<TaskRow> {
           final hovered = hovering;
 
           final colors = context.colors;
+          final l10n = context.l10n;
           // A narrow window is a phone, so the row is driven by a finger: targets
           // grow and the actions stop depending on hover to be discoverable.
           final touch =
@@ -167,6 +202,44 @@ class _TaskRowState extends State<TaskRow> {
               ),
             ),
           );
+
+          if (touch && !task.isArchived) {
+            return Dismissible(
+              key: ValueKey<String>('swipe-${task.id}'),
+              dismissThresholds: const <DismissDirection, double>{
+                DismissDirection.startToEnd: 0.28,
+                DismissDirection.endToStart: 0.28,
+              },
+              background: _swipeBackground(
+                context: context,
+                alignment: AlignmentDirectional.centerStart,
+                background: colors.successSubtle,
+                foreground: colors.success,
+                icon: finished
+                    ? Icons.replay_rounded
+                    : Icons.check_circle_outline,
+                label: finished ? l10n.reopen : l10n.markDone,
+              ),
+              secondaryBackground: _swipeBackground(
+                context: context,
+                alignment: AlignmentDirectional.centerEnd,
+                background: colors.infoSubtle,
+                foreground: colors.info,
+                icon: Icons.event_available_outlined,
+                label: l10n.moveToTomorrow,
+              ),
+              confirmDismiss: (direction) async {
+                widget.onSelect();
+                if (direction == DismissDirection.startToEnd) {
+                  widget.onToggleDone();
+                } else if (direction == DismissDirection.endToStart) {
+                  widget.onAction(TaskAction.moveToTomorrow);
+                }
+                return false;
+              },
+              child: row,
+            );
+          }
 
           if (!widget.draggable) return row;
 
