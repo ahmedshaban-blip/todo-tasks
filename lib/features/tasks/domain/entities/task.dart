@@ -80,10 +80,10 @@ class Task {
     'priority': priority.name,
     'tags': tags,
     'checklist': <Object?>[for (final item in checklist) item.toJson()],
-    'createdAt': createdAt.toIso8601String(),
-    'updatedAt': updatedAt.toIso8601String(),
-    'completedAt': completedAt?.toIso8601String(),
-    'archivedAt': archivedAt?.toIso8601String(),
+    'createdAt': createdAt.toUtc().toIso8601String(),
+    'updatedAt': updatedAt.toUtc().toIso8601String(),
+    'completedAt': completedAt?.toUtc().toIso8601String(),
+    'archivedAt': archivedAt?.toUtc().toIso8601String(),
     'sortIndex': sortIndex,
   };
 

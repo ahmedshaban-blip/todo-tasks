@@ -236,7 +236,10 @@ void main() {
       expect(tasks, hasLength(2));
       final first = tasks.first! as Map<String, Object?>;
       expect(first['id'], 't1');
-      expect(first['updatedAt'], '2026-12-08T09:00:00.000');
+      expect(
+        first['updatedAt'],
+        DateTime(2026, 12, 8, 9, 0).toUtc().toIso8601String(),
+      );
       return json(<String, Object?>{
         'results': <Object?>[
           <String, Object?>{'id': 't1', 'status': 'applied'},

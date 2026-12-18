@@ -35,6 +35,30 @@ void main() {
     expect(CloudTask.fromJson(wire).task.notes, 'two litres');
   });
 
+  test('wire timestamps are sent in UTC with Z suffix', () {
+    final task = withNotes('two litres', updatedAt: ten).copyWith(
+      completedAt: ten,
+      archivedAt: eleven,
+    );
+    final wire = CloudTask(task: task).toWire();
+
+    for (final field in <String>[
+      'createdAt',
+      'updatedAt',
+      'completedAt',
+      'archivedAt',
+    ]) {
+      final raw = wire[field] as String;
+      expect(raw, endsWith('Z'), reason: '$field must be UTC ISO-8601');
+    }
+
+    final parsedUpdated = DateTime.parse(wire['updatedAt']! as String);
+    expect(
+      parsedUpdated.millisecondsSinceEpoch,
+      task.updatedAt.millisecondsSinceEpoch,
+    );
+  });
+
   test('a pull of an older copy leaves the notes edited here alone', () {
     final plan = engine.applyPull(
       local: <Task>[withNotes('edited here', updatedAt: ten)],
