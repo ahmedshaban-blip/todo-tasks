@@ -30,6 +30,7 @@ import 'package:todo_tasks/features/sync/presentation/sync_status_text.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_action.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
 import 'package:todo_tasks/features/tasks/presentation/screens/task_list_page.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/editor/smart_date_picker.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/shared/widgets/feedback/empty_state.dart';
 import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
@@ -178,6 +179,15 @@ class _AppShellState extends State<AppShell> {
               return Scaffold(
                 key: _scaffoldKey,
                 backgroundColor: colors.background,
+                floatingActionButton: compact
+                    ? FloatingActionButton(
+                        onPressed: () => unawaited(_actions.createTask()),
+                        backgroundColor: colors.primary,
+                        foregroundColor: colors.onPrimary,
+                        tooltip: context.l10n.addTask,
+                        child: const Icon(Icons.add_rounded),
+                      )
+                    : null,
                 drawer: compact
                     ? Drawer(
                         backgroundColor: colors.surface,
