@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/presentation/date_labels.dart';
-import 'package:todo_tasks/shared/widgets/inputs/field_label.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/editor_picker.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/date_field_button.dart';
+import 'package:todo_tasks/shared/widgets/inputs/field_label.dart';
+import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
+import 'package:todo_tasks/theme/tokens/app_radius.dart';
 
 /// The days a task is planned for and due, its state and its priority.
 class TaskEditorScheduling extends StatelessWidget {
@@ -37,6 +38,8 @@ class TaskEditorScheduling extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final colors = context.colors;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -49,7 +52,7 @@ class TaskEditorScheduling extends StatelessWidget {
                 value: scheduled,
                 today: today,
                 onPressed: () => onPickDate(due: false),
-                onClear: () => onClearScheduled(),
+                onClear: onClearScheduled,
               ),
             ),
             const SizedBox(width: 12),
@@ -59,47 +62,117 @@ class TaskEditorScheduling extends StatelessWidget {
                 value: due,
                 today: today,
                 onPressed: () => onPickDate(due: true),
-                onClear: () => onClearDue(),
+                onClear: onClearDue,
               ),
             ),
           ],
         ),
         const SizedBox(height: 18),
-        Row(
+        FieldLabel(l10n.status),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
           children: <Widget>[
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  FieldLabel(l10n.status),
-                  EditorPicker<TaskStatus>(
-                    value: status,
-                    items: TaskStatus.values,
-                    labelOf: (status) => DateLabels.status(status, l10n),
-                    onChanged: (status) => onStatus(status),
-                  ),
-                ],
+            for (final item in TaskStatus.values)
+              _SelectorChip(
+                selected: item == status,
+                label: DateLabels.status(item, l10n),
+                icon: switch (item) {
+                  TaskStatus.notStarted => Icons.radio_button_unchecked,
+                  TaskStatus.inProgress => Icons.timelapse_rounded,
+                  TaskStatus.done => Icons.check_circle_outline,
+                  TaskStatus.cancelled => Icons.block_rounded,
+                },
+                accentColor: switch (item) {
+                  TaskStatus.notStarted => colors.textSecondary,
+                  TaskStatus.inProgress => colors.warning,
+                  TaskStatus.done => colors.success,
+                  TaskStatus.cancelled => colors.textMuted,
+                },
+                onTap: () => onStatus(item),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  FieldLabel(l10n.priority),
-                  EditorPicker<TaskPriority>(
-                    value: priority,
-                    items: TaskPriority.values,
-                    labelOf: (priority) => DateLabels.priority(priority, l10n),
-                    onChanged: (priority) => onPriority(priority),
-                  ),
-                ],
+          ],
+        ),
+        const SizedBox(height: 16),
+        FieldLabel(l10n.priority),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: <Widget>[
+            for (final item in TaskPriority.values)
+              _SelectorChip(
+                selected: item == priority,
+                label: DateLabels.priority(item, l10n),
+                icon: item == TaskPriority.none
+                    ? Icons.outlined_flag_rounded
+                    : Icons.flag_rounded,
+                accentColor: switch (item) {
+                  TaskPriority.high => colors.error,
+                  TaskPriority.medium => colors.warning,
+                  TaskPriority.low => colors.info,
+                  TaskPriority.none => colors.textMuted,
+                },
+                onTap: () => onPriority(item),
               ),
-            ),
           ],
         ),
         const SizedBox(height: 18),
       ],
+    );
+  }
+}
+
+class _SelectorChip extends StatelessWidget {
+  const _SelectorChip({
+    required this.selected,
+    required this.label,
+    required this.icon,
+    required this.accentColor,
+    required this.onTap,
+  });
+
+  final bool selected;
+  final String label;
+  final IconData icon;
+  final Color accentColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: AppRadius.smallRadius,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 120),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 7, 12, 7),
+        decoration: BoxDecoration(
+          color: selected ? colors.selected : colors.surface,
+          borderRadius: AppRadius.smallRadius,
+          border: Border.all(
+            color: selected ? accentColor : colors.border,
+            width: selected ? 1.3 : 1,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(
+              icon,
+              size: 15,
+              color: selected ? accentColor : colors.textMuted,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                color: selected ? colors.textPrimary : colors.textSecondary,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
