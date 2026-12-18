@@ -1,13 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
 import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
 import 'package:todo_tasks/shared/widgets/inputs/field_label.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/checklist_editor.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/editor/smart_date_picker.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_fields.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_scheduling.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_footer.dart';
@@ -72,20 +72,28 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
   }
 
   Future<void> _pickDate({required bool due}) async {
-    final initial =
-        (due ? _cubit.state.due : _cubit.state.scheduled) ?? widget.today;
-    final picked = await showDatePicker(
-      context: context,
+    final initial = due ? _cubit.state.due : _cubit.state.scheduled;
+    final result = await showSmartDatePicker(
+      context,
+      today: widget.today,
       initialDate: initial,
-      firstDate: DateX.addDays(widget.today, -3650),
-      lastDate: DateX.addDays(widget.today, 3650),
-      helpText: due ? context.l10n.dueDate : context.l10n.scheduledDay,
+      title: due ? context.l10n.dueDate : context.l10n.scheduledDay,
     );
+    if (result == null) return;
+    if (result.cleared) {
+      if (due) {
+        _cubit.clearDue();
+      } else {
+        _cubit.clearScheduled();
+      }
+      return;
+    }
+    final picked = result.date;
     if (picked == null) return;
     if (due) {
-      _cubit.setDue(DateX.dateOnly(picked));
+      _cubit.setDue(picked);
     } else {
-      _cubit.setScheduled(DateX.dateOnly(picked));
+      _cubit.setScheduled(picked);
     }
   }
 
