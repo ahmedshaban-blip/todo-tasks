@@ -37,6 +37,7 @@ import 'package:todo_tasks/shared/widgets/inputs/key_cap.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.dart';
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
+import 'package:todo_tasks/app/shell/presentation/drawer_swipe_area.dart';
 import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
@@ -204,7 +205,15 @@ class _AppShellState extends State<AppShell> {
                       )
                     : null,
                 body: compact
-                    ? SafeArea(child: content(compact: true))
+                    // A phone opens the drawer with a swipe on empty space as
+                    // well as with the menu button. A wide window has the
+                    // sidebar on screen, so there is nothing to swipe open.
+                    ? SafeArea(
+                        child: DrawerSwipeArea(
+                          onOpen: () => _scaffoldKey.currentState?.openDrawer(),
+                          child: content(compact: true),
+                        ),
+                      )
                     : Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: <Widget>[
