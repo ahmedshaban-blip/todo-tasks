@@ -12,6 +12,7 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_menu.dar
 import 'package:todo_tasks/features/tasks/presentation/widgets/task_row_meta.dart';
 import 'package:todo_tasks/shared/widgets/inputs/bidi_text.dart';
 import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
+import 'package:todo_tasks/theme/tokens/app_opacity.dart';
 import 'package:todo_tasks/theme/tokens/app_radius.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 
@@ -133,7 +134,9 @@ class _TaskRowState extends State<TaskRow> {
                   borderRadius: AppRadius.cardRadius,
                   border: Border.all(
                     color: widget.selected
-                        ? colors.focusRing.withValues(alpha: 0.65)
+                        ? colors.focusRing.withValues(
+                            alpha: AppOpacity.rowFocusRing,
+                          )
                         : hovered
                         ? colors.border
                         : Colors.transparent,
