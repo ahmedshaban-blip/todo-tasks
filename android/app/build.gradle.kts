@@ -16,7 +16,11 @@ if (hasReleaseKeystore) {
 
 android {
     namespace = "com.ahmedshaban.todotasks"
-    compileSdk = flutter.compileSdkVersion
+    // Flutter 3.50.2 compiles against 36, but flutter_local_notifications
+    // publishes an AAR whose metadata requires 37: the build fails at
+    // checkReleaseAarMetadata without this. targetSdk stays what Flutter sets,
+    // so the runtime behaviour the app opts into does not change.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
