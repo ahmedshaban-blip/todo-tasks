@@ -38,6 +38,8 @@ import 'package:todo_tasks/features/tasks/presentation/widgets/quick_add_field.d
 import 'package:todo_tasks/features/sync/presentation/widgets/sync_status_chip.dart';
 import 'package:todo_tasks/app/shell/presentation/sidebar.dart';
 import 'package:todo_tasks/app/shell/presentation/drawer_swipe_area.dart';
+import 'package:todo_tasks/features/share/domain/repositories/share_intake.dart';
+import 'package:todo_tasks/features/share/data/trim_shared_text.dart';
 import 'package:todo_tasks/app/shell/presentation/cubit/shell_cubit.dart';
 import 'package:todo_tasks/theme/tokens/app_sizes.dart';
 import 'package:todo_tasks/theme/extensions/app_theme_extension.dart';
@@ -56,6 +58,7 @@ part 'app_shell_view_actions.dart';
 part 'app_shell_file_dialogs.dart';
 part 'app_shell_palette.dart';
 part 'app_shell_reminders.dart';
+part 'app_shell_intake.dart';
 
 /// The window: sidebar, header, quick add, list and status bar, plus every
 /// keyboard action that acts on the current view.
@@ -101,6 +104,11 @@ class _AppShellState extends State<AppShell> {
   String? _shownError;
   bool _remindersWired = false;
   StreamSubscription<String>? _reminderOpens;
+  bool _intakeWired = false;
+  StreamSubscription<ShareRequest>? _intakeSub;
+
+  /// A share waiting to be handed to the quick add field, once.
+  String? _sharedDraft;
 
   TasksCubit get _repo => context.read<TasksCubit>();
   TaskStore get _store => AppScope.of(context).repository.store;
@@ -112,6 +120,12 @@ class _AppShellState extends State<AppShell> {
   /// Lets the behaviour class change shell state through the cubit.
   void _mutate(VoidCallback action) => action();
 
+  /// Hands a shared draft to the quick add field, once.
+  void setSharedDraft(String? text) {
+    if (!mounted) return;
+    setState(() => _sharedDraft = text);
+  }
+
   void _clearSearch() {
     _cubit.clearSearch();
     _searchController.clear();
@@ -121,11 +135,13 @@ class _AppShellState extends State<AppShell> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     wireReminders();
+    wireIntake();
   }
 
   @override
   void dispose() {
     unawaited(_reminderOpens?.cancel());
+    unawaited(_intakeSub?.cancel());
     _cubit.close();
     _dialogs.dispose();
     _pageFocus.dispose();
@@ -158,6 +174,12 @@ class _AppShellState extends State<AppShell> {
     final colors = context.colors;
     final cloud = AppScope.of(context).cloud;
     _scheduleMessages(context);
+    // The draft is handed over on this frame; the field keeps it from there.
+    if (_sharedDraft != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setSharedDraft(null);
+      });
+    }
 
     Widget sidebarWith({ValueChanged<TaskView>? onSelectView}) =>
         _ShellSidebar(shell: this, cloud: cloud, onSelectView: onSelectView);

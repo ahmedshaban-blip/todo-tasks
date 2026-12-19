@@ -65,6 +65,7 @@ class _TodoTasksAppState extends State<TodoTasksApp> {
         clock: dependencies.clock,
         cloud: dependencies.cloud,
         reminders: dependencies.reminders,
+        shareIntake: dependencies.shareIntake,
         child: ListenableBuilder(
           listenable: dependencies.settingsChanges,
           builder: (context, _) {

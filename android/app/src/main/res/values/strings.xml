@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The home-screen widget. The app itself is translated in Dart; the
+         widget is drawn by Android, so its two strings live here. -->
+    <string name="widget_add_task">Add task</string>
+    <string name="widget_add_task_description">Opens Todo Tasks with the quick add field ready.</string>
+</resources>

@@ -57,6 +57,7 @@ class _ShellContent extends StatelessWidget {
           QuickAddField(
             today: repo.today,
             focusNode: shell._quickAddFocus,
+            initialText: shell._sharedDraft,
             onSubmit: shell._actions.quickAdd,
           ),
         Expanded(

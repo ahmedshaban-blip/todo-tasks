@@ -41,7 +41,28 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Text shared from another app becomes a quick add draft. Only
+                 text/plain: a share of an image or a file is not accepted, so
+                 the app never asks for a permission to read one. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
         </activity>
+        <!-- The one home-screen widget: a button that opens the quick add
+             field. It lists nothing and syncs nothing. -->
+        <receiver
+            android:name=".AddTaskWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/add_task_widget_info"/>
+        </receiver>
+
         <!-- Reminders survive a reboot: the plugin re-registers what the app
              scheduled, so a task due tomorrow still alerts after a restart. -->
         <receiver

@@ -16,11 +16,17 @@ class QuickAddField extends StatefulWidget {
     required this.today,
     required this.onSubmit,
     this.focusNode,
+    this.initialText,
   });
 
   final DateTime today;
   final void Function(QuickAddResult result) onSubmit;
   final FocusNode? focusNode;
+
+  /// Text handed in from outside, such as a share: it becomes an editable draft
+  /// with the parser's reading already shown, and nothing is saved until the
+  /// person presses Enter.
+  final String? initialText;
 
   @override
   State<QuickAddField> createState() => _QuickAddFieldState();
@@ -31,6 +37,16 @@ class _QuickAddFieldState extends State<QuickAddField> {
   static const QuickAddParser _parser = QuickAddParser();
 
   final TextEditingController _controller = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initialText;
+    if (initial == null || initial.isEmpty) return;
+    _controller.text = initial;
+    _controller.selection = TextSelection.collapsed(offset: initial.length);
+    _onChanged(initial);
+  }
 
   @override
   void dispose() {

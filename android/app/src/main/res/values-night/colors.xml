@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget follows the phone's dark mode the way the app does. -->
+    <color name="widget_add_task_background">#0F1E26</color>
+    <color name="widget_add_task_border">#223038</color>
+    <color name="widget_add_task_text">#F8FAFC</color>
+    <color name="widget_add_task_accent">#F07156</color>
+</resources>

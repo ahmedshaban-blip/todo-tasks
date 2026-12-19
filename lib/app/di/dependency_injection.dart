@@ -34,6 +34,9 @@ import 'package:todo_tasks/features/reminders/data/noop_reminder_scheduler.dart'
 import 'package:todo_tasks/features/reminders/domain/repositories/reminder_scheduler.dart';
 import 'package:todo_tasks/features/reminders/domain/repositories/reminder_service.dart';
 import 'package:todo_tasks/features/reminders/presentation/reminder_controller.dart';
+import 'package:todo_tasks/features/share/data/method_channel_share_intake.dart';
+import 'package:todo_tasks/features/share/data/noop_share_intake.dart';
+import 'package:todo_tasks/features/share/domain/repositories/share_intake.dart';
 import 'package:todo_tasks/app/boot/boot_step.dart';
 
 /// The one container the application registers into.
@@ -53,6 +56,7 @@ class AppDependencies {
     required this.createTasksCubit,
     this.cloud,
     this.reminders,
+    this.shareIntake,
   });
 
   final TaskRepository repository;
@@ -70,6 +74,10 @@ class AppDependencies {
   /// The reminder subsystem: Android delivers its notifications, the other
   /// platforms keep the reminder and say they do not deliver it.
   final ReminderController? reminders;
+
+  /// How text shared from another app, and a tap on the widget, reach the
+  /// shell.
+  final ShareIntake? shareIntake;
 }
 
 /// What startup hands back: the tree's dependencies and the cloud that starts
@@ -201,6 +209,11 @@ Future<AppBootstrap> _configureDependencies(AppPaths? fixedPaths) async {
       ),
     )
     ..registerLazySingleton<ReminderService>(() => getIt<ReminderController>())
+    ..registerLazySingleton<ShareIntake>(
+      () => Platform.isAndroid
+          ? MethodChannelShareIntake()
+          : const NoopShareIntake(),
+    )
     ..registerFactory<TasksCubit>(() => TasksCubit(getIt<TaskRepository>()));
 
   final settingsStore = SettingsStore(dataDir: paths.dataDir);
@@ -245,6 +258,7 @@ Future<AppBootstrap> _configureDependencies(AppPaths? fixedPaths) async {
       clock: getIt<Clock>(),
       cloud: getIt<CloudServices>(),
       reminders: getIt<ReminderController>(),
+      shareIntake: getIt<ShareIntake>(),
       createTasksCubit: () => getIt<TasksCubit>(),
     ),
     sync: getIt<SyncController>(),
