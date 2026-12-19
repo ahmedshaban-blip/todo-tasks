@@ -49,6 +49,19 @@ rules are checked by `dart run tool/check_architecture.dart` in CI.
   number of days.
 - **Local files only**: JSON with atomic writes, a `.bak` of the previous save
   and dated backups, plus JSON export and import.
+- **A reminder per task, on Android**: an optional switch inside the editor with
+  a day and a time. The permission is asked for when you first turn one on, not
+  at launch, and the editor says what will really happen: a refused permission,
+  an alarm Android will not fire exactly, or a platform that does not deliver.
+  A reminder whose time has passed is never fired late.
+- **Repeating tasks**: daily, weekly or monthly, counted from the day the series
+  started. Completing one keeps it in Completed and creates the next copy with
+  the checklist reset; a monthly task on the 31st lands on the 28th in February
+  and back on the 31st in March. Undo takes the copy back with the completion,
+  unless you edited that copy.
+- **Text shared from another app** becomes a quick add draft: the parser's
+  reading is shown and nothing is saved until you press Enter.
+- **One home-screen widget** that opens the quick add field. It shows no tasks.
 - **Arabic and English** interface, switched live, in light or dark, on one
   palette. Right-to-left mirrors the whole window: sidebar to the right,
   checkboxes to the right, arrows and drag handles flipped.
@@ -242,6 +255,20 @@ this reason, and the run summary says so too.
   tall window does not clip the last one.
 - **Keyboard shortcuts** are a desktop thing. On the phone every action has a
   button: the drawer for views, the row menu for the rest.
+- **Reminders** are delivered by Android only. The app declares
+  `POST_NOTIFICATIONS` (asked for when a reminder is first switched on),
+  `RECEIVE_BOOT_COMPLETED` (so a scheduled reminder survives a reboot) and
+  `SCHEDULE_EXACT_ALARM` (asked for, and refused exact alarms fall back to an
+  approximate alarm the editor warns about). `USE_EXACT_ALARM` is deliberately
+  not declared. Windows stores and shows the reminder time but does not
+  deliver a notification in this version, and the editor says so.
+- **A reminder is per device.** It is a notification this phone scheduled; it
+  is not a server push and it does not appear once across all of your devices.
+- **Text shared from another app** arrives through `ACTION_SEND` with
+  `text/plain` only. No file or image permission is asked for, and
+  `ACTION_SEND_MULTIPLE` is not handled.
+- **The widget** is a button, not a list: it opens the app with the quick add
+  field focused. It reads nothing and syncs nothing.
 
 ## Where your tasks live
 
@@ -313,17 +340,25 @@ out. Before this, the theme's `hoverColor` was an opaque surface colour, which
 turned the dark Add task button almost white on hover while its label stayed
 white: 1.1:1.
 
-`test/theme/contrast_test.dart` measures every pair above with the WCAG 2.1
-formula and fails below 4.5:1 for text and 3:1 for the focus ring. It also
-records three places where the palette as given falls short, so a change is
-noticed rather than assumed:
+`test/theme/contrast_test.dart` measures the pairs above with the WCAG 2.1
+formula and fails below 4.5:1 for text and 3:1 for the focus ring and for a
+state indicator. It checks every text token on all six surfaces (card, subtle
+card, canvas, hover row, selected row), the status colours as text on a card and
+as a mark on the canvas, and the selected row's ring at the 65% it is actually
+painted at.
 
-| Pair | Measured | Suggested |
+Four token values were changed to get there, and nothing else:
+
+| Pair | Before | Now |
 | --- | --- | --- |
-| `textMuted` on `surface`, light | 3.10:1 | `#667085` gives 4.97:1 |
-| `textMuted` on `surface`, dark | 4.18:1 | `#8B95A5` gives 5.75:1 |
-| `warning` on `warningSubtle`, light | 3.38:1 | `#9A6416` gives 4.63:1 |
-| `focusRing` on `background`, light | 2.92:1 | `#C2690A` for the ring only |
+| `textMuted` on the light selected row | 3.98:1 | 4.67:1 (`#5B697D`) |
+| `textMuted` on the dark selected row | 3.47:1 | 4.94:1 (`#8694A4`, with `hover` and `selected` a shade darker) |
+| `focusRing` at 65% over a selected row, dark | 2.44:1 | 3.58:1 (`#2ED3A0`) |
+| `warning` on `warningSubtle`, light | 4.57:1 | unchanged |
+
+One pair is recorded rather than changed: white on the coral call to action is
+3.46:1 in light and 2.92:1 in dark. It clears the large-text line and misses
+4.5 for body copy, and the fill is the brand's.
 
 ## Arabic and right-to-left
 
@@ -348,19 +383,20 @@ Kept deliberately small; everything else is Flutter's own SDK.
 | `file_selector` | The native Save and Open dialogs for JSON export and import. |
 | `path_provider` | The app's own writable folder on Android, where a desktop's environment variables do not exist. |
 | `flutter_secure_storage` | The platform's secret store for the sign-in tokens: Android Keystore on the phone, Credential Manager on Windows. |
+| `flutter_local_notifications`, `timezone`, `flutter_timezone` | The phone's own notification service for reminders. No push, no Firebase, no server. The zone is read so a reminder fires at the wall-clock time it was set for. |
 
 ## How the code is laid out
 
 ```
 lib/
+  app/      boot, dependency injection, the router, and the shell
   core/     clock, date helpers, Arabic text normalisation, atomic file writes
-  data/     task model, queries (views, grouping, counts, search), file store,
-            repository with undo, quick-add parser
-  state/    settings and the inherited app scope
+  features/ one folder per feature, each with domain/, data/ and presentation/:
+            tasks (model, recurrence, repository, editor, quick add),
+            reminders (the schedule contract, the reconciler, the Android
+            implementation), share (the intent contract), settings, sync, auth
+  shared/   widgets used by more than one feature
   theme/    colour tokens (light and dark), typography, ThemeData
-  ui/       shell (sidebar, header, quick add, status bar), views, dialogs,
-            widgets, keyboard intents and bindings
-  l10n/     app_en.arb, app_ar.arb and the generated localisations
 test/
   data/     model, queries, parser, store, repository
   ui/       widget tests that pump the real app
@@ -440,6 +476,36 @@ nothing Android-specific has been executed:
   is the documented one, but no APK has been signed with a keystore and no
   update-over-the-installed-app has been tried.
 
+Nothing about reminders, the share target or the widget has been run either:
+the Gradle build, the Kotlin activity, the notification scheduling and the
+widget provider are all unexecuted here (no Android SDK, no device). What is
+verified is the Dart side: the reconciler, the controller against a fake
+scheduler, the share intake against a mocked channel, the quick add draft, and
+the Worker's new columns against a real D1 in the Worker tests.
+
+### Testing the Android pieces by hand
+
+On a phone or an emulator, in this order:
+
+1. **Permission refused.** Settings > Apps > Todo Tasks > Notifications: off.
+   Turn on a reminder in a task. The editor says notifications are off and the
+   reminder will not appear; the time is still saved.
+2. **The reminder with the app closed.** Allow notifications, set a reminder two
+   minutes ahead, close the app completely. The notification arrives with the
+   task's title.
+3. **Tapping it.** The app opens on the task, in the view it lives in.
+4. **A reboot.** Set a reminder for later, restart the phone without opening the
+   app. The reminder still arrives.
+5. **Exact alarms refused.** On Android 12+, deny "Alarms & reminders" for the
+   app. The editor warns that the reminder may arrive late, and it does.
+6. **A share.** From another app, share text to Todo Tasks. The quick add field
+   opens with the text as a draft and the parsed date shown; no task exists
+   until Enter.
+7. **The widget.** Long-press the home screen, add the "Add task" widget, tap
+   it. The app opens with the quick add field focused.
+8. **Completing a repeating task.** The next copy appears once, in the right
+   view, and the completed one stays in Completed.
+
 The `Android APK` workflow is what turns this into a file you can install: it
 builds on a machine with the Android SDK, and the run page will show the first
 real build. If that build fails, the log names the missing piece.
@@ -466,6 +532,20 @@ It also triggers the `Android APK` workflow, because `lib/` changed. That one
 leaves `todo-tasks-android-apk` on the run, which is the file to put on the
 phone. Add the two signing secrets first if you want it signed with your own
 key (see [Signing the APK](#signing-the-apk)).
+
+## Upgrading the Worker
+
+The reminder and repeat fields are stored by the Worker, so the Worker goes
+first:
+
+1. `cd cloudflare && npm run migrate:remote` (migration `0003`, which only adds
+   nullable columns and a defaulted `recurrence`).
+2. `npm run deploy`.
+3. Then install the new app build on every device.
+
+The other order loses data quietly rather than loudly: a Worker without the
+migration drops the new fields on every push, and an app older than this build
+does not send them, so a task edited from an old device stores them empty.
 
 ## The cloud address
 
