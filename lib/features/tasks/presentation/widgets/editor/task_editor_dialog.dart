@@ -3,15 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/core/localization/l10n.dart';
+import 'package:todo_tasks/features/reminders/reminders_public.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
+import 'package:todo_tasks/features/tasks/presentation/task_draft_builder.dart';
 import 'package:todo_tasks/shared/widgets/layouts/dialog_frame.dart';
-import 'package:todo_tasks/shared/widgets/inputs/field_label.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/checklist_editor.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/smart_date_picker.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_fields.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_scheduling.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_footer.dart';
-import 'package:todo_tasks/features/tasks/presentation/widgets/editor/editor_lists.dart';
+import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_form.dart';
 import 'package:todo_tasks/features/tasks/presentation/cubit/task_editor_cubit.dart';
 
 /// Opens the full editor for a new or existing task.
@@ -20,6 +18,7 @@ Future<TaskDraft?> showTaskEditor(
   required DateTime today,
   Task? task,
   DateTime? initialScheduledDay,
+  ReminderService? reminders,
 }) {
   return showDialog<TaskDraft>(
     context: context,
@@ -27,6 +26,7 @@ Future<TaskDraft?> showTaskEditor(
       today: today,
       task: task,
       initialScheduledDay: initialScheduledDay,
+      reminders: reminders,
     ),
   );
 }
@@ -37,11 +37,16 @@ class TaskEditorDialog extends StatefulWidget {
     required this.today,
     this.task,
     this.initialScheduledDay,
+    this.reminders,
   });
 
   final DateTime today;
   final Task? task;
   final DateTime? initialScheduledDay;
+
+  /// Null in a build without reminders, such as the tests that never open the
+  /// editor. The field then says the platform does not deliver them.
+  final ReminderService? reminders;
 
   @override
   State<TaskEditorDialog> createState() => _TaskEditorDialogState();
@@ -98,25 +103,16 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
   }
 
   void _save() {
-    final draft = _cubit.state;
-    // A title is one line even if it was typed or pasted across several.
-    final title = _title.text.replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (title.isEmpty) {
+    final draft = draftFromEditor(
+      rawTitle: _title.text,
+      rawNotes: _notes.text,
+      state: _cubit.state,
+    );
+    if (draft == null) {
       _cubit.fail(context.l10n.titleRequired);
       return;
     }
-    Navigator.of(context).pop(
-      TaskDraft(
-        title: title,
-        notes: _notes.text.trim(),
-        scheduledDate: draft.scheduled,
-        dueDate: draft.due,
-        status: draft.status,
-        priority: draft.priority,
-        tags: draft.tags,
-        checklist: draft.checklist,
-      ),
-    );
+    Navigator.of(context).pop(draft);
   }
 
   @override
@@ -133,39 +129,17 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
             icon: editing ? Icons.edit_outlined : Icons.add_task,
             maxWidth: 580,
             footer: TaskEditorFooter(onSave: _save),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                TaskEditorFields(
-                  title: _title,
-                  notes: _notes,
-                  error: draft.error,
-                  onSubmitted: _save,
-                  onTitleChanged: () {
-                    if (draft.error != null) _cubit.clearError();
-                  },
-                ),
-                TaskEditorScheduling(
-                  scheduled: draft.scheduled,
-                  due: draft.due,
-                  today: widget.today,
-                  status: draft.status,
-                  priority: draft.priority,
-                  onPickDate: _pickDate,
-                  onClearScheduled: _cubit.clearScheduled,
-                  onClearDue: _cubit.clearDue,
-                  onStatus: _cubit.setStatus,
-                  onPriority: _cubit.setPriority,
-                ),
-                FieldLabel(l10n.tags),
-                TagEditor(tags: draft.tags, onChanged: _cubit.setTags),
-                const SizedBox(height: 18),
-                FieldLabel(l10n.checklist),
-                ChecklistEditor(
-                  items: draft.checklist,
-                  onChanged: _cubit.setChecklist,
-                ),
-              ],
+            child: TaskEditorForm(
+              title: _title,
+              notes: _notes,
+              draft: draft,
+              today: widget.today,
+              reminders: widget.reminders,
+              onSave: _save,
+              onTitleChanged: () {
+                if (draft.error != null) _cubit.clearError();
+              },
+              onPickDate: _pickDate,
             ),
           );
         },

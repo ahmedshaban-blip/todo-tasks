@@ -792,4 +792,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bootFailedDetailsMissing => 'ما قدرناش نحفظ التفاصيل الكاملة.';
+
+  @override
+  String get remindMe => 'ذكّرني';
+
+  @override
+  String get reminderNone => 'بدون تذكير';
+
+  @override
+  String get reminderAt => 'التذكير';
+
+  @override
+  String get reminderPickDate => 'اختر يوم التذكير';
+
+  @override
+  String get reminderPickTime => 'اختر وقت التذكير';
+
+  @override
+  String get reminderUnsupported =>
+      'التذكيرات تصل على أندرويد في هذا الإصدار. الوقت محفوظ ومعروض هنا.';
+
+  @override
+  String get reminderBlocked =>
+      'الإشعارات مغلقة لتطبيق Todo Tasks. التذكير محفوظ، لكنه لن يظهر على هذا الجهاز حتى تسمح بالإشعارات.';
+
+  @override
+  String get reminderInexact =>
+      'أندرويد لا يسمح بالتنبيه الدقيق، لذلك قد يتأخر هذا التذكير.';
+
+  @override
+  String get repeat => 'التكرار';
+
+  @override
+  String get repeatNone => 'بدون تكرار';
+
+  @override
+  String get repeatDaily => 'يوميًا';
+
+  @override
+  String get repeatWeekly => 'أسبوعيًا';
+
+  @override
+  String get repeatMonthly => 'شهريًا';
+
+  @override
+  String get repeatNeedsDay => 'حدّد يومًا للمهمة أولًا: التكرار يبدأ منه.';
 }

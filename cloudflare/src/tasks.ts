@@ -8,7 +8,9 @@ import {
   asLimit,
   asNotes,
   asPriority,
+  asOffsetMinutes,
   asRecordId,
+  asRecurrence,
   asStatus,
   asTags,
   asTimestamp,
@@ -31,6 +33,11 @@ const TASK_COLUMNS = [
   'updated_at',
   'completed_at',
   'archived_at',
+  'reminder_at',
+  'reminder_offset_minutes',
+  'recurrence',
+  'series_id',
+  'recurrence_anchor',
   'deleted_at',
   'server_updated_at',
   'seq',
@@ -40,8 +47,9 @@ const UPSERT_SQL = `
 INSERT INTO tasks (
   user_id, id, title, notes, scheduled_date, due_date, status, priority,
   tags, checklist, sort_index, created_at, updated_at, completed_at,
-  archived_at, deleted_at, server_updated_at, seq
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  archived_at, reminder_at, reminder_offset_minutes, recurrence, series_id,
+  recurrence_anchor, deleted_at, server_updated_at, seq
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT (user_id, id) DO UPDATE SET
   title = excluded.title,
   notes = excluded.notes,
@@ -55,6 +63,11 @@ ON CONFLICT (user_id, id) DO UPDATE SET
   updated_at = excluded.updated_at,
   completed_at = excluded.completed_at,
   archived_at = excluded.archived_at,
+  reminder_at = excluded.reminder_at,
+  reminder_offset_minutes = excluded.reminder_offset_minutes,
+  recurrence = excluded.recurrence,
+  series_id = excluded.series_id,
+  recurrence_anchor = excluded.recurrence_anchor,
   deleted_at = excluded.deleted_at,
   server_updated_at = excluded.server_updated_at,
   seq = excluded.seq
@@ -85,6 +98,11 @@ export function rowToDto(row: TaskRow): TaskDto {
     updatedAt: row.updated_at,
     completedAt: row.completed_at,
     archivedAt: row.archived_at,
+    reminderAt: row.reminder_at ?? null,
+    reminderOffsetMinutes: row.reminder_offset_minutes ?? null,
+    recurrence: (row.recurrence ?? 'none') as TaskDto['recurrence'],
+    seriesId: row.series_id ?? null,
+    recurrenceAnchor: row.recurrence_anchor ?? null,
     deletedAt: row.deleted_at,
     serverUpdatedAt: row.server_updated_at,
     cursor: row.seq,
@@ -106,6 +124,11 @@ export interface TaskInput {
   updatedAt: string;
   completedAt: string | null;
   archivedAt: string | null;
+  reminderAt: string | null;
+  reminderOffsetMinutes: number | null;
+  recurrence: TaskDto['recurrence'];
+  seriesId: string | null;
+  recurrenceAnchor: string | null;
   deletedAt: string | null;
 }
 
@@ -131,6 +154,16 @@ export function parseTask(body: Record<string, unknown>, id: string, nowIso: str
     updatedAt: asTimestamp(body['updatedAt'], 'updatedAt') ?? nowIso,
     completedAt: asTimestamp(body['completedAt'], 'completedAt'),
     archivedAt: asTimestamp(body['archivedAt'], 'archivedAt'),
+    reminderAt: asTimestamp(body['reminderAt'], 'reminderAt'),
+    reminderOffsetMinutes: asOffsetMinutes(
+      body['reminderOffsetMinutes'],
+      'reminderOffsetMinutes',
+    ),
+    recurrence: asRecurrence(body['recurrence']),
+    seriesId: body['seriesId'] === undefined || body['seriesId'] === null
+      ? null
+      : asRecordId(body['seriesId'], 'seriesId'),
+    recurrenceAnchor: asDateOnly(body['recurrenceAnchor'], 'recurrenceAnchor'),
     deletedAt: asTimestamp(body['deletedAt'], 'deletedAt'),
   };
 }
@@ -199,6 +232,11 @@ async function writeTask(
       input.updatedAt,
       input.completedAt,
       input.archivedAt,
+      input.reminderAt,
+      input.reminderOffsetMinutes,
+      input.recurrence,
+      input.seriesId,
+      input.recurrenceAnchor,
       input.deletedAt,
       serverUpdatedAt,
       seq,
@@ -323,6 +361,11 @@ export async function patchTask(
     'createdAt',
     'completedAt',
     'archivedAt',
+    'reminderAt',
+    'reminderOffsetMinutes',
+    'recurrence',
+    'seriesId',
+    'recurrenceAnchor',
     'deletedAt',
   ]) {
     if (key in body) merged[key] = body[key];

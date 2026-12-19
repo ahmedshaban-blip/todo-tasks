@@ -58,6 +58,7 @@ class _ShellDialogs {
       today: _repo.today,
       task: task,
       initialScheduledDay: scheduledDay,
+      reminders: AppScope.of(_context).reminders,
     );
   }
 

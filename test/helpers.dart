@@ -119,6 +119,11 @@ Task makeTask({
   DateTime? completedAt,
   DateTime? archivedAt,
   int sortIndex = 0,
+  DateTime? reminderAt,
+  int? reminderOffsetMinutes,
+  Recurrence recurrence = Recurrence.none,
+  String? seriesId,
+  DateTime? recurrenceAnchor,
 }) {
   final created = DateTime(2026, 12, 1, 8);
   return Task(
@@ -136,6 +141,11 @@ Task makeTask({
     completedAt: completedAt,
     archivedAt: archivedAt,
     sortIndex: sortIndex,
+    reminderAt: reminderAt,
+    reminderOffsetMinutes: reminderOffsetMinutes,
+    recurrence: recurrence,
+    seriesId: seriesId,
+    recurrenceAnchor: recurrenceAnchor,
   );
 }
 

@@ -456,5 +456,19 @@
       }
     }
   },
-  "bootFailedDetailsMissing": "The full details could not be saved."
+  "bootFailedDetailsMissing": "The full details could not be saved.",
+  "remindMe": "Remind me",
+  "reminderNone": "No reminder",
+  "reminderAt": "Reminder",
+  "reminderPickDate": "Pick the reminder's day",
+  "reminderPickTime": "Pick the reminder's time",
+  "reminderUnsupported": "Reminders arrive on Android in this version. The time is saved and shown here.",
+  "reminderBlocked": "Notifications are off for Todo Tasks. The reminder is saved, but it will not appear on this device until you allow notifications.",
+  "reminderInexact": "Android is not allowing exact alarms, so this reminder may arrive late.",
+  "repeat": "Repeat",
+  "repeatNone": "Does not repeat",
+  "repeatDaily": "Daily",
+  "repeatWeekly": "Weekly",
+  "repeatMonthly": "Monthly",
+  "repeatNeedsDay": "Set a scheduled day first: the repeat counts from it."
 }

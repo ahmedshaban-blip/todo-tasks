@@ -10,6 +10,7 @@ import 'package:todo_tasks/features/settings/domain/app_settings.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_dialog.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/backup_info.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
+import 'package:todo_tasks/features/reminders/reminders_public.dart';
 import 'package:todo_tasks/features/tasks/presentation/task_draft.dart';
 import 'package:todo_tasks/features/tasks/presentation/widgets/editor/task_editor_dialog.dart';
 
@@ -41,14 +42,24 @@ class AppRouter {
     required DateTime today,
     Task? task,
     DateTime? initialScheduledDay,
+    ReminderService? reminders,
   }) {
     return showTaskEditor(
       context,
       today: today,
       task: task,
       initialScheduledDay: initialScheduledDay,
+      reminders: reminders,
     );
   }
+
+  /// The clock face the reminder field opens. Material's own picker is the one
+  /// every Android and Windows user already knows, so it is wrapped here
+  /// rather than drawn again.
+  static Future<TimeOfDay?> timePicker(
+    BuildContext context, {
+    required TimeOfDay initial,
+  }) => showTimePicker(context: context, initialTime: initial);
 
   /// The settings sheet.
   static Future<void> settings(

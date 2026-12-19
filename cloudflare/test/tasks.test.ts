@@ -258,3 +258,95 @@ describe('batch sync', () => {
     expect(result.status).toBe(400);
   });
 });
+
+describe('reminders and repeats', () => {
+  it('stores a reminder and a repeat and reads them back', async () => {
+    const user = await newUser('remind');
+    const body = taskBody({
+      reminderAt: '2026-12-09T18:00:00.000Z',
+      reminderOffsetMinutes: 1200,
+      recurrence: 'daily',
+      seriesId: 'tseries1',
+      recurrenceAnchor: '2026-12-08',
+    });
+
+    const created = await putTask(user.accessToken, body);
+    expect(created.status).toBe(200);
+    expect(created.body.task.reminderAt).toBe('2026-12-09T18:00:00.000Z');
+    expect(created.body.task.reminderOffsetMinutes).toBe(1200);
+    expect(created.body.task.recurrence).toBe('daily');
+    expect(created.body.task.seriesId).toBe('tseries1');
+    expect(created.body.task.recurrenceAnchor).toBe('2026-12-08');
+  });
+
+  it('reads a row written before the fields existed as a one-off', async () => {
+    const user = await newUser('old');
+    const body = taskBody();
+    const created = await putTask(user.accessToken, body);
+    expect(created.body.task.reminderAt).toBeNull();
+    expect(created.body.task.reminderOffsetMinutes).toBeNull();
+    expect(created.body.task.recurrence).toBe('none');
+    expect(created.body.task.seriesId).toBeNull();
+  });
+
+  it('keeps the reminder through a patch of another field', async () => {
+    const user = await newUser('patchkeep');
+    const body = taskBody({
+      reminderAt: '2026-12-09T18:00:00.000Z',
+      reminderOffsetMinutes: 1200,
+      recurrence: 'weekly',
+      seriesId: 'tseries2',
+      recurrenceAnchor: '2026-12-08',
+    });
+    await putTask(user.accessToken, body);
+
+    const patched = await api(
+      `/api/tasks/${body['id']}`,
+      request('PATCH', { title: 'Renamed' }, user.accessToken),
+    );
+    expect(patched.status).toBe(200);
+    expect(patched.body.task.reminderAt).toBe('2026-12-09T18:00:00.000Z');
+    expect(patched.body.task.reminderOffsetMinutes).toBe(1200);
+    expect(patched.body.task.recurrence).toBe('weekly');
+  });
+
+  it('refuses a repeat it does not know, and a nonsense offset', async () => {
+    const user = await newUser('badrepeat');
+    const badRepeat = await putTask(user.accessToken, taskBody({ recurrence: 'yearly' }));
+    expect(badRepeat.status).toBe(400);
+    expect(badRepeat.body.error).toBe('invalid_recurrence');
+
+    const badOffset = await putTask(
+      user.accessToken,
+      taskBody({ reminderOffsetMinutes: 1.5 }),
+    );
+    expect(badOffset.status).toBe(400);
+    expect(badOffset.body.error).toBe('invalid_reminderOffsetMinutes');
+  });
+
+  it('carries the fields through a sync push and pull', async () => {
+    const user = await newUser('syncfields');
+    const body = taskBody({
+      reminderAt: '2026-12-09T18:00:00.000Z',
+      reminderOffsetMinutes: 1200,
+      recurrence: 'monthly',
+      seriesId: 'tseries3',
+      recurrenceAnchor: '2026-12-31',
+    });
+
+    const pushed = await api(
+      '/api/sync',
+      request('POST', { tasks: [body] }, user.accessToken),
+    );
+    expect(pushed.status).toBe(200);
+    expect(pushed.body.results[0].status).toBe('applied');
+
+    const pulled = await api('/api/tasks?cursor=0', request('GET', undefined, user.accessToken));
+    const row = pulled.body.tasks.find((task: { id: string }) => task.id === body['id']);
+    expect(row.reminderAt).toBe('2026-12-09T18:00:00.000Z');
+    expect(row.reminderOffsetMinutes).toBe(1200);
+    expect(row.recurrence).toBe('monthly');
+    expect(row.seriesId).toBe('tseries3');
+    expect(row.recurrenceAnchor).toBe('2026-12-31');
+  });
+});

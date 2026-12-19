@@ -38,6 +38,9 @@ abstract class TasksRepository {
     TaskPriority priority,
     List<String> tags,
     List<ChecklistItem> checklist,
+    DateTime? reminderAt,
+    int? reminderOffsetMinutes,
+    Recurrence recurrence,
   });
 
   Future<void> update(Task task);

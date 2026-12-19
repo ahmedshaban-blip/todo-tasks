@@ -12,6 +12,9 @@ class TaskDraft {
     this.priority = TaskPriority.none,
     this.tags = const <String>[],
     this.checklist = const <ChecklistItem>[],
+    this.reminderAt,
+    this.reminderOffsetMinutes,
+    this.recurrence = Recurrence.none,
   });
 
   final String title;
@@ -22,6 +25,13 @@ class TaskDraft {
   final TaskPriority priority;
   final List<String> tags;
   final List<ChecklistItem> checklist;
+
+  /// The instant to notify, in UTC, and its distance from the task's own day.
+  final DateTime? reminderAt;
+  final int? reminderOffsetMinutes;
+
+  /// How often the task comes back.
+  final Recurrence recurrence;
 
   bool get isValid => title.trim().isNotEmpty;
 }

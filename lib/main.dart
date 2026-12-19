@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:todo_tasks/app.dart';
@@ -44,8 +46,9 @@ Future<void> bootAndRun() async {
 
   runApp(TodoTasksApp(dependencies: bootstrap.dependencies));
 
-  // From here on the cloud looks after itself.
+  // From here on the cloud and the reminders look after themselves.
   bootstrap.startCloud();
+  unawaited(bootstrap.startReminders());
 }
 
 /// Shows what stopped the app, after putting the whole report on disk.

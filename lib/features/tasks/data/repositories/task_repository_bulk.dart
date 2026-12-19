@@ -47,10 +47,32 @@ Future<int> _actRunAutoArchive(TaskRepository a, bool enabled, int days) async {
   return archived;
 }
 
+/// Undo restores the list as it was before the action.
+///
+/// The one exception is the occurrence a completion created: if that copy has
+/// been edited since (here, or by a change that arrived from another device),
+/// undo takes the completion back but keeps the copy, because the edit is the
+/// person's work and an undo is not allowed to delete it quietly. The rule is
+/// the same either way for a copy nobody touched: it goes with the completion.
 Future<void> _actUndo(TaskRepository a) async {
   if (a._undo.isEmpty) return;
   final entry = a._undo.removeLast();
-  a._tasks = entry.tasks;
+  var restored = entry.tasks;
+  final generatedId = entry.generatedId;
+  if (generatedId != null) {
+    final current = a.byId(generatedId);
+    final untouched =
+        current != null &&
+        current.updatedAt.millisecondsSinceEpoch ==
+            entry.generatedUpdatedAt?.millisecondsSinceEpoch;
+    if (current != null && !untouched) {
+      restored = <Task>[
+        ...restored.where((task) => task.id != generatedId),
+        current,
+      ];
+    }
+  }
+  a._tasks = restored;
   a._reindexSortOrder();
   a._notify();
   await a._persist();

@@ -12,6 +12,8 @@ class TaskEditorState {
     this.priority = TaskPriority.none,
     this.tags = const <String>[],
     this.checklist = const <ChecklistItem>[],
+    this.reminderAt,
+    this.recurrence = Recurrence.none,
     this.error,
   });
 
@@ -21,6 +23,13 @@ class TaskEditorState {
   final TaskPriority priority;
   final List<String> tags;
   final List<ChecklistItem> checklist;
+
+  /// The reminder as an instant in UTC, or null for none.
+  final DateTime? reminderAt;
+
+  /// How often the task comes back.
+  final Recurrence recurrence;
+
   final String? error;
 
   TaskEditorState copyWith({
@@ -30,9 +39,12 @@ class TaskEditorState {
     TaskPriority? priority,
     List<String>? tags,
     List<ChecklistItem>? checklist,
+    DateTime? reminderAt,
+    Recurrence? recurrence,
     String? error,
     bool clearScheduled = false,
     bool clearDue = false,
+    bool clearReminder = false,
     bool clearError = false,
   }) => TaskEditorState(
     scheduled: clearScheduled ? null : (scheduled ?? this.scheduled),
@@ -41,6 +53,8 @@ class TaskEditorState {
     priority: priority ?? this.priority,
     tags: tags ?? this.tags,
     checklist: checklist ?? this.checklist,
+    reminderAt: clearReminder ? null : (reminderAt ?? this.reminderAt),
+    recurrence: recurrence ?? this.recurrence,
     error: clearError ? null : (error ?? this.error),
   );
 }
@@ -59,6 +73,8 @@ class TaskEditorCubit extends Cubit<TaskEditorState> {
       priority: task?.priority ?? TaskPriority.none,
       tags: <String>[...?task?.tags],
       checklist: <ChecklistItem>[...?task?.checklist],
+      reminderAt: task?.reminderAt,
+      recurrence: task?.recurrence ?? Recurrence.none,
     ),
   );
 
@@ -79,6 +95,17 @@ class TaskEditorCubit extends Cubit<TaskEditorState> {
 
   void setChecklist(List<ChecklistItem> items) =>
       emit(state.copyWith(checklist: items));
+
+  /// [at] is a local instant from the picker; it is stored in UTC so the same
+  /// reminder fires at the same moment wherever the file is read.
+  void setReminder(DateTime? at) => emit(
+    at == null
+        ? state.copyWith(clearReminder: true)
+        : state.copyWith(reminderAt: at.toUtc()),
+  );
+
+  void setRecurrence(Recurrence recurrence) =>
+      emit(state.copyWith(recurrence: recurrence));
 
   void fail(String message) => emit(state.copyWith(error: message));
 

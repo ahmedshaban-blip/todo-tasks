@@ -55,6 +55,7 @@ part 'app_shell_task_actions.dart';
 part 'app_shell_view_actions.dart';
 part 'app_shell_file_dialogs.dart';
 part 'app_shell_palette.dart';
+part 'app_shell_reminders.dart';
 
 /// The window: sidebar, header, quick add, list and status bar, plus every
 /// keyboard action that acts on the current view.
@@ -98,6 +99,8 @@ class _AppShellState extends State<AppShell> {
 
   bool _startupNoticeShown = false;
   String? _shownError;
+  bool _remindersWired = false;
+  StreamSubscription<String>? _reminderOpens;
 
   TasksCubit get _repo => context.read<TasksCubit>();
   TaskStore get _store => AppScope.of(context).repository.store;
@@ -115,7 +118,14 @@ class _AppShellState extends State<AppShell> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    wireReminders();
+  }
+
+  @override
   void dispose() {
+    unawaited(_reminderOpens?.cancel());
     _cubit.close();
     _dialogs.dispose();
     _pageFocus.dispose();

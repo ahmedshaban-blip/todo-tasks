@@ -778,4 +778,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bootFailedDetailsMissing => 'The full details could not be saved.';
+
+  @override
+  String get remindMe => 'Remind me';
+
+  @override
+  String get reminderNone => 'No reminder';
+
+  @override
+  String get reminderAt => 'Reminder';
+
+  @override
+  String get reminderPickDate => 'Pick the reminder\'s day';
+
+  @override
+  String get reminderPickTime => 'Pick the reminder\'s time';
+
+  @override
+  String get reminderUnsupported =>
+      'Reminders arrive on Android in this version. The time is saved and shown here.';
+
+  @override
+  String get reminderBlocked =>
+      'Notifications are off for Todo Tasks. The reminder is saved, but it will not appear on this device until you allow notifications.';
+
+  @override
+  String get reminderInexact =>
+      'Android is not allowing exact alarms, so this reminder may arrive late.';
+
+  @override
+  String get repeat => 'Repeat';
+
+  @override
+  String get repeatNone => 'Does not repeat';
+
+  @override
+  String get repeatDaily => 'Daily';
+
+  @override
+  String get repeatWeekly => 'Weekly';
+
+  @override
+  String get repeatMonthly => 'Monthly';
+
+  @override
+  String get repeatNeedsDay =>
+      'Set a scheduled day first: the repeat counts from it.';
 }

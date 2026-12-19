@@ -22,6 +22,10 @@ export type TaskStatus = (typeof TASK_STATUSES)[number];
 export const TASK_PRIORITIES = ['none', 'low', 'medium', 'high'] as const;
 export type TaskPriority = (typeof TASK_PRIORITIES)[number];
 
+/** How often a task comes back, spelled exactly as the app stores it. */
+export const TASK_RECURRENCES = ['none', 'daily', 'weekly', 'monthly'] as const;
+export type TaskRecurrence = (typeof TASK_RECURRENCES)[number];
+
 export interface ChecklistItem {
   id: string;
   text: string;
@@ -48,6 +52,16 @@ export interface TaskDto {
   updatedAt: string;
   completedAt: string | null;
   archivedAt: string | null;
+  /** The instant a reminder fires, in UTC, or null for no reminder. */
+  reminderAt?: string | null;
+  /** Minutes from the task's own day to the reminder's local time. */
+  reminderOffsetMinutes?: number | null;
+  /** 'none' for a one-off. */
+  recurrence?: TaskRecurrence;
+  /** The first task of a repeating series. */
+  seriesId?: string | null;
+  /** The day the series counts from, `yyyy-mm-dd`. */
+  recurrenceAnchor?: string | null;
   /** Set on a tombstone. A deleted task is never removed from the table. */
   deletedAt: string | null;
   /** When the server last wrote this row. */
@@ -78,6 +92,11 @@ export interface TaskRow {
   updated_at: string;
   completed_at: string | null;
   archived_at: string | null;
+  reminder_at: string | null;
+  reminder_offset_minutes: number | null;
+  recurrence: string | null;
+  series_id: string | null;
+  recurrence_anchor: string | null;
   deleted_at: string | null;
   server_updated_at: string;
   seq: number;

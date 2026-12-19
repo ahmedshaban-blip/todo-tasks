@@ -1414,6 +1414,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The full details could not be saved.'**
   String get bootFailedDetailsMissing;
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remindMe;
+
+  /// No description provided for @reminderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get reminderNone;
+
+  /// No description provided for @reminderAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get reminderAt;
+
+  /// No description provided for @reminderPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the reminder\'s day'**
+  String get reminderPickDate;
+
+  /// No description provided for @reminderPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the reminder\'s time'**
+  String get reminderPickTime;
+
+  /// No description provided for @reminderUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders arrive on Android in this version. The time is saved and shown here.'**
+  String get reminderUnsupported;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Todo Tasks. The reminder is saved, but it will not appear on this device until you allow notifications.'**
+  String get reminderBlocked;
+
+  /// No description provided for @reminderInexact.
+  ///
+  /// In en, this message translates to:
+  /// **'Android is not allowing exact alarms, so this reminder may arrive late.'**
+  String get reminderInexact;
+
+  /// No description provided for @repeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeat;
+
+  /// No description provided for @repeatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not repeat'**
+  String get repeatNone;
+
+  /// No description provided for @repeatDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get repeatDaily;
+
+  /// No description provided for @repeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get repeatWeekly;
+
+  /// No description provided for @repeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get repeatMonthly;
+
+  /// No description provided for @repeatNeedsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a scheduled day first: the repeat counts from it.'**
+  String get repeatNeedsDay;
 }
 
 class _AppLocalizationsDelegate

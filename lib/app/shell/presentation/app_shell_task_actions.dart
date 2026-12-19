@@ -16,6 +16,9 @@ Future<void> _actCreateTask(_ShellActions a) async {
     priority: draft.priority,
     tags: draft.tags,
     checklist: draft.checklist,
+    reminderAt: draft.reminderAt,
+    reminderOffsetMinutes: draft.reminderOffsetMinutes,
+    recurrence: draft.recurrence,
   );
   a._shell._mutate(() => a._shell._selectedId = task.id);
   a._dialogs.toast(a._l10n.taskAdded, onUndo: () => unawaited(a._repo.undo()));
@@ -36,6 +39,10 @@ Future<void> _actOpenEditor(_ShellActions a, Task task) async {
       priority: draft.priority,
       tags: draft.tags,
       checklist: draft.checklist,
+      reminderAt: draft.reminderAt,
+      clearReminder: draft.reminderAt == null,
+      reminderOffsetMinutes: draft.reminderOffsetMinutes,
+      recurrence: draft.recurrence,
     ),
   );
   a._dialogs.toast(a._l10n.saved, onUndo: () => unawaited(a._repo.undo()));

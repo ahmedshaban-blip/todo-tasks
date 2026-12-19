@@ -6,18 +6,25 @@ import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task.dart';
 import 'package:todo_tasks/features/tasks/data/models/task_codec.dart';
 import 'package:todo_tasks/features/tasks/domain/repositories/tasks_repository.dart';
+import 'package:todo_tasks/features/tasks/domain/recurring_task.dart';
 import 'package:todo_tasks/features/tasks/domain/task_queries.dart';
 import 'package:todo_tasks/features/tasks/data/datasources/task_store.dart';
 
 part 'task_repository_mutations.dart';
+part 'task_repository_checklist.dart';
 part 'task_repository_bulk.dart';
 part 'task_repository_io.dart';
 part 'task_repository_commit.dart';
 
 class _UndoEntry {
-  const _UndoEntry(this.tasks);
+  const _UndoEntry(this.tasks, {this.generatedId, this.generatedUpdatedAt});
 
   final List<Task> tasks;
+
+  /// The occurrence a completion created, when it created one. Undo uses it to
+  /// tell a copy nobody touched from one that has been edited since.
+  final String? generatedId;
+  final DateTime? generatedUpdatedAt;
 }
 
 /// The single source of truth for tasks. Every change goes through one commit
@@ -112,6 +119,9 @@ class TaskRepository implements TasksRepository {
     TaskPriority priority = TaskPriority.none,
     List<String> tags = const <String>[],
     List<ChecklistItem> checklist = const <ChecklistItem>[],
+    DateTime? reminderAt,
+    int? reminderOffsetMinutes,
+    Recurrence recurrence = Recurrence.none,
   }) => _actAdd(
     this,
     title,
@@ -122,6 +132,9 @@ class TaskRepository implements TasksRepository {
     priority,
     tags,
     checklist,
+    reminderAt,
+    reminderOffsetMinutes,
+    recurrence,
   );
 
   @override
@@ -201,8 +214,14 @@ class TaskRepository implements TasksRepository {
 
   Future<void> _replace(Task task) => _actReplace(this, task);
 
-  Future<void> _commit(List<Task> next) async {
-    _undo.add(_UndoEntry(_tasks));
+  Future<void> _commit(List<Task> next, {Task? generated}) async {
+    _undo.add(
+      _UndoEntry(
+        _tasks,
+        generatedId: generated?.id,
+        generatedUpdatedAt: generated?.updatedAt,
+      ),
+    );
     if (_undo.length > _maxUndo) _undo.removeAt(0);
     _tasks = next;
     _changes.add(null);

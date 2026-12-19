@@ -12,6 +12,9 @@ Future<Task> _actAdd(
   TaskPriority priority,
   List<String> tags,
   List<ChecklistItem> checklist,
+  DateTime? reminderAt,
+  int? reminderOffsetMinutes,
+  Recurrence recurrence,
 ) async {
   final now = a._clock.now();
   final task = Task(
@@ -28,6 +31,13 @@ Future<Task> _actAdd(
     updatedAt: now,
     completedAt: status.isFinished ? now : null,
     sortIndex: a._nextSortIndex++,
+    reminderAt: reminderAt?.toUtc(),
+    reminderOffsetMinutes: reminderOffsetMinutes,
+    // A rule with no day to count from could never produce an occurrence, so
+    // it is stored as a one-off instead of as a repeat that never repeats.
+    recurrence: DateX.dateOnlyOrNull(scheduledDate) == null
+        ? Recurrence.none
+        : recurrence,
   );
   await a._commit(<Task>[...a._tasks, task]);
   return task;
@@ -44,14 +54,42 @@ Future<void> _actUpdate(TaskRepository a, Task task) async {
         ? (previous.completedAt ?? now)
         : now;
   }
-  final next = <Task>[...a._tasks];
-  next[index] = task.copyWith(
+  final updated = task.copyWith(
     updatedAt: now,
     completedAt: completedAt,
     clearCompletedAt: !task.status.isFinished,
     tags: a._cleanTags(task.tags),
   );
-  await a._commit(next);
+  await _actCommitStatus(a, previous, updated);
+}
+
+/// Writes one task's new state, and with it the next occurrence of a repeating
+/// task when this change is the completion that earns one.
+Future<void> _actCommitStatus(
+  TaskRepository a,
+  Task before,
+  Task after,
+) async {
+  Task? generated;
+  if (!before.isFinished && after.status == TaskStatus.done) {
+    final candidate = nextOccurrenceOf(
+      after,
+      now: a._clock.now(),
+      sortIndex: a._nextSortIndex,
+    );
+    // The same occurrence can already be here: it was created here before an
+    // undo, or a sync brought it from another device.
+    if (candidate != null && a.byId(candidate.id) == null) {
+      a._nextSortIndex = candidate.sortIndex + 1;
+      generated = candidate;
+    }
+  }
+  final next = <Task>[...a._tasks];
+  final index = next.indexWhere((entry) => entry.id == after.id);
+  if (index == -1) return;
+  next[index] = after;
+  if (generated != null) next.add(generated);
+  await a._commit(next, generated: generated);
 }
 
 Future<void> _actSetStatus(
@@ -62,7 +100,9 @@ Future<void> _actSetStatus(
   final task = a.byId(id);
   if (task == null) return;
   final now = a._clock.now();
-  await a._replace(
+  await _actCommitStatus(
+    a,
+    task,
     task.copyWith(
       status: status,
       updatedAt: now,
@@ -114,59 +154,6 @@ Future<void> _actMoveToDay(TaskRepository a, String id, DateTime day) async {
     task.copyWith(
       scheduledDate: target,
       dueDate: due != null && due.isBefore(target) ? target : due,
-      updatedAt: a._clock.now(),
-    ),
-  );
-}
-
-Future<void> _actSetChecklistItem(
-  TaskRepository a,
-  String taskId,
-  String itemId,
-  bool done,
-) async {
-  final task = a.byId(taskId);
-  if (task == null) return;
-  final items = <ChecklistItem>[
-    for (final item in task.checklist)
-      item.id == itemId ? item.copyWith(done: done) : item,
-  ];
-  await a._replace(task.copyWith(checklist: items, updatedAt: a._clock.now()));
-}
-
-Future<void> _actAddChecklistItem(
-  TaskRepository a,
-  String taskId,
-  String text,
-) async {
-  final trimmed = text.trim();
-  if (trimmed.isEmpty) return;
-  final task = a.byId(taskId);
-  if (task == null) return;
-  await a._replace(
-    task.copyWith(
-      checklist: <ChecklistItem>[
-        ...task.checklist,
-        ChecklistItem(id: a._newId(), text: trimmed),
-      ],
-      updatedAt: a._clock.now(),
-    ),
-  );
-}
-
-Future<void> _actRemoveChecklistItem(
-  TaskRepository a,
-  String taskId,
-  String itemId,
-) async {
-  final task = a.byId(taskId);
-  if (task == null) return;
-  await a._replace(
-    task.copyWith(
-      checklist: <ChecklistItem>[
-        for (final item in task.checklist)
-          if (item.id != itemId) item,
-      ],
       updatedAt: a._clock.now(),
     ),
   );

@@ -1,6 +1,6 @@
 import { ApiError } from './http';
-import { TASK_PRIORITIES, TASK_STATUSES } from './types';
-import type { ChecklistItem, TaskPriority, TaskStatus } from './types';
+import { TASK_PRIORITIES, TASK_RECURRENCES, TASK_STATUSES } from './types';
+import type { ChecklistItem, TaskPriority, TaskRecurrence, TaskStatus } from './types';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -137,6 +137,31 @@ export function asPriority(value: unknown): TaskPriority {
     'invalid_priority',
     `The priority must be one of ${TASK_PRIORITIES.join(', ')}.`,
   );
+}
+
+export function asRecurrence(value: unknown): TaskRecurrence {
+  if (value === undefined || value === null || value === '') return 'none';
+  if (typeof value === 'string' && (TASK_RECURRENCES as readonly string[]).includes(value)) {
+    return value as TaskRecurrence;
+  }
+  throw new ApiError(
+    400,
+    'invalid_recurrence',
+    `The repeat must be one of ${TASK_RECURRENCES.join(', ')}.`,
+  );
+}
+
+/** A reminder's distance from the task's own day, in minutes. */
+export function asOffsetMinutes(value: unknown, field: string): number | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'number' || !Number.isInteger(value) || Math.abs(value) > 525_600) {
+    throw new ApiError(
+      400,
+      `invalid_${field}`,
+      `The ${field} must be a whole number of minutes within a year.`,
+    );
+  }
+  return value;
 }
 
 export function asTags(value: unknown): string[] {

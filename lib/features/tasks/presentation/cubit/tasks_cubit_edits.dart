@@ -14,6 +14,9 @@ extension TasksCubitEdits on TasksCubit {
     TaskPriority priority = TaskPriority.none,
     List<String> tags = const <String>[],
     List<ChecklistItem> checklist = const <ChecklistItem>[],
+    DateTime? reminderAt,
+    int? reminderOffsetMinutes,
+    Recurrence recurrence = Recurrence.none,
   }) => repository.add(
     title: title,
     notes: notes,
@@ -23,6 +26,9 @@ extension TasksCubitEdits on TasksCubit {
     priority: priority,
     tags: tags,
     checklist: checklist,
+    reminderAt: reminderAt,
+    reminderOffsetMinutes: reminderOffsetMinutes,
+    recurrence: recurrence,
   );
 
   Future<void> update(Task task) => repository.update(task);

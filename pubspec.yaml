@@ -37,6 +37,14 @@ dependencies:
   # The HTTP client for core/network. One API, one client, timeouts and
   # interceptors in one place.
   dio: ^5.9.0
+  # Local reminders: the platform's own notification service, no push and no
+  # server. Android delivers them; Windows has no local notification in this
+  # release, and the reminder is still stored and shown there.
+  flutter_local_notifications: ^23.2.0
+  # A reminder is a wall-clock time in the person's own zone, so the zone has
+  # to be known when the notification is scheduled, not when the app started.
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:

@@ -21,6 +21,12 @@ extension TaskCopy on Task {
     DateTime? archivedAt,
     bool clearArchivedAt = false,
     int? sortIndex,
+    DateTime? reminderAt,
+    int? reminderOffsetMinutes,
+    bool clearReminder = false,
+    Recurrence? recurrence,
+    String? seriesId,
+    DateTime? recurrenceAnchor,
   }) {
     return Task(
       id: id,
@@ -41,6 +47,15 @@ extension TaskCopy on Task {
       completedAt: clearCompletedAt ? null : (completedAt ?? this.completedAt),
       archivedAt: clearArchivedAt ? null : (archivedAt ?? this.archivedAt),
       sortIndex: sortIndex ?? this.sortIndex,
+      reminderAt: clearReminder
+          ? null
+          : (reminderAt ?? this.reminderAt)?.toUtc(),
+      reminderOffsetMinutes: clearReminder
+          ? null
+          : (reminderOffsetMinutes ?? this.reminderOffsetMinutes),
+      recurrence: recurrence ?? this.recurrence,
+      seriesId: seriesId ?? this.seriesId,
+      recurrenceAnchor: recurrenceAnchor ?? this.recurrenceAnchor,
     );
   }
 }

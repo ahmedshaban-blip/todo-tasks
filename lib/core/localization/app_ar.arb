@@ -219,5 +219,19 @@
   "bootFailedKindThrew": "رمى خطأ",
   "bootFailedKindTimedOut": "خلص الوقت المسموح",
   "bootFailedDetailsAt": "التفاصيل الكاملة في {path}",
-  "bootFailedDetailsMissing": "ما قدرناش نحفظ التفاصيل الكاملة."
+  "bootFailedDetailsMissing": "ما قدرناش نحفظ التفاصيل الكاملة.",
+  "remindMe": "ذكّرني",
+  "reminderNone": "بدون تذكير",
+  "reminderAt": "التذكير",
+  "reminderPickDate": "اختر يوم التذكير",
+  "reminderPickTime": "اختر وقت التذكير",
+  "reminderUnsupported": "التذكيرات تصل على أندرويد في هذا الإصدار. الوقت محفوظ ومعروض هنا.",
+  "reminderBlocked": "الإشعارات مغلقة لتطبيق Todo Tasks. التذكير محفوظ، لكنه لن يظهر على هذا الجهاز حتى تسمح بالإشعارات.",
+  "reminderInexact": "أندرويد لا يسمح بالتنبيه الدقيق، لذلك قد يتأخر هذا التذكير.",
+  "repeat": "التكرار",
+  "repeatNone": "بدون تكرار",
+  "repeatDaily": "يوميًا",
+  "repeatWeekly": "أسبوعيًا",
+  "repeatMonthly": "شهريًا",
+  "repeatNeedsDay": "حدّد يومًا للمهمة أولًا: التكرار يبدأ منه."
 }

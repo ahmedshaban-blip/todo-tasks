@@ -13,6 +13,22 @@ class TaskQueries {
 
   static DateTime day(DateTime today) => DateX.dateOnly(today);
 
+  /// The view a task can be seen in, for opening one from a reminder: the
+  /// archived and finished lists first, then the late ones, then the day it
+  /// lands on.
+  static TaskView viewFor(Task task, DateTime today) {
+    if (task.isArchived) return TaskView.archived;
+    if (task.isFinished) return TaskView.completed;
+    if (task.isOverdueOn(today)) return TaskView.overdue;
+    final now = day(today);
+    final scheduled = task.scheduledDate;
+    final due = task.dueDate;
+    final reachesToday =
+        (scheduled != null && !scheduled.isAfter(now)) ||
+        (due != null && !due.isAfter(now));
+    return reachesToday ? TaskView.today : TaskView.upcoming;
+  }
+
   static List<Task> forView(TaskView view, List<Task> all, DateTime today) {
     final now = day(today);
     switch (view) {

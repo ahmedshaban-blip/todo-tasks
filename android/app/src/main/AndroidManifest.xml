@@ -4,6 +4,14 @@
          because the Flutter tool adds the same permission for its own use. -->
     <uses-permission android:name="android.permission.INTERNET"/>
 
+    <!-- Reminders. POST_NOTIFICATIONS is asked for when a reminder is first
+         switched on, never at launch. SCHEDULE_EXACT_ALARM is the permission
+         the person grants; USE_EXACT_ALARM is deliberately not declared, since
+         it skips them and is audited by the stores. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
     <application
         android:label="Todo Tasks"
         android:name="${applicationName}"
@@ -34,6 +42,22 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Reminders survive a reboot: the plugin re-registers what the app
+             scheduled, so a task due tomorrow still alerts after a restart. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

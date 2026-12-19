@@ -29,6 +29,11 @@ import 'package:todo_tasks/features/tasks/presentation/cubit/tasks_cubit.dart';
 import 'package:todo_tasks/features/sync/data/datasources/sync_state_store.dart';
 import 'package:todo_tasks/features/sync/domain/repositories/token_storage.dart';
 import 'package:todo_tasks/features/settings/presentation/settings_listenable.dart';
+import 'package:todo_tasks/features/reminders/data/local_reminder_scheduler.dart';
+import 'package:todo_tasks/features/reminders/data/noop_reminder_scheduler.dart';
+import 'package:todo_tasks/features/reminders/domain/repositories/reminder_scheduler.dart';
+import 'package:todo_tasks/features/reminders/domain/repositories/reminder_service.dart';
+import 'package:todo_tasks/features/reminders/presentation/reminder_controller.dart';
 import 'package:todo_tasks/app/boot/boot_step.dart';
 
 /// The one container the application registers into.
@@ -47,6 +52,7 @@ class AppDependencies {
     required this.clock,
     required this.createTasksCubit,
     this.cloud,
+    this.reminders,
   });
 
   final TaskRepository repository;
@@ -60,6 +66,10 @@ class AppDependencies {
 
   /// Null when this build runs without a cloud at all.
   final CloudServices? cloud;
+
+  /// The reminder subsystem: Android delivers its notifications, the other
+  /// platforms keep the reminder and say they do not deliver it.
+  final ReminderController? reminders;
 }
 
 /// What startup hands back: the tree's dependencies and the cloud that starts
@@ -73,6 +83,17 @@ class AppBootstrap {
 
   /// A sync every few minutes while signed in, one shortly after a local
   /// change, and one now if this launch came back to a signed-in account.
+  /// Reminders start after the first frame, like the cloud: a device that is
+  /// slow to answer about notifications must not hold up the task list.
+  Future<void> startReminders() async {
+    try {
+      await dependencies.reminders?.start();
+    } on Object {
+      // A reminder service that cannot start is not a reason to fail the app;
+      // the editor still reads the availability and says what it can do.
+    }
+  }
+
   void startCloud() {
     final controller = sync;
     if (controller == null) return;
@@ -167,6 +188,19 @@ Future<AppBootstrap> _configureDependencies(AppPaths? fixedPaths) async {
     ..registerLazySingleton<CloudServices>(
       () => CloudServices(session: getIt(), sync: getIt()),
     )
+    ..registerLazySingleton<ReminderScheduler>(
+      () => Platform.isAndroid
+          ? LocalReminderScheduler()
+          : const NoopReminderScheduler(),
+    )
+    ..registerLazySingleton<ReminderController>(
+      () => ReminderController(
+        repository: getIt<TasksRepository>(),
+        scheduler: getIt<ReminderScheduler>(),
+        clock: getIt<Clock>(),
+      ),
+    )
+    ..registerLazySingleton<ReminderService>(() => getIt<ReminderController>())
     ..registerFactory<TasksCubit>(() => TasksCubit(getIt<TaskRepository>()));
 
   final settingsStore = SettingsStore(dataDir: paths.dataDir);
@@ -210,6 +244,7 @@ Future<AppBootstrap> _configureDependencies(AppPaths? fixedPaths) async {
       files: getIt<FileDialogs>(),
       clock: getIt<Clock>(),
       cloud: getIt<CloudServices>(),
+      reminders: getIt<ReminderController>(),
       createTasksCubit: () => getIt<TasksCubit>(),
     ),
     sync: getIt<SyncController>(),

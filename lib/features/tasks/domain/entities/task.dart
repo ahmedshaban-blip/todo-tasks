@@ -4,10 +4,14 @@ import 'package:todo_tasks/core/utils/list_equals.dart';
 
 import 'package:todo_tasks/core/utils/date_x.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/recurrence.dart';
+import 'package:todo_tasks/features/tasks/domain/entities/task_json.dart';
 import 'package:todo_tasks/features/tasks/domain/entities/task_status.dart';
 
 export 'package:todo_tasks/features/tasks/domain/entities/checklist_item.dart';
+export 'package:todo_tasks/features/tasks/domain/entities/recurrence.dart';
 export 'package:todo_tasks/features/tasks/domain/entities/task_copy.dart';
+export 'package:todo_tasks/features/tasks/domain/entities/task_json.dart';
 export 'package:todo_tasks/features/tasks/domain/entities/task_status.dart';
 
 @immutable
@@ -27,6 +31,11 @@ class Task {
     this.completedAt,
     this.archivedAt,
     this.sortIndex = 0,
+    this.reminderAt,
+    this.reminderOffsetMinutes,
+    this.recurrence = Recurrence.none,
+    this.seriesId,
+    this.recurrenceAnchor,
   });
 
   final String id;
@@ -50,6 +59,31 @@ class Task {
   final DateTime? archivedAt;
   final int sortIndex;
 
+  /// When to notify, as an instant in UTC. Null means the task has no reminder,
+  /// which is the default and the case for every row written before reminders
+  /// existed.
+  final DateTime? reminderAt;
+
+  /// How far the reminder sits from the start of the task's own day, in
+  /// minutes, in the person's local zone. It is what lets a repeating task
+  /// keep "the evening before at 20:00" as its day moves.
+  final int? reminderOffsetMinutes;
+
+  /// How often the task comes back. [Recurrence.none] for a one-off.
+  final Recurrence recurrence;
+
+  /// The first task of a repeating series, so every occurrence can name the
+  /// series it belongs to even after that first row is gone.
+  final String? seriesId;
+
+  /// The day the series counts from. Kept rather than inferred, because a
+  /// monthly series anchored on the 31st would lose its anchor in February.
+  final DateTime? recurrenceAnchor;
+
+  bool get hasReminder => reminderAt != null;
+
+  bool get repeats => recurrence.repeats;
+
   bool get isArchived => archivedAt != null;
 
   bool get isFinished => status.isFinished;
@@ -70,67 +104,11 @@ class Task {
   /// The day this task is placed on in day-grouped views.
   DateTime? get placedOn => scheduledDate ?? dueDate;
 
-  /// The file and cloud shape. Timestamps go out in UTC, so the server can
-  /// never read a local wall clock as if it were UTC; [Task.fromJson] turns
-  /// them back into local time, which is what the views group days by.
-  Map<String, Object?> toJson() => <String, Object?>{
-    'id': id,
-    'title': title,
-    'notes': notes,
-    'scheduledDate': DateX.encode(scheduledDate),
-    'dueDate': DateX.encode(dueDate),
-    'status': status.name,
-    'priority': priority.name,
-    'tags': tags,
-    'checklist': <Object?>[for (final item in checklist) item.toJson()],
-    'createdAt': createdAt.toUtc().toIso8601String(),
-    'updatedAt': updatedAt.toUtc().toIso8601String(),
-    'completedAt': completedAt?.toUtc().toIso8601String(),
-    'archivedAt': archivedAt?.toUtc().toIso8601String(),
-    'sortIndex': sortIndex,
-  };
+  /// The file and cloud shape, in task_json.dart so the table above reads as
+  /// a table.
+  Map<String, Object?> toJson() => taskToJson(this);
 
-  factory Task.fromJson(Map<String, Object?> json) {
-    final id = json['id'];
-    final title = json['title'];
-    if (id is! String || id.isEmpty) {
-      throw const FormatException('A task in this file has no id.');
-    }
-    if (title is! String) {
-      throw const FormatException('A task in this file has no title.');
-    }
-    final rawTags = json['tags'];
-    final rawChecklist = json['checklist'];
-    final createdRaw = json['createdAt'];
-    final updatedRaw = json['updatedAt'];
-    final createdAt =
-        _localStamp(createdRaw) ?? DateTime.fromMillisecondsSinceEpoch(0);
-    return Task(
-      id: id,
-      title: title,
-      notes: (json['notes'] as String?) ?? '',
-      scheduledDate: DateX.decode(json['scheduledDate']),
-      dueDate: DateX.decode(json['dueDate']),
-      status: TaskStatusX.fromStorage(json['status']),
-      priority: TaskPriorityX.fromStorage(json['priority']),
-      tags: <String>[
-        if (rawTags is List)
-          for (final tag in rawTags)
-            if (tag is String && tag.isNotEmpty) tag,
-      ],
-      checklist: <ChecklistItem>[
-        if (rawChecklist is List)
-          for (final item in rawChecklist)
-            if (item is Map)
-              ChecklistItem.fromJson(item.cast<String, Object?>()),
-      ],
-      createdAt: createdAt,
-      updatedAt: _localStamp(updatedRaw) ?? createdAt,
-      completedAt: _localStamp(json['completedAt']),
-      archivedAt: _localStamp(json['archivedAt']),
-      sortIndex: (json['sortIndex'] as num?)?.toInt() ?? 0,
-    );
-  }
+  factory Task.fromJson(Map<String, Object?> json) => taskFromJson(json);
 
   @override
   bool operator ==(Object other) =>
@@ -148,7 +126,12 @@ class Task {
       other.updatedAt == updatedAt &&
       other.completedAt == completedAt &&
       other.archivedAt == archivedAt &&
-      other.sortIndex == sortIndex;
+      other.sortIndex == sortIndex &&
+      other.reminderAt == reminderAt &&
+      other.reminderOffsetMinutes == reminderOffsetMinutes &&
+      other.recurrence == recurrence &&
+      other.seriesId == seriesId &&
+      other.recurrenceAnchor == recurrenceAnchor;
 
   @override
   int get hashCode => Object.hash(
@@ -166,14 +149,13 @@ class Task {
     completedAt,
     archivedAt,
     sortIndex,
+    reminderAt,
+    reminderOffsetMinutes,
+    recurrence,
+    seriesId,
+    recurrenceAnchor,
   );
 
   @override
   String toString() => 'Task($id, "$title", ${status.name})';
 }
-
-/// Timestamps are UTC on the wire and local in the app, because the views put a
-/// task in a day by the calendar day of the user's own clock. A stamp written
-/// before the wire change carries no `Z`, is already local, and stays as it is.
-DateTime? _localStamp(Object? raw) =>
-    raw is String ? DateTime.tryParse(raw)?.toLocal() : null;
